@@ -1182,7 +1182,7 @@ html.v-new .reviews .quotes{grid-template-columns:1fr!important}
 html.v-new .reviews .quotes li{grid-column:auto!important;border-bottom:0!important}
 html.v-new .reviews .quotes li:last-child{border-bottom:1px solid var(--line)!important}
 html.v-new .nw-prog{display:block;position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none;overflow:visible}
-html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:100%;transform:translateX(calc(var(--p,0%) - 100%));will-change:transform;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
+html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:100%;transform:translateX(calc((var(--p,0%) - 100%)*1.08));will-change:transform;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
 html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:12px;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 10px #fff}
 .arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
 html body .about::before,html body .about::after,html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{will-change:transform}
