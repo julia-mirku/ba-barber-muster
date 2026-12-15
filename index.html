@@ -1273,6 +1273,8 @@ html body .about.about>.wrap{margin-bottom:-40px}
     <div class="stage on-stage">
       <img class="stage-img" src="img/salon.jpg" alt="BA Barber Studio: Decke mit Lichtlinien in Sechseckform, Barberstühle und Spiegel" width="2400" height="2400" fetchpriority="high">
       <div class="stage-shade" aria-hidden="true"></div>
+      <svg class="waben" id="waben" aria-hidden="true" focusable="false"></svg>
+      <div class="zelle" id="zelle" aria-hidden="true"><span>Heute</span><b id="zelle-t">09.00<br>bis 19.00</b></div>
       <div class="stage-in wrap">
         <h1 class="name" id="h-start"><span class="n2">BA <span class="one">Barber</span></span><span class="n3">Studio · Gossau</span></h1>
         <div class="stage-low">
@@ -1680,5 +1682,46 @@ addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){
 (function(){[].forEach.call(document.querySelectorAll("[data-dlg]"),function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();});});
 [].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-zu]")){d.close();}});});})();
 </script>
+<style id="wabendecke-15-12">
+html:not([data-start="foto"]) .stage .stage-img{filter:brightness(.24) saturate(.5);-webkit-mask:linear-gradient(transparent 28%,#000 72%);mask:linear-gradient(transparent 28%,#000 72%)}
+.stage svg.waben,.stage .zelle{display:none}
+html:not([data-start="foto"]) .stage svg.waben{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html:not([data-start="foto"]) .stage .zelle.da{display:block}
+.waben polygon{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:.07;transition:opacity .7s ease,filter .7s ease}
+.waben polygon.an{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #9fb4ff)}
+.waben polygon.halb{opacity:.42;filter:drop-shadow(0 0 6px #cfd8ff)}
+.stage .zelle{position:absolute;width:150px;text-align:center;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .8s ease}
+.stage .zelle.an{opacity:1}
+.stage .zelle span{display:block;font-family:var(--mono);font-weight:500;font-size:var(--zs,12px);letter-spacing:.25em;text-transform:uppercase;color:#D0AB64}
+.stage .zelle b{display:block;margin-top:6px;font-family:var(--sans);font-weight:800;font-stretch:115%;font-size:var(--zf,27px);line-height:1.05;color:#fff;text-shadow:0 0 18px #9fb4ff}
+@media (min-width:900px){html:not([data-start="foto"]) .stage svg.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%);mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%)}}
+@media (max-width:899px){.waben polygon{stroke-width:4}.waben polygon.halb{opacity:.3}.stage .zelle b{margin-top:3px}}
+@media (prefers-reduced-motion:reduce){.waben polygon,.stage .zelle{transition:none}}
+</style>
+<script id="wabendecke-js">(function(){
+var st=document.querySelector(".stage"),sv=document.getElementById("waben"),ze=document.getElementById("zelle"),zt=document.getElementById("zelle-t");if(!st||!sv||!ze)return;
+var NS="http://www.w3.org/2000/svg",ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,erst=true;
+function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^Feiertag/.test(ht.textContent);
+if(!H[d]||ft){zt.textContent="geschlossen";}else{zt.innerHTML=H[d]+"<br>bis "+E[d];}}
+function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
+function frei(x,y,r,R,W,H,m){var hx=m.hx*r-6+12,hy=m.hy*r-4+8;if(x-hx<0||x+hx>W||y-hy<0||y+hy>H)return false;for(var i=0;i<R.length;i++){var b=R[i];if(x+hx>b[0]&&x-hx<b[2]&&y+hy>b[1]&&y-hy<b[3])return false;}return true;}
+var MODI=[{hx:2.6,hy:2.5,an:function(d,r,dy){return d<r*2.6;}},{hx:2.6,hy:1,an:function(d,r,dy){return Math.abs(dy)<1&&d<r*2;}},{hx:.87,hy:1,an:function(d,r,dy){return d<1;}}];
+function bau(){
+var W=st.clientWidth,H=st.clientHeight,R=rects(),mob=W<900,r0=mob?56:Math.max(70,Math.min(96,W/15)),px=mob?W/2:W*.72,py=H*(mob?.45:.42),best=null,r=r0,m=MODI[0];
+for(var mi=0;mi<MODI.length&&!best;mi++){m=MODI[mi];for(r=r0;r>=(mob?40:60)&&!best;r*=.92){for(var y=0;y<=H;y+=4){for(var x=0;x<=W;x+=4){if(frei(x,y,r,R,W,H,m)){var dd=Math.hypot(x-px,y-py);if(!best||dd<best.d)best={d:dd,x:x,y:y};}}}if(best)break;}}
+var ohne=!best;if(ohne){best={x:px,y:py};r=r0;}
+while(sv.firstChild)sv.removeChild(sv.firstChild);sv.setAttribute("viewBox","0 0 "+W+" "+H);
+var dx=r*Math.sqrt(3),dy=r*1.5,jo=Math.ceil(best.y/dy)+1,io=Math.ceil(best.x/dx)+1,an=[];
+for(var j=-jo;j*dy+best.y<H+r;j++){for(var i=-io;i*dx+best.x<W+dx;i++){var x=best.x+i*dx+((j%2+2)%2?dx/2:0),y=best.y+j*dy,p=[];for(var n=0;n<6;n++){var a=Math.PI/3*n+Math.PI/6;p.push((x+(r-7)*Math.cos(a)).toFixed(1)+","+(y+(r-7)*Math.sin(a)).toFixed(1));}
+var e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.join(" "));sv.appendChild(e);var d=Math.hypot(x-best.x,y-best.y);if(ohne)continue;if(m.an(d,r,y-best.y))an.push([e,"an",d]);else if(d<r*4.2)an.push([e,"halb",d]);}}
+ze.style.left=best.x+"px";ze.style.width=(r*1.4)+"px";ze.style.setProperty("--zf",(r*.235).toFixed(1)+"px");ze.style.setProperty("--zs",Math.max(9,r*.115).toFixed(1)+"px");ze.style.top=best.y+"px";ze.classList.toggle("da",!ohne);
+an.sort(function(a,b){return a[2]-b[2];});
+var weich=erst&&!ruhig;erst=false;
+an.forEach(function(k,i){if(weich){setTimeout(function(){k[0].classList.add(k[1]);},300+i*110);}else{k[0].classList.add(k[1]);}});
+if(weich){setTimeout(function(){ze.classList.add("an");},300);}else{ze.classList.add("an");}}
+function los(){text();bau();var tw=W0();window.addEventListener("resize",function(){clearTimeout(los.t);los.t=setTimeout(function(){if(W0()!==tw){tw=W0();bau();}},200);});}
+function W0(){return st.clientWidth+"x"+st.clientHeight;}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(los);}else{window.addEventListener("load",los);}
+})();</script>
 </body>
 </html>
