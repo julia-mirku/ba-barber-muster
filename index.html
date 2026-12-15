@@ -32,9 +32,16 @@
   }catch(e){}
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="schriften">
+@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(archivo-400-800-i-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-style: italic; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(archivo-400-800-i-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(archivo-400-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(archivo-400-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(jetbrains-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(jetbrains-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(jetbrains-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(jetbrains-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <style>
 :root{
   color-scheme:dark;
@@ -1328,7 +1335,7 @@ html body .about.about>.wrap{margin-bottom:-40px}
             <li class="nw nw-fam" style="--i:2"><span>Haare und Bart <em class="nw-sub">zusammen&nbsp;günstiger</em></span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;40.–</span></li>
             <li class="nw nw-fam" style="--i:3"><span>Kinderhaarschnitt <em class="nw-sub">bis 12&nbsp;Jahre</em></span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;20.–</span></li>
           </ul>
-          <p class="nw nw-wa-hint">Ein Tipp auf die Leistung öffnet die Terminanfrage in WhatsApp.</p>
+          <p class="nw nw-wa-hint" style="color:inherit;opacity:1;font-size:16px">Ein Tipp auf die Leistung öffnet die Terminanfrage in WhatsApp.</p>
         </article>
         <div class="side">
           <article class="board r" aria-labelledby="h-g2" style="--d:.12s">
@@ -1677,7 +1684,7 @@ function list(){return L||[];}function grab(){L=document.getAnimations().filter(
 function end(){on=false;list().forEach(function(a){try{a.play();}catch(e){}});}
 addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){try{a.pause();}catch(e){}});}clearTimeout(t);t=setTimeout(end,180);},{passive:true});})();</script>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
-<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200 Gossau SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeiten der Hoster und Google Fonts technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
+<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200 Gossau SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
 <script>
 (function(){[].forEach.call(document.querySelectorAll("[data-dlg]"),function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();});});
 [].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-zu]")){d.close();}});});})();
