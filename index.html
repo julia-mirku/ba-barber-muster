@@ -1317,7 +1317,7 @@ html body .about.about>.wrap{margin-bottom:-40px}
     <div class="wrap">
       <div class="p-head">
         <h2 class="h2 r" id="h-leist">Unsere Leistungen</h2>
-        <p class="r">Haarschnitt, Fade und Bart in einem Studio. Alle&nbsp;Preise in&nbsp;Franken.</p>
+        <p class="r">Haarschnitt, Fade und Bart in einem Studio.<br>Alle&nbsp;Preise in&nbsp;Franken.</p>
       </div>
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
@@ -1341,12 +1341,12 @@ html body .about.about>.wrap{margin-bottom:-40px}
           </article>
           <article class="board nw nw-bart" aria-labelledby="h-bart">
             <h3 id="h-bart">Pflege für daheim <svg viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg></h3>
-            <p class="nw-bart-l">Wax und Bartöl. Geschenk beim ersten Besuch: Wax, Bartöl oder Powder&nbsp;Wax nach&nbsp;Wahl</p>
+            <p class="nw-bart-l">Wax und Bartöl.<br>Geschenk beim ersten Besuch: Wax, Bartöl oder Powder&nbsp;Wax nach&nbsp;Wahl</p>
             <div class="nw-bart-f"><span class="big"><small>je CHF</small><b>15.–</b></span>
             <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Wax%20und%20Bart%C3%B6l%20f%C3%BCr%20daheim." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg> WhatsApp</a></div>
           </article>
           <div class="ask r" style="--d:.2s">
-            <p class="ask-t">Fragen zu den Preisen oder zu einem Termin? Wir&nbsp;antworten gerne.</p>
+            <p class="ask-t">Fragen zu den Preisen oder&nbsp;zu&nbsp;einem&nbsp;Termin? <br class="nur-tel">Wir&nbsp;antworten gerne.</p>
             <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
               WhatsApp</a>
@@ -1385,9 +1385,9 @@ html body .about.about>.wrap{margin-bottom:-40px}
       </div>
       <div class="rv-right"><p class="nw nw-big"><q>The best Barbier in town</q><span class="who">Michael K.</span></p>
       <ul class="quotes">
-        <li class="r"><q>Super Coiffeur, nur zu empfehlen. Seit Jahren Kunde dort, noch nie eine Beschwerde gehabt.</q><span class="who">Kushtrim Musa</span></li>
-        <li class="r" style="--d:.08s"><q>Super Haarschnitt! Preis Leistung top, sehr zu empfehlen! Gerne wieder.</q><span class="who">Gian Steger</span></li>
-        <li class="r" style="--d:.16s"><q>Ich habe mir hier den Bart machen lassen und bin sehr zufrieden. Der Bart wurde mit der Rasierklinge sehr sauber und präzise konturiert. Das Ergebnis hat mir richtig gut gefallen. Sehr empfehlenswert!</q><span class="who">Aras Abde</span></li>
+        <li class="r"><q>Super Coiffeur, nur zu empfehlen.<br>Seit Jahren Kunde dort, noch nie eine Beschwerde gehabt.</q><span class="who">Kushtrim Musa</span></li>
+        <li class="r" style="--d:.08s"><q>Super Haarschnitt!<br>Preis Leistung top, sehr zu empfehlen!<br>Gerne wieder.</q><span class="who">Gian Steger</span></li>
+        <li class="r" style="--d:.16s"><q>Ich habe mir hier den Bart machen lassen und bin sehr zufrieden.<br>Der Bart wurde mit der Rasierklinge sehr sauber und präzise konturiert.<br>Das Ergebnis hat mir richtig gut gefallen.<br>Sehr empfehlenswert!</q><span class="who">Aras Abde</span></li>
       </ul></div>
     </div>
   </section>
@@ -1682,6 +1682,12 @@ addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){
 (function(){[].forEach.call(document.querySelectorAll("[data-dlg]"),function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();});});
 [].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-zu]")){d.close();}});});})();
 </script>
+<style id="zeilen-v5-15-12">
+html body .p-head p{text-wrap:wrap}
+@media (min-width:900px){br.nur-tel{display:none}}
+html body .ask-t{flex:1 1 100%}
+@media (max-width:899px){html body .p-head p{font-size:min(17.5px,calc((100vw - 40px) / 19.6))}}
+</style>
 <style id="wabendecke-15-12">
 html:not([data-start="foto"]) .stage .stage-img{filter:brightness(.24) saturate(.5);-webkit-mask:linear-gradient(transparent 28%,#000 72%);mask:linear-gradient(transparent 28%,#000 72%)}
 .stage svg.waben,.stage .zelle{display:none}
