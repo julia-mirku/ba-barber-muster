@@ -1331,17 +1331,26 @@ html body .crops.crops{background-image:linear-gradient(to bottom,#121110 0,rgba
 /* Deckenstreifen mit harter Kante entfaellt, die Lichtleisten laufen weich aus */
 html body .prices.prices::before,html body .prices.prices::after{content:none!important;display:none!important}
 html body .about.about.about{background-clip:border-box!important;background-origin:border-box!important}
-/* Goldenes Licht in den Waben unter der Maus */
-.stage svg.gold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.gold polygon{fill:#E9B95A;fill-opacity:0;stroke:#FFD98A;stroke-width:4.5;stroke-linejoin:round;opacity:0;transition:opacity .55s ease,fill-opacity .55s ease}
-.gold polygon.g0{opacity:1;fill-opacity:.16;filter:drop-shadow(0 0 7px #FFCF70) drop-shadow(0 0 22px #E2A63C);transition-duration:.12s}
-.gold polygon.g1{opacity:.5;fill-opacity:.05;filter:drop-shadow(0 0 9px #E2A63C);transition-duration:.2s}
-.gold polygon.g2{opacity:.16;transition-duration:.3s}
+/* Weisses Licht in der Wabe unter der Maus, gleich wie die Wabe mit den Zeiten */
+svg.licht,svg.waben2,svg.waben3{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.licht polygon{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:0;transition:opacity .6s ease}
+.licht polygon.g0{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #9fb4ff);transition-duration:.12s}
+.licht polygon.g1{opacity:.26;filter:drop-shadow(0 0 6px #cfd8ff);transition-duration:.25s}
+html body svg.waben2,html body svg.licht2{z-index:-1}
+.waben2 polygon{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:.06;transition:opacity .7s ease}
+.waben2 polygon.an{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #9fb4ff)}.waben2 polygon.halb{opacity:.42;filter:drop-shadow(0 0 6px #cfd8ff)}
+.licht polygon.g0.t{opacity:.36;filter:drop-shadow(0 0 12px #9fb4ff)}.licht polygon.g1.t{opacity:.1}
+svg.waben2,svg.licht2{-webkit-mask:linear-gradient(#000 calc(100% - 110px),transparent);mask:linear-gradient(#000 calc(100% - 110px),transparent)}
+/* heller Block: dieselben Waben als dunkle feine Linien */
+html body .prices.prices{position:relative;isolation:isolate}
+html body svg.waben3{z-index:-1;-webkit-mask:linear-gradient(transparent,#000 150px,#000 calc(100% - 150px),transparent);mask:linear-gradient(transparent,#000 150px,#000 calc(100% - 150px),transparent)}
+.waben3 polygon{fill:none;stroke:#4a3716;stroke-width:4;stroke-linejoin:round;opacity:.075}
+@media(max-width:899px){.licht polygon,.waben2 polygon{stroke-width:4}.waben3 polygon{stroke-width:3}.waben2 polygon.halb{opacity:.3}}
+/* keine Lichtleisten an den Seiten */
+html body .about.about::before,html body .about.about::after,html body .page.page.page::before,html body .page.page.page::after{content:none!important;display:none!important}
 html body .about .arch img{object-position:38% 60%}
-@media (prefers-reduced-motion:reduce){.gold polygon{transition:none}}
-/* 16.12 Waben laufen unten weich aus */
-html:not([data-start="foto"]) body .stage svg.gold.gold{-webkit-mask:linear-gradient(#000 64%,transparent 94%);mask:linear-gradient(#000 64%,transparent 94%)}
-html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%),linear-gradient(#000 64%,transparent 94%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%),linear-gradient(#000 64%,transparent 94%);mask-composite:intersect}
+@media (prefers-reduced-motion:reduce){.licht polygon{transition:none}}
+html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);mask:linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%)}
 </style>
 </head>
 <body>
@@ -1840,21 +1849,34 @@ function W0(){return st.clientWidth+"x"+st.clientHeight;}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(los);}else{window.addEventListener("load",los);}
 })();</script>
 <script>
-/* 16.12: die Wabe unter der Maus leuchtet golden, die Nachbarn glimmen mit */
+/* 16.12: Waben laufen von der Decke bis zum Ende des dunklen Blocks, die Wabe unter der Maus leuchtet weiss wie «Heute» */
 (function(){
-var st=document.querySelector(".stage"),sv=document.getElementById("waben");if(!st||!sv)return;
-var NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"svg"),Z=[],von="",an=[],aus=0;
-g.setAttribute("class","gold");g.setAttribute("aria-hidden","true");sv.parentNode.insertBefore(g,sv.nextSibling);
-function bau(){var n=sv.children.length,k=sv.getAttribute("viewBox")+"|"+n+"|"+(n?sv.firstChild.getAttribute("points"):"");if(k===von)return;von=k;an=[];Z=[];while(g.firstChild)g.removeChild(g.firstChild);
- g.setAttribute("viewBox",sv.getAttribute("viewBox")||"0 0 1 1");
- [].forEach.call(sv.children,function(p){var c=p.cloneNode(false),q=p.getAttribute("points").split(" ").map(function(s){return s.split(",").map(Number)}),x=0,y=0;q.forEach(function(a){x+=a[0]/6;y+=a[1]/6});c.removeAttribute("class");g.appendChild(c);Z.push({e:c,x:x,y:y,r:Math.hypot(q[0][0]-x,q[0][1]-y)+7})})}
+var sec=document.getElementById("start"),st=document.querySelector(".stage"),sv=document.getElementById("waben"),ab=document.querySelector(".about"),pr=document.getElementById("leistungen");if(!sec||!st||!sv||!ab)return;
+var NS="http://www.w3.org/2000/svg",Z=[],von="",an=[],aus=0,letzt=null,N=[];
+function neu(k,wo,vor){var g=document.createElementNS(NS,"svg");g.setAttribute("class",k);g.setAttribute("aria-hidden","true");wo.insertBefore(g,vor);return g}
+var g1=neu("licht",st,sv.nextSibling),w2=neu("waben2",ab,ab.firstChild),g2=neu("licht licht2",ab,w2.nextSibling),w3=pr?neu("waben3",pr,pr.firstChild):null;
+function leeren(s){while(s.firstChild)s.removeChild(s.firstChild)}
+function ecken(x,y,r){var p=[];for(var n=0;n<6;n++){var a=Math.PI/3*n+Math.PI/6;p.push((x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1))}return p.join(" ")}
+function poly(s,pts){var e=document.createElementNS(NS,"polygon");e.setAttribute("points",pts);s.appendChild(e);return e}
+function netz(W,H,c,r,f){var dx=(r+7)*Math.sqrt(3),dy=(r+7)*1.5;for(var j=Math.floor((-r-c.y)/dy);j*dy+c.y<H+r+7;j++){if(j*dy+c.y<-r-7)continue;var o=((j%2)+2)%2?dx/2:0;for(var i=Math.floor((-dx-c.x)/dx)-1;i*dx+c.x+o<W+dx;i++){var x=i*dx+c.x+o;if(x>-dx)f(x,j*dy+c.y)}}}
+function bau(){var p0=sv.firstChild;if(!p0)return;var W=st.clientWidth,H=st.clientHeight,A=ab.clientHeight,L=pr?pr.clientHeight:0,k=[W,H,A,L,p0.getAttribute("points")].join("|");if(k===von)return;von=k;
+ an=[];letzt=null;Z=[];N=[];var o=ab.getBoundingClientRect(),T=[].map.call(ab.querySelectorAll(".ab>*"),function(e){var b=e.getBoundingClientRect();return[b.left-o.left-4,b.top-o.top-4,b.right-o.left+4,b.bottom-o.top+4]});[g1,g2,w2].forEach(leeren);
+ g1.setAttribute("viewBox","0 0 "+W+" "+H);g2.setAttribute("viewBox","0 0 "+W+" "+A);w2.setAttribute("viewBox","0 0 "+W+" "+A);
+ var q=p0.getAttribute("points").split(" ").map(function(s){return s.split(",").map(Number)}),x=0,y=0;q.forEach(function(a){x+=a[0]/6;y+=a[1]/6});
+ var r=Math.hypot(q[0][0]-x,q[0][1]-y);
+ netz(W,H,{x:x,y:y},r,function(a,b){Z.push({e:poly(g1,ecken(a,b,r)),x:a,y:b,r:r+7})});
+ netz(W,A,{x:x,y:y-H},r,function(a,b){var t=ecken(a,b,r),u=poly(w2,t);if(b<r+7)N.push({e:u,x:a,y:b+H});Z.push({e:poly(g2,t),x:a,y:b+H,r:r+7,t:T.some(function(q){return a+r>q[0]&&a-r<q[2]&&b+r>q[1]&&b-r<q[3]})})});gleich();
+ if(w3){leeren(w3);w3.setAttribute("viewBox","0 0 "+W+" "+L);netz(W,L,{x:x,y:y-H-A},r,function(a,b){poly(w3,ecken(a,b,r))})}}
+/* Waben auf der Nahtstelle leuchten oben und unten gleich */
+function gleich(){if(!N.length)return;var P=[].map.call(sv.children,function(p){var q=p.getAttribute("points").split(" "),a=q[0].split(","),b=q[3].split(",");return{c:p.getAttribute("class")||"",x:(+a[0]+ +b[0])/2,y:(+a[1]+ +b[1])/2}});N.forEach(function(n){var c="";P.forEach(function(p){if(Math.abs(p.x-n.x)<2&&Math.abs(p.y-n.y)<2)c=p.c});n.e.setAttribute("class",c)})}
 function leer(){an.forEach(function(z){z.e.removeAttribute("class")});an=[];letzt=null}
-var letzt=null;
 function zeig(x,y){bau();if(!Z.length)return;var b=null,bd=1e9;Z.forEach(function(z){var d=Math.hypot(z.x-x,z.y-y);if(d<bd){bd=d;b=z}});if(b===letzt)return;leer();letzt=b;
- Z.forEach(function(z){var d=Math.hypot(z.x-b.x,z.y-b.y)/b.r,k=d<.1?"g0":d<1.9?"g1":d<3.6?"g2":"";if(k){z.e.setAttribute("class",k);an.push(z)}})}
+ Z.forEach(function(z){var d=Math.hypot(z.x-b.x,z.y-b.y)/b.r,k=d<.1?"g0":d<1.9?"g1":"";if(k){z.e.setAttribute("class",k+(z.t?" t":""));an.push(z)}})}
 function ort(e){var r=st.getBoundingClientRect();zeig(e.clientX-r.left,e.clientY-r.top);clearTimeout(aus);if(e.pointerType!=="mouse")aus=setTimeout(leer,1100)}
-st.addEventListener("pointermove",ort,{passive:true});st.addEventListener("pointerdown",ort,{passive:true});
-st.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")leer()});
+sec.addEventListener("pointermove",ort,{passive:true});sec.addEventListener("pointerdown",ort,{passive:true});
+sec.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")leer()});
+var t=0;function bald(){clearTimeout(t);t=setTimeout(bau,260)}
+new MutationObserver(bald).observe(sv,{childList:true});new MutationObserver(gleich).observe(sv,{subtree:true,attributes:true,attributeFilter:["class"]});new ResizeObserver(bald).observe(document.body);bald();
 })();
 </script>
 </body>
