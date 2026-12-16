@@ -1738,5 +1738,15 @@ function los(){text();bau();var tw=W0();window.addEventListener("resize",functio
 function W0(){return st.clientWidth+"x"+st.clientHeight;}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(los);}else{window.addEventListener("load",los);}
 })();</script>
+<!-- Umschalter 1-2-3, nur im Entwurf -->
+<style>#v123{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;gap:4px;padding:5px;border-radius:999px;background:#14141af2;box-shadow:0 0 0 1px #ffffff40,0 8px 24px #0006}
+#v123 a{display:grid;place-items:center;width:42px;height:38px;border-radius:999px;font:700 16px/1 system-ui,sans-serif;color:#fff;text-decoration:none;background:none;border:0}
+#v123 a[aria-current]{background:#fff;color:#14141a}@media(hover:hover){#v123 a:not([aria-current]):hover{background:#ffffff33}}</style>
+<div id="v123" role="group" aria-label="Varianten 1, 2 und 3"><a href="./" aria-current=page>1</a><a href="variante-2.html">2</a><a href="variante-3.html">3</a></div>
+<script>/* beim Wechsel bleibt der gleiche Abschnitt im Blick */
+(()=>{const S='v123:'+location.pathname.replace(/[^/]*$/,''),A=()=>[...document.querySelectorAll('section[id],main [id],footer[id]')].filter(e=>e.offsetHeight>200);
+document.querySelectorAll('#v123 a').forEach(a=>a.addEventListener('click',()=>{let s=null;A().forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.4)s=e});sessionStorage.setItem(S,JSON.stringify(s&&scrollY>80?{i:s.id,f:-s.getBoundingClientRect().top/s.offsetHeight}:{}))}));
+const d=sessionStorage.getItem(S);if(!d)return;sessionStorage.removeItem(S);const o=JSON.parse(d),g=()=>{const e=o.i&&document.getElementById(o.i);if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY+o.f*e.offsetHeight,behavior:'instant'})};
+g();addEventListener('load',()=>{g();setTimeout(g,350)})})()</script>
 </body>
 </html>
