@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH" translate="no" class="v-new">
+<html data-k="2" lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1433,6 +1433,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
       <div class="p-head">
         <h2 class="h2 r" id="h-leist">Unsere Leistungen</h2>
         <p class="r">Haarschnitt, Fade und Bart in einem Studio.<br>Alle&nbsp;Preise in&nbsp;Franken.</p>
+        <div class="v12" role="group" aria-label="Ansicht wählen"><button type="button" data-v="1" aria-pressed="false" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="true" aria-label="Variante 2">2</button></div>
       </div>
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
@@ -1923,39 +1924,39 @@ html body .pick .pick-t{min-width:5.95em}
 html body .pick.zu .pick-t{font-family:var(--sans);font-size:19px}
 @media (min-width:900px){html body .pick.zu .pick-t{font-size:21px}}
 /* 4. Leistungen im Blau von «Kontakt & Standort» */
-html body #leistungen .board,html body #leistungen .ask{--paper-card:#22303C;--paper-ink:#F1ECE2;--paper-muted:#C3CBD3;--muted:#C3CBD3;--paper-line:rgba(150,176,202,.34);--paper-acc:#E0BC74;--paper-focus:#F1ECE2;
+html[data-k="1"] body #leistungen .board,html[data-k="1"] body #leistungen .ask{--paper-card:#22303C;--paper-ink:#F1ECE2;--paper-muted:#C3CBD3;--muted:#C3CBD3;--paper-line:rgba(150,176,202,.34);--paper-acc:#E0BC74;--paper-focus:#F1ECE2;
  position:relative;isolation:isolate;overflow:hidden;color:#F1ECE2;border:1px solid rgba(112,142,172,.5);border-radius:20px;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:0 14px 30px -12px rgba(40,32,18,.5)}
-html body #leistungen .board::before,html body #leistungen .ask::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
+html[data-k="1"] body #leistungen .board::before,html[data-k="1"] body #leistungen .ask::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
   -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
   -webkit-mask-composite:source-in;mask-composite:intersect;}
-html body #leistungen .menu .lead{opacity:.8}
-html body #leistungen .menu .lead::after{background:linear-gradient(90deg,rgba(224,188,116,.25),#E0BC74 40%,#F6E2AE 78%,#E0BC74)}
-html body #leistungen .menu .pr{color:#E9C983}
-html body #leistungen .menu .pr small{color:#C3CBD3}
-html body #leistungen .feat .big b{background-image:linear-gradient(110deg,#E0BC74 0 42%,#F0D390 46%,#FFF3CF 50%,#F0D390 54%,#E0BC74 58% 100%)}
-html body #leistungen .board.live .menu li.tap .pr{color:#F6DFA6;text-shadow:none}
-html body #leistungen .board.live .menu li.tap .pr small{color:#F6DFA6}
-html body #leistungen .nw-bart .big{color:#E0BC74}
-html body #leistungen .nw-bart .big small{color:#C3CBD3}
-html body #leistungen .ask{padding:18px 20px 20px}
-html body #leistungen .ask-t{color:#F1ECE2;margin:0}
-html body #leistungen .board .btn::before,html body #leistungen .ask .btn::before{background:linear-gradient(135deg,#B48C45,#F3DA9C 45%,#C9A057 70%,#E9CC86)}
-html body #leistungen .board .btn::after,html body #leistungen .ask .btn::after{background:var(--metal-btn)}
-html body #leistungen .board .btn,html body #leistungen .ask .btn{color:#17120A;filter:drop-shadow(0 0 5px rgba(240,196,98,.3))}
+html[data-k="1"] body #leistungen .menu .lead{opacity:.8}
+html[data-k="1"] body #leistungen .menu .lead::after{background:linear-gradient(90deg,rgba(224,188,116,.25),#E0BC74 40%,#F6E2AE 78%,#E0BC74)}
+html[data-k="1"] body #leistungen .menu .pr{color:#E9C983}
+html[data-k="1"] body #leistungen .menu .pr small{color:#C3CBD3}
+html[data-k="1"] body #leistungen .feat .big b{background-image:linear-gradient(110deg,#E0BC74 0 42%,#F0D390 46%,#FFF3CF 50%,#F0D390 54%,#E0BC74 58% 100%)}
+html[data-k="1"] body #leistungen .board.live .menu li.tap .pr{color:#F6DFA6;text-shadow:none}
+html[data-k="1"] body #leistungen .board.live .menu li.tap .pr small{color:#F6DFA6}
+html[data-k="1"] body #leistungen .nw-bart .big{color:#E0BC74}
+html[data-k="1"] body #leistungen .nw-bart .big small{color:#C3CBD3}
+html[data-k="1"] body #leistungen .ask{padding:18px 20px 20px}
+html[data-k="1"] body #leistungen .ask-t{color:#F1ECE2;margin:0}
+html[data-k="1"] body #leistungen .board .btn::before,html[data-k="1"] body #leistungen .ask .btn::before{background:linear-gradient(135deg,#B48C45,#F3DA9C 45%,#C9A057 70%,#E9CC86)}
+html[data-k="1"] body #leistungen .board .btn::after,html[data-k="1"] body #leistungen .ask .btn::after{background:var(--metal-btn)}
+html[data-k="1"] body #leistungen .board .btn,html[data-k="1"] body #leistungen .ask .btn{color:#17120A;filter:drop-shadow(0 0 5px rgba(240,196,98,.3))}
 @media (hover:hover){
- html body #leistungen .board.live .menu li:hover .pr{color:#F6DFA6;text-shadow:none}
- html body #leistungen .board.live .menu li:hover .pr small{color:#F6DFA6}
- html body #leistungen .board .btn:hover,html body #leistungen .ask .btn:hover{color:#17120A;filter:drop-shadow(0 0 9px rgba(246,206,110,.75))}
- html body #leistungen .board .btn:hover::after,html body #leistungen .ask .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}
+ html[data-k="1"] body #leistungen .board.live .menu li:hover .pr{color:#F6DFA6;text-shadow:none}
+ html[data-k="1"] body #leistungen .board.live .menu li:hover .pr small{color:#F6DFA6}
+ html[data-k="1"] body #leistungen .board .btn:hover,html[data-k="1"] body #leistungen .ask .btn:hover{color:#17120A;filter:drop-shadow(0 0 9px rgba(246,206,110,.75))}
+ html[data-k="1"] body #leistungen .board .btn:hover::after,html[data-k="1"] body #leistungen .ask .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}
 }
 @media (min-width:600px){
- html.v-new body #leistungen .side>.ask{align-self:stretch;align-content:center}
- html.v-new body #leistungen .boards>.board:first-child{align-self:stretch;display:flex;flex-direction:column}
- html.v-new body #leistungen .boards>.board:first-child .menu{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+ html.v-new[data-k="1"] body #leistungen .side>.ask{align-self:stretch;align-content:center}
+ html.v-new[data-k="1"] body #leistungen .boards>.board:first-child{align-self:stretch;display:flex;flex-direction:column}
+ html.v-new[data-k="1"] body #leistungen .boards>.board:first-child .menu{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 }
-@media (max-width:599px){html.v-new body #leistungen .nw-bart{margin-top:0}}
-@media (max-width:899px){html body .prices>.wrap{padding-bottom:78px!important}}
-@media (min-width:900px){html body #leistungen .ask{padding:16px 32px}}
+@media (max-width:599px){html.v-new[data-k="1"] body #leistungen .nw-bart{margin-top:0}}
+@media (max-width:899px){html[data-k="1"] body .prices>.wrap{padding-bottom:78px!important}}
+@media (min-width:900px){html[data-k="1"] body #leistungen .ask{padding:16px 32px}}
 </style>
 <script id="bewertungen-blaettern">(function(){
 var q=document.querySelector(".reviews .quotes"),a=document.querySelector(".rv-p"),b=document.querySelector(".rv-n");if(!q||!a||!b)return;
@@ -1970,5 +1971,35 @@ q.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(fertig,160);
 var w=q.clientWidth,s=0;q.addEventListener("scrollend",function(){s=jetzt()});
 addEventListener("resize",function(){if(q.clientWidth!==w){w=q.clientWidth;q.scrollTo({left:s*w,behavior:"instant"})}stand(s)});
 stand(0)})();</script>
+<style id="schalter-16-12">
+/* Schalter 1 / 2 */
+html body #leistungen .p-head{position:relative}
+html body .v12{position:absolute;right:0;bottom:0;display:flex;gap:2px;padding:3px;border-radius:999px;background:#17150F;border:1px solid #B98F45;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+html body .v12 button{all:unset;box-sizing:border-box;position:relative;width:38px;height:32px;border-radius:999px;display:grid;place-items:center;font:700 15px/1 var(--sans);color:#E5C57C;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+html body .v12 button::after{content:"";position:absolute;inset:-7px 0}
+html body .v12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
+html body .v12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
+@media (hover:hover){html body .v12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
+@media (max-width:767px){html body .v12{bottom:-18px}html body .v12 button{height:30px}}
+/* 2: ganzer Block im Blau von «Kontakt & Standort», Karten wie vorher */
+html[data-k="2"] body #leistungen.prices{background:linear-gradient(to bottom,rgba(18,17,16,0) calc(100% - 130px),#121110 100%),#121110 url(img/bg_dunkel.webp) 0 var(--korn,0)/640px 640px repeat!important}
+html[data-k="2"] body #leistungen.prices.prices::before{content:""!important;display:block!important;position:absolute;inset:0!important;height:auto!important;z-index:-1;filter:none;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B!important;-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+@media (max-width:899px){html[data-k="2"] body #leistungen.prices.prices::before{-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important}}
+html[data-k="2"] body #leistungen .waben3 polygon{stroke:#BACCE2;opacity:.1}
+html[data-k="2"] body #leistungen .h2{color:#F1ECE2}
+html[data-k="2"] body #leistungen .h2::before{background:var(--metal)}
+html[data-k="2"] body #leistungen .p-head p{color:#D5DAE0}
+html[data-k="2"] body #leistungen .ask-t{color:#F1ECE2}
+html[data-k="2"] body #leistungen .ask .btn:focus-visible{outline-color:#F1ECE2}
+</style>
+<script id="schalter-js">(function(){
+var d=document.documentElement,w=document.querySelector(".v12");if(!w)return;var b=w.querySelectorAll("button");
+function zeig(v){d.setAttribute("data-k",v);for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
+var ab=document.querySelector(".about"),pr=document.getElementById("leistungen");if(ab&&pr){var ko=function(){pr.style.setProperty("--korn",-ab.offsetHeight+"px")};ko();if(window.ResizeObserver)new ResizeObserver(ko).observe(ab)}
+var m=/[?&]v=([12])(?:&|$)/.exec(location.search);if(m)zeig(m[1]);
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k)return;var y=w.getBoundingClientRect().top;zeig(k.dataset.v);
+ var n=w.getBoundingClientRect().top-y;if(Math.abs(n)>.5)window.scrollBy({top:n,behavior:"instant"});
+ try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
+})();</script>
 </body>
 </html>
