@@ -1498,12 +1498,18 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
         </div>
         <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
       </div>
-      <div class="rv-right"><p class="nw nw-big"><q>The best Barbier in town</q><span class="who">Michael K.</span></p>
-      <ul class="quotes">
+      <div class="rv-right">
+      <button type="button" class="gal-b rv-b rv-p" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
+      <ul class="quotes" tabindex="0" aria-label="Bewertungen von Google">
+        <li class="r gross"><q>The best Barbier in town</q><span class="who">Michael K.</span></li>
+        <li class="r" style="--d:.08s"><q>Ich habe mir hier den Bart machen lassen und bin sehr zufrieden.<br>Der Bart wurde mit der Rasierklinge sehr sauber und präzise&nbsp;konturiert.<br>Das Ergebnis hat mir richtig gut&nbsp;gefallen.<br>Sehr empfehlenswert!</q><span class="who">Aras Abde</span></li>
         <li class="r"><q>Super Coiffeur, nur zu empfehlen.<br>Seit Jahren Kunde dort, noch nie eine Beschwerde&nbsp;gehabt.</q><span class="who">Kushtrim Musa</span></li>
-        <li class="r" style="--d:.08s"><q>Super Haarschnitt!<br>Preis Leistung top, sehr zu&nbsp;empfehlen!<br>Gerne wieder.</q><span class="who">Gian Steger</span></li>
-        <li class="r" style="--d:.16s"><q>Ich habe mir hier den Bart machen lassen und bin sehr zufrieden.<br>Der Bart wurde mit der Rasierklinge sehr sauber und präzise&nbsp;konturiert.<br>Das Ergebnis hat mir richtig gut&nbsp;gefallen.<br>Sehr empfehlenswert!</q><span class="who">Aras Abde</span></li>
-      </ul></div>
+        <li class="r"><q>Ali ist sehr freundlich und zuvorkommend.<br>Top Service und schöner Haarschnitt auch beim&nbsp;Bart.<br>Vielen Dank und jederzeit wieder.<br>Ich kann BA Barberstudio nur&nbsp;weiterempfehlen.</q><span class="who">Marcel Häberli</span></li>
+        <li class="r"><q>Super Haarschnitt!<br>Preis Leistung top, sehr zu&nbsp;empfehlen!<br>Gerne wieder.</q><span class="who">Gian Steger</span></li>
+        <li class="r"><q>Sehr Freundlich.<br>Danke für den super schönen&nbsp;Haarschnitt!!!<br>Gerne wieder!</q><span class="who">Gizmo Martin S</span></li>
+      </ul>
+      <button type="button" class="gal-b rv-b rv-n" aria-label="Weitere Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>›</b></button>
+      </div>
     </div>
   </section>
   <section class="hours" id="zeiten" aria-labelledby="h-zeit">
@@ -1879,5 +1885,90 @@ var t=0;function bald(){clearTimeout(t);t=setTimeout(bau,260)}
 new MutationObserver(bald).observe(sv,{childList:true});new MutationObserver(gleich).observe(sv,{subtree:true,attributes:true,attributeFilter:["class"]});new ResizeObserver(bald).observe(document.body);bald();
 })();
 </script>
+<style id="nachtrag-16-12">
+/* 1. Auf den Waben keine Trennlinien */
+html body .about .ab-l,html body .about .ab-l li{border:0}
+html body .about .ab-l{margin-top:20px}
+html body .about .ab-l li{padding:10px 0}
+/* 2. Bewertungen: immer zwei, seitlich blättern, feste Höhe */
+html.v-new body .rv-right{position:relative;padding:0 60px}
+html.v-new body .reviews .quotes{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:100%;gap:0!important;grid-template-rows:auto auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:6px}
+html body .reviews .quotes::-webkit-scrollbar{display:none}
+html.v-new body .reviews .quotes li{box-sizing:border-box;min-width:0;align-content:center;padding:20px 2px;scroll-snap-align:start;scroll-snap-stop:always;border:0!important}
+html.v-new body .reviews .quotes li:nth-child(even){border-top:1px solid rgba(226,214,190,.16)!important;align-content:start}
+html.v-new body .reviews .quotes li:last-child{border-bottom:0!important}
+html body .reviews .quotes q{text-wrap:wrap}
+html body .reviews .quotes .gross{grid-template-columns:minmax(0,1fr)!important}
+html body .reviews .quotes .gross::before{content:none}
+html body .reviews .quotes .gross q{quotes:"«" "»";font-style:normal;font-size:clamp(28px,3vw,42px);line-height:1.1;font-weight:800;color:var(--acc-text);text-wrap:balance}
+html body .reviews .quotes .gross.done:hover q{color:#F0CF83}
+html body .rv-b{top:50%;margin-top:-27px}
+html body .rv-p{left:0}html body .rv-n{right:0}
+html body .rv-b[disabled]{opacity:.28}
+@media (min-width:900px){html body .reviews>.wrap{grid-template-columns:290px minmax(0,1fr)!important;column-gap:36px!important}}
+@media (min-width:900px) and (max-width:1199px){html body .reviews .quotes q{font-size:18px}}
+@media (max-width:599px){
+  html.v-new body .rv-right{padding:0 34px}
+  html body .reviews .quotes li{grid-template-columns:minmax(0,1fr)!important;padding:16px 4px!important}
+  html body .reviews .quotes li::before{content:none}
+  html body .reviews .quotes li:not(.gross) q{font-size:17px;line-height:1.45}
+  html body .reviews .quotes li:not(.gross) q::before{content:"«";margin-right:5px;font-style:normal;font-weight:800;font-size:24px;line-height:0;color:var(--acc-text)}
+  html body .rv-b{width:44px;height:50px;margin-top:-25px}html body .rv-b svg{width:34px;height:38px}
+  html body .rv-p{left:-9px}html body .rv-n{right:-9px}
+}
+/* 3. Öffnungszeiten: Platz für den längsten Tag ist immer reserviert */
+html body .pick .pick-d,html body .pick .pick-t{display:block;line-height:1.6;white-space:nowrap}
+html body .pick .pick-d::after{content:"Donnerstag, morgen\a Donnerstag, heute\a Mittwoch, morgen\a Mittwoch, heute\a Samstag, morgen\a Samstag, heute\a Dienstag, morgen\a Dienstag, heute";display:block;height:0;overflow:hidden;visibility:hidden;white-space:pre}
+html body .pick .pick-t{min-width:5.95em}
+html body .pick.zu .pick-t{font-family:var(--sans);font-size:19px}
+@media (min-width:900px){html body .pick.zu .pick-t{font-size:21px}}
+/* 4. Leistungen im Blau von «Kontakt & Standort» */
+html body #leistungen .board,html body #leistungen .ask{--paper-card:#22303C;--paper-ink:#F1ECE2;--paper-muted:#C3CBD3;--muted:#C3CBD3;--paper-line:rgba(150,176,202,.34);--paper-acc:#E0BC74;--paper-focus:#F1ECE2;
+ position:relative;isolation:isolate;overflow:hidden;color:#F1ECE2;border:1px solid rgba(112,142,172,.5);border-radius:20px;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:0 14px 30px -12px rgba(40,32,18,.5)}
+html body #leistungen .board::before,html body #leistungen .ask::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
+  -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;}
+html body #leistungen .menu .lead{opacity:.8}
+html body #leistungen .menu .lead::after{background:linear-gradient(90deg,rgba(224,188,116,.25),#E0BC74 40%,#F6E2AE 78%,#E0BC74)}
+html body #leistungen .menu .pr{color:#E9C983}
+html body #leistungen .menu .pr small{color:#C3CBD3}
+html body #leistungen .feat .big b{background-image:linear-gradient(110deg,#E0BC74 0 42%,#F0D390 46%,#FFF3CF 50%,#F0D390 54%,#E0BC74 58% 100%)}
+html body #leistungen .board.live .menu li.tap .pr{color:#F6DFA6;text-shadow:none}
+html body #leistungen .board.live .menu li.tap .pr small{color:#F6DFA6}
+html body #leistungen .nw-bart .big{color:#E0BC74}
+html body #leistungen .nw-bart .big small{color:#C3CBD3}
+html body #leistungen .ask{padding:18px 20px 20px}
+html body #leistungen .ask-t{color:#F1ECE2;margin:0}
+html body #leistungen .board .btn::before,html body #leistungen .ask .btn::before{background:linear-gradient(135deg,#B48C45,#F3DA9C 45%,#C9A057 70%,#E9CC86)}
+html body #leistungen .board .btn::after,html body #leistungen .ask .btn::after{background:var(--metal-btn)}
+html body #leistungen .board .btn,html body #leistungen .ask .btn{color:#17120A;filter:drop-shadow(0 0 5px rgba(240,196,98,.3))}
+@media (hover:hover){
+ html body #leistungen .board.live .menu li:hover .pr{color:#F6DFA6;text-shadow:none}
+ html body #leistungen .board.live .menu li:hover .pr small{color:#F6DFA6}
+ html body #leistungen .board .btn:hover,html body #leistungen .ask .btn:hover{color:#17120A;filter:drop-shadow(0 0 9px rgba(246,206,110,.75))}
+ html body #leistungen .board .btn:hover::after,html body #leistungen .ask .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}
+}
+@media (min-width:600px){
+ html.v-new body #leistungen .side>.ask{align-self:stretch;align-content:center}
+ html.v-new body #leistungen .boards>.board:first-child{align-self:stretch;display:flex;flex-direction:column}
+ html.v-new body #leistungen .boards>.board:first-child .menu{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+}
+@media (max-width:599px){html.v-new body #leistungen .nw-bart{margin-top:0}}
+@media (max-width:899px){html body .prices>.wrap{padding-bottom:78px!important}}
+@media (min-width:900px){html body #leistungen .ask{padding:16px 32px}}
+</style>
+<script id="bewertungen-blaettern">(function(){
+var q=document.querySelector(".reviews .quotes"),a=document.querySelector(".rv-p"),b=document.querySelector(".rv-n");if(!q||!a||!b)return;
+var ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,ziel=null,t=0;
+function seiten(){return Math.round(q.scrollWidth/q.clientWidth)}
+function jetzt(){return Math.round(q.scrollLeft/q.clientWidth)}
+function stand(i){a.disabled=i<=0;b.disabled=i>=seiten()-1}
+function geh(n){var i=Math.max(0,Math.min(seiten()-1,(ziel===null?jetzt():ziel)+n));ziel=i;stand(i);q.scrollTo({left:i*q.clientWidth,behavior:ruhig?"auto":"smooth"});clearTimeout(t);t=setTimeout(fertig,900)}
+function fertig(){ziel=null;stand(jetzt())}
+a.addEventListener("click",function(){geh(-1)});b.addEventListener("click",function(){geh(1)});
+q.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(fertig,160);if(ziel===null)stand(jetzt())},{passive:true});
+var w=q.clientWidth,s=0;q.addEventListener("scrollend",function(){s=jetzt()});
+addEventListener("resize",function(){if(q.clientWidth!==w){w=q.clientWidth;q.scrollTo({left:s*w,behavior:"instant"})}stand(s)});
+stand(0)})();</script>
 </body>
 </html>
