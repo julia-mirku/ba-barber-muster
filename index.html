@@ -1353,10 +1353,207 @@ html body .about .arch img{object-position:38% 60%}
 @media (prefers-reduced-motion:reduce){.licht polygon{transition:none}}
 html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);mask:linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%)}
 </style>
+<style id="zeilen-v5-15-12">
+html body .p-head p{text-wrap:wrap}
+@media (min-width:900px){br.nur-tel{display:none}}
+html body .ask-t{flex:1 1 100%}
+@media (min-width:600px) and (max-width:616px){html.v-new .nw-fam .nw-sub{font-size:.765em}}
+@media (min-width:600px) and (max-width:639px){html body .boards .menu li{gap:5px}html body .boards .menu .lead{min-width:6px}html body .boards .menu .pr{font-size:.94em}}
+@media (max-width:899px){html body .p-head p{font-size:min(17.5px,calc((100vw - 40px) / 19.6))}}
+</style>
+<style id="wabendecke-15-12">
+html:not([data-start="foto"]) .stage .stage-img{filter:brightness(.24) saturate(.5);-webkit-mask:linear-gradient(transparent 28%,#000 72%);mask:linear-gradient(transparent 28%,#000 72%)}
+.stage svg.waben,.stage .zelle{display:none}
+html:not([data-start="foto"]) .stage svg.waben{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html:not([data-start="foto"]) .stage .zelle.da{display:block}
+.waben polygon{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:.07;transition:opacity .7s ease,filter .7s ease}
+.waben polygon.an{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #9fb4ff)}
+.waben polygon.halb{opacity:.42;filter:drop-shadow(0 0 6px #cfd8ff)}
+.stage .zelle{position:absolute;width:150px;text-align:center;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .8s ease}
+.stage .zelle.an{opacity:1}
+.stage .zelle span{display:block;font-family:var(--mono);font-weight:500;font-size:var(--zs,12px);letter-spacing:.25em;text-transform:uppercase;color:#D0AB64}
+.stage .zelle b{display:block;margin-top:6px;font-family:var(--sans);font-weight:800;font-stretch:115%;font-size:var(--zf,27px);line-height:1.05;color:#fff;text-shadow:0 0 18px #9fb4ff}
+@media (min-width:900px){html:not([data-start="foto"]) .stage svg.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%);mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%)}}
+@media (max-width:899px){.waben polygon{stroke-width:4}.waben polygon.halb{opacity:.3}.stage .zelle b{margin-top:3px}}
+@media (prefers-reduced-motion:reduce){.waben polygon,.stage .zelle{transition:none}}
+</style>
+<style id="nachtrag-16-12">
+/* 1. Auf den Waben keine Trennlinien */
+html body .about .ab-l,html body .about .ab-l li{border:0}
+html body .about .ab-l{margin-top:20px}
+html body .about .ab-l li{padding:10px 0}
+/* 2. Bewertungen: immer zwei, seitlich blättern, feste Höhe */
+html.v-new body .rv-right{position:relative;padding:0 60px}
+html.v-new body .reviews .quotes{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:100%;gap:0!important;grid-template-rows:auto auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:6px}
+html body .reviews .quotes::-webkit-scrollbar{display:none}
+html.v-new body .reviews .quotes li{box-sizing:border-box;min-width:0;align-content:center;padding:20px 2px;scroll-snap-align:start;scroll-snap-stop:always;border:0!important}
+html.v-new body .reviews .quotes li:nth-child(even){border-top:1px solid rgba(226,214,190,.16)!important;align-content:start}
+html.v-new body .reviews .quotes li:last-child{border-bottom:0!important}
+html body .reviews .quotes q{text-wrap:wrap}
+html body .reviews .quotes .gross{grid-template-columns:minmax(0,1fr)!important}
+html body .reviews .quotes .gross::before{content:none}
+html body .reviews .quotes .gross q{quotes:"«" "»";font-style:normal;font-size:clamp(28px,3vw,42px);line-height:1.1;font-weight:800;color:var(--acc-text);text-wrap:balance}
+html body .reviews .quotes .gross.done:hover q{color:#F0CF83}
+html body .rv-b{top:50%;margin-top:-27px}
+html body .rv-p{left:0}html body .rv-n{right:0}
+html body .rv-b[disabled]{opacity:.28}
+@media (min-width:900px){html body .reviews>.wrap{grid-template-columns:290px minmax(0,1fr)!important;column-gap:36px!important}}
+@media (min-width:900px) and (max-width:1199px){html body .reviews .quotes q{font-size:18px}}
+@media (max-width:599px){
+  html.v-new body .rv-right{padding:0 34px}
+  html body .reviews .quotes li{grid-template-columns:minmax(0,1fr)!important;padding:16px 4px!important}
+  html body .reviews .quotes li::before{content:none}
+  html body .reviews .quotes li:not(.gross) q{font-size:17px;line-height:1.45}
+  html body .reviews .quotes li:not(.gross) q::before{content:"«";margin-right:5px;font-style:normal;font-weight:800;font-size:24px;line-height:0;color:var(--acc-text)}
+  html body .rv-b{width:44px;height:50px;margin-top:-25px}html body .rv-b svg{width:34px;height:38px}
+  html body .rv-p{left:-9px}html body .rv-n{right:-9px}
+}
+/* 3. Öffnungszeiten: Platz für den längsten Tag ist immer reserviert */
+html body .pick .pick-d,html body .pick .pick-t{display:block;line-height:1.6;white-space:nowrap}
+html body .pick .pick-d::after{content:"Donnerstag, morgen\a Donnerstag, heute\a Mittwoch, morgen\a Mittwoch, heute\a Samstag, morgen\a Samstag, heute\a Dienstag, morgen\a Dienstag, heute";display:block;height:0;overflow:hidden;visibility:hidden;white-space:pre}
+html body .pick .pick-t{min-width:5.95em}
+html body .pick.zu .pick-t{font-family:var(--sans);font-size:19px}
+@media (min-width:900px){html body .pick.zu .pick-t{font-size:21px}}
+/* 4. Leistungen im Blau von «Kontakt & Standort» */
+html[data-k="1"] body #leistungen .board,html[data-k="1"] body #leistungen .ask{--paper-card:#22303C;--paper-ink:#F1ECE2;--paper-muted:#C3CBD3;--muted:#C3CBD3;--paper-line:rgba(150,176,202,.34);--paper-acc:#E0BC74;--paper-focus:#F1ECE2;
+ position:relative;isolation:isolate;overflow:hidden;color:#F1ECE2;border:1px solid rgba(112,142,172,.5);border-radius:20px;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:0 14px 30px -12px rgba(40,32,18,.5)}
+html[data-k="1"] body #leistungen .board::before,html[data-k="1"] body #leistungen .ask::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
+  -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;}
+html[data-k="1"] body #leistungen .menu .lead{opacity:.8}
+html[data-k="1"] body #leistungen .menu .lead::after{background:linear-gradient(90deg,rgba(224,188,116,.25),#E0BC74 40%,#F6E2AE 78%,#E0BC74)}
+html[data-k="1"] body #leistungen .menu .pr{color:#E9C983}
+html[data-k="1"] body #leistungen .menu .pr small{color:#C3CBD3}
+html[data-k="1"] body #leistungen .feat .big b{background-image:linear-gradient(110deg,#E0BC74 0 42%,#F0D390 46%,#FFF3CF 50%,#F0D390 54%,#E0BC74 58% 100%)}
+html[data-k="1"] body #leistungen .board.live .menu li.tap .pr{color:#F6DFA6;text-shadow:none}
+html[data-k="1"] body #leistungen .board.live .menu li.tap .pr small{color:#F6DFA6}
+html[data-k="1"] body #leistungen .nw-bart .big{color:#E0BC74}
+html[data-k="1"] body #leistungen .nw-bart .big small{color:#C3CBD3}
+html[data-k="1"] body #leistungen .ask{padding:18px 20px 20px}
+html[data-k="1"] body #leistungen .ask-t{color:#F1ECE2;margin:0}
+html[data-k="1"] body #leistungen .board .btn::before,html[data-k="1"] body #leistungen .ask .btn::before{background:linear-gradient(135deg,#B48C45,#F3DA9C 45%,#C9A057 70%,#E9CC86)}
+html[data-k="1"] body #leistungen .board .btn::after,html[data-k="1"] body #leistungen .ask .btn::after{background:var(--metal-btn)}
+html[data-k="1"] body #leistungen .board .btn,html[data-k="1"] body #leistungen .ask .btn{color:#17120A;filter:drop-shadow(0 0 5px rgba(240,196,98,.3))}
+@media (hover:hover){
+ html[data-k="1"] body #leistungen .board.live .menu li:hover .pr{color:#F6DFA6;text-shadow:none}
+ html[data-k="1"] body #leistungen .board.live .menu li:hover .pr small{color:#F6DFA6}
+ html[data-k="1"] body #leistungen .board .btn:hover,html[data-k="1"] body #leistungen .ask .btn:hover{color:#17120A;filter:drop-shadow(0 0 9px rgba(246,206,110,.75))}
+ html[data-k="1"] body #leistungen .board .btn:hover::after,html[data-k="1"] body #leistungen .ask .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}
+}
+@media (min-width:600px){
+ html.v-new[data-k="1"] body #leistungen .side>.ask{align-self:stretch;align-content:center}
+ html.v-new[data-k="1"] body #leistungen .boards>.board:first-child{align-self:stretch;display:flex;flex-direction:column}
+ html.v-new[data-k="1"] body #leistungen .boards>.board:first-child .menu{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+}
+@media (max-width:599px){html.v-new[data-k="1"] body #leistungen .nw-bart{margin-top:0}}
+@media (max-width:899px){html[data-k="1"] body .prices>.wrap{padding-bottom:78px!important}}
+@media (min-width:900px){html[data-k="1"] body #leistungen .ask{padding:16px 32px}}
+</style>
+<style id="schalter-16-12">
+/* Schalter 1 / 2 */
+html body #leistungen .p-head{position:relative}
+html body .v12{position:absolute;right:0;bottom:0;display:flex;gap:2px;padding:3px;border-radius:999px;background:#17150F;border:1px solid #B98F45;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+html body .v12 button{all:unset;box-sizing:border-box;position:relative;width:38px;height:32px;border-radius:999px;display:grid;place-items:center;font:700 15px/1 var(--sans);color:#E5C57C;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+html body .v12 button::after{content:"";position:absolute;inset:-7px 0}
+html body .v12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
+html body .v12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
+@media (hover:hover){html body .v12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
+@media (max-width:767px){html body .v12{bottom:-18px}html body .v12 button{height:30px}}
+/* 2: ganzer Block im Blau von «Kontakt & Standort», Karten wie vorher */
+html[data-k="2"] body #leistungen.prices{background:linear-gradient(to bottom,rgba(18,17,16,0) calc(100% - 130px),#121110 100%),#121110 url(img/bg_dunkel.webp) 0 var(--korn,0)/640px 640px repeat!important}
+html[data-k="2"] body #leistungen.prices.prices::before{content:""!important;display:block!important;position:absolute;inset:0!important;height:auto!important;z-index:-1;filter:none;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B!important;-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+@media (max-width:899px){html[data-k="2"] body #leistungen.prices.prices::before{-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important}}
+html[data-k="2"] body #leistungen .waben3 polygon{stroke:#BACCE2;opacity:.1}
+html[data-k="2"] body #leistungen .h2{color:#F1ECE2}
+html[data-k="2"] body #leistungen .h2::before{background:var(--metal)}
+html[data-k="2"] body #leistungen .p-head p{color:#D5DAE0}
+html[data-k="2"] body #leistungen .ask-t{color:#F1ECE2}
+html[data-k="2"] body #leistungen .ask .btn:focus-visible{outline-color:#F1ECE2}
+</style>
+<style id="rund-16-12">
+/* 2: Karten rund wie in 1, die goldene Linie laeuft oben in der Rundung aus */
+html[data-k="2"] body #leistungen .board{border:0;border-radius:20px;overflow:hidden;padding:25px 21px 15px;box-shadow:inset 0 3px 0 var(--paper-acc),inset 0 0 0 1px var(--paper-line)}
+@media (min-width:900px){html[data-k="2"] body #leistungen .board{padding:31px 33px 19px}}
+@media (min-width:900px) and (max-height:800px){html[data-k="2"] body #leistungen .board{padding-top:23px!important;padding-bottom:13px!important}}
+</style>
+<style id="team-16-12">
+/* Impressum und Datenschutz in der Schrift der Seite */
+dialog{font-family:var(--sans,Archivo,system-ui,sans-serif)}
+/* 2: kleine Zusaetze auf hellen Karten lesbar (wie das Grau der Karte gedacht war) */
+html[data-k="2"].v-new body #leistungen .nw-sub{color:var(--paper-muted)}
+/* Rest des alten goldenen Strichs unter dem weissen Rahmen von Heute */
+html.v-new body .tile.is-today::before{display:none}
+/* helle Haarlinie am Telefon zwischen den zwei Bloecken */
+html body .about.about{margin-bottom:-1px}
+/* Safari: schwarzes Quadrat auf Kontakt, solange Route planen noch unter dem Rand liegt */
+html body .contact .c-btns .btn{transform:translateZ(0)}
+/* Telefon quer ab 900: die Hoehe fuer flache Laptops gilt hier nicht */
+@media (orientation:landscape) and (max-height:500px) and (min-width:900px){html body .stage{height:calc(100svh - 104px)!important;min-height:250px!important}}
+/* 320: Route planen passt in den Rahmen */
+@media (max-width:345px){html body .stage .cta .btn:not([href^="tel:"]){font-size:13.5px;gap:6px;padding-left:10px;padding-right:10px}}
+/* Links unten mit dem Finger treffbar, Zeile bleibt gleich hoch */
+html body .jr-fuss a{padding-top:12px;padding-bottom:12px}
+</style>
+<style id="kante-16-12">
+/* Block 2 beginnt genau in der Farbe, in der Block 1 endet, die Koernung kommt weich dazu */
+html body .about.about.about.about{background:linear-gradient(#121110 0,rgba(18,17,16,.94) 40px,rgba(18,17,16,.75) 100px,rgba(18,17,16,.45) 170px,rgba(18,17,16,.18) 235px,rgba(18,17,16,0) 290px),#121110 url(img/bg_dunkel.webp) 0 0/640px 640px repeat!important}
+/* Safari: das Foto deckte den unteren Goldrand zu */
+html body .about .arch .hx-in{position:absolute!important;inset:3px;width:auto!important;height:auto!important}
+/* Galerie am Computer: 5 ganze Fotos (schmaler 4), nichts angeschnitten */
+@media (min-width:900px){html body .gal-wrap .strip-x{margin:0 38px;padding-left:2px!important;padding-right:2px!important;scroll-padding:0 2px;grid-auto-columns:calc((100% - 36px)/4)!important}}
+@media (min-width:1200px){html body .gal-wrap .strip-x{grid-auto-columns:calc((100% - 48px)/5)!important}}
+</style>
+<style id="kopf-16-12">
+/* Kopf in einer Zeile; bis 999 steht bei Instagram nur das Zeichen */
+@media (min-width:800px) and (max-width:1099px){
+ html body .head{top:0!important}
+ html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
+ html body .head .mark{grid-row:1!important;grid-column:auto}
+ html body .head .head-in>.mark{grid-column:1!important}
+ html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
+ html body .head .tools{grid-row:1!important;grid-column:3!important}
+}
+@media (min-width:800px) and (max-width:999px){html body .head .mark-alt span{display:none}}
+@media (min-width:660px) and (max-width:799px) and (orientation:landscape) and (max-height:500px){
+ html body .head{top:0!important}
+ html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
+ html body .head .mark{grid-row:1!important;grid-column:auto}
+ html body .head .head-in>.mark{grid-column:1!important}
+ html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
+ html body .head .tools{grid-row:1!important;grid-column:3!important}
+ html body .head .nav{gap:14px!important}html body .head .nav a{font-size:14px}html body .head .nav .nav-x{display:none}
+ html body .head .mark-alt span{display:none}
+}
+@media (min-width:660px) and (orientation:landscape) and (max-height:500px){html body .head-in{min-height:52px}html body .stage{height:calc(100svh - 60px)!important}}
+</style>
+<style id="runde2-16-12">
+/* geschlossen passt in die Wabe */
+html body .stage .zelle b.zu{font-size:calc(var(--zf,27px)*.78)}
+/* Telefon hochkant: die Wabe Heute leuchtet rundum gleich weiss */
+@media (max-width:899px) and (orientation:portrait){html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:none;mask:none}}
+/* keine Haarlinie zwischen den Bloecken, auch bei halben Pixeln */
+html body .stage{margin-bottom:-1px}
+html body #leistungen.prices{margin-bottom:-1px}
+/* Galerie am Telefon: nur ganze Fotos */
+@media (max-width:899px){html body .gal-wrap .strip-x{padding-left:2px!important;padding-right:2px!important;scroll-padding:0 2px;grid-auto-columns:100%!important}}
+@media (min-width:600px) and (max-width:899px){html body .gal-wrap .strip-x{grid-auto-columns:calc((100% - 24px)/3)!important}}
+/* Safari kennt drop-shadow an einzelnen Waben nicht: dort dasselbe Leuchten als SVG-Filter */
+@supports (font:-apple-system-body) and (-webkit-appearance:none){
+ html body .waben polygon.an,html body .licht polygon.g0{filter:url(#led-hell)}
+ html body .waben polygon.halb,html body .waben2 polygon.halb,html body .licht polygon.g1{filter:url(#led-halb)}
+ html body .waben2 polygon.an{filter:url(#led-hell)}
+ html body .licht polygon.g0.t{filter:url(#led-text)}html body .licht polygon.g1.t{filter:none}
+}
+/* offenes Impressum: die Seite dahinter bleibt stehen */
+html:has(dialog[open]){overflow:hidden}
+/* schmale Telefone: Mo bis Fr in einer Reihe, Route planen mit Luft */
+@media (max-width:372px){html body .tile.wk .days{flex-wrap:nowrap!important;gap:0!important;justify-content:space-between}}
+@media (min-width:346px) and (max-width:399px){html body .stage .cta .btn:not([href^="tel:"]){font-size:14.5px;gap:7px;padding-left:12px;padding-right:12px}}
+</style>
 </head>
 <body>
 <div class="page" id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6828"/><stop offset=".22" stop-color="#EBCB82"/><stop offset=".42" stop-color="#A97F36"/><stop offset=".58" stop-color="#F7E4AA"/><stop offset=".78" stop-color="#B98F45"/><stop offset="1" stop-color="#E5C57C"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="led-hell" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#fff"/><feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9fb4ff"/></filter><filter id="led-halb" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#cfd8ff"/></filter><filter id="led-text" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#9fb4ff"/></filter><linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6828"/><stop offset=".22" stop-color="#EBCB82"/><stop offset=".42" stop-color="#A97F36"/><stop offset=".58" stop-color="#F7E4AA"/><stop offset=".78" stop-color="#B98F45"/><stop offset="1" stop-color="#E5C57C"/></linearGradient></defs></svg>
 <header class="head">
   <div class="wrap head-in">
     <a class="mark has-logo" href="#top" aria-label="BA Barber Studio, Startseite">
@@ -1401,10 +1598,10 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
             <a class="btn" href="tel:+41786796747">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
               Anrufen <span class="tnum">078 679 67 47</span></a>
-            <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener">
+            <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
               Route planen</a>
-            <a class="btn ghost" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener">
+            <a class="btn ghost" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
               WhatsApp</a>
           </div>
@@ -1444,7 +1641,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
             <li class="nw nw-fam" style="--i:2"><span>Haare und Bart <em class="nw-sub">zusammen&nbsp;günstiger</em></span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;40.–</span></li>
             <li class="nw nw-fam" style="--i:3"><span>Kinderhaarschnitt <em class="nw-sub">bis 12&nbsp;Jahre</em></span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;20.–</span></li>
           </ul>
-          <p class="nw nw-wa-hint" style="color:inherit;opacity:1;font-size:16px">Ein Tipp auf die Leistung öffnet die Terminanfrage in WhatsApp.</p>
+          <p class="nw nw-wa-hint" style="color:inherit;opacity:1;font-size:16px">Ein Klick auf die Leistung öffnet die Terminanfrage in WhatsApp.</p>
         </article>
         <div class="side">
           <article class="board r" aria-labelledby="h-g2" style="--d:.12s">
@@ -1463,7 +1660,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
           </article>
           <div class="ask r" style="--d:.2s">
             <p class="ask-t">Fragen zu den Preisen oder&nbsp;zu&nbsp;einem&nbsp;Termin? <br class="nur-tel">Wir&nbsp;antworten gerne.</p>
-            <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener">
+            <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
               WhatsApp</a>
           </div>
@@ -1478,12 +1675,12 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
       <figure class="crop gx r" style="--d:0.00s"><span class="cin"><img src="img/g1.jpg" alt="Schnitt mit sauberem Übergang im Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.08s"><span class="cin"><img src="img/g6.jpg" alt="Fade mit gestyltem Deckhaar" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.16s"><span class="cin"><img src="img/g4.jpg" alt="Kontur mit dem Rasiermesser" width="900" height="1200" loading="eager" decoding="async"></span></figure>
-      <figure class="crop gx r" style="--d:0.24s"><span class="cin"><img src="img/s2.jpg" alt="Empfang mit Logo und Waschplatz" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.24s"><span class="cin"><img src="img/s2.jpg" alt="Empfang mit Logo und Getränkekühlschrank" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g5.jpg" alt="Dunkles Haar mit Fade, von hinten" width="900" height="1200" loading="eager" decoding="async"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g3.jpg" alt="Strukturierter Schnitt mit längerem Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g3.jpg" alt="Strukturierter Schnitt mit längerem Nackenhaar" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g8.jpg" alt="Bart mit klarer Kontur" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g2.jpg" alt="Leuchtschild mit dem Logo" width="900" height="1200" loading="eager" decoding="async"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g7.jpg" alt="Klassischer Schnitt mit weichem Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g7.jpg" alt="Klassischer Schnitt mit weichem Übergang im Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
       <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/haus.jpg" alt="Schaufenster und Eingang des Studios" width="900" height="1200" loading="eager" decoding="async"></span></figure>
     </div>
     <button type="button" class="gal-b gal-n" aria-label="Weitere Fotos"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>›</b></button>
@@ -1497,7 +1694,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
           <svg viewBox="0 0 100 112" role="img" aria-label="5,0 von 5"><path class="hx2" d="M50 12 L88 34 L88 78 L50 100 L12 78 L12 34 Z"/><path class="hx" d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/><text class="v" x="50" y="62" text-anchor="middle">5,0</text><text class="o" x="50" y="80" text-anchor="middle">/ 5</text></svg>
           <p><b>50</b> Bewertungen auf&nbsp;Google</p>
         </div>
-        <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
+        <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
       </div>
       <div class="rv-right">
       <button type="button" class="gal-b rv-b rv-p" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
@@ -1548,13 +1745,13 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
           <address class="addr">BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</address>
           <p class="tk-h"><span>Mo–Fr 09.00–19.00</span><span>Sa 08.30–17.00</span><span>So geschlossen</span></p>
           <div class="c-btns">
-            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
               Route planen</a>
           </div>
         </div>
         <dl class="dl">
-          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener">078 679 67 47</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener" target="_blank">078 679 67 47</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ba_barber_studio/" target="_blank" rel="noopener">ba_barber_studio</a></dd></div>
         </dl>
       </div>
@@ -1672,7 +1869,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
     [Y,Y+1].forEach(function(yy){var E=easter(yy);["1-1","8-1","11-1","12-25","12-26"].forEach(function(k){FT[yy+"-"+k]=1;});[-2,1,39,50].forEach(function(n){var x=plus(E,n);FT[yy+"-"+ds(x)]=1;});});
     function isFT(x){return !!FT[x.getFullYear()+"-"+ds(x)];}
     if(isFT(now)){feier[d]=1;for(var f1=0;f1<tiles.length;f1++){tiles[f1].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}choose(d);}
-    if(isFT(plus(now,1))){feier[(d+1)%7]=1;}
+    for(var f2=1;f2<7;f2++){if(isFT(plus(now,f2))){feier[(d+f2)%7]=1;}}
     var HRS={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8.5,17]},hh=Z.h+Z.mi/60,o=HRS[d];
     function two(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?"0":"")+h+"."+(m<10?"0":"")+m;}
     function nextOpen(){for(var n=1;n<9;n++){var x=plus(now,n),w=x.getDay();if(HRS[w]&&!isFT(x)){return (n===1?"Morgen":DN[w])+" ab "+two(HRS[w][0]);}}return "";}
@@ -1810,35 +2007,11 @@ addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){
 [].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){var b=d.getBoundingClientRect(),aus=e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom);if(aus||e.target.closest("[data-zu]")){d.close();}});
 ["wheel","touchmove"].forEach(function(n){d.addEventListener(n,function(e){if(d.scrollHeight<=d.clientHeight+1||!d.contains(e.target)){e.preventDefault();}},{passive:false});});});})();
 </script>
-<style id="zeilen-v5-15-12">
-html body .p-head p{text-wrap:wrap}
-@media (min-width:900px){br.nur-tel{display:none}}
-html body .ask-t{flex:1 1 100%}
-@media (min-width:600px) and (max-width:616px){html.v-new .nw-fam .nw-sub{font-size:.765em}}
-@media (min-width:600px) and (max-width:639px){html body .boards .menu li{gap:5px}html body .boards .menu .lead{min-width:6px}html body .boards .menu .pr{font-size:.94em}}
-@media (max-width:899px){html body .p-head p{font-size:min(17.5px,calc((100vw - 40px) / 19.6))}}
-</style>
-<style id="wabendecke-15-12">
-html:not([data-start="foto"]) .stage .stage-img{filter:brightness(.24) saturate(.5);-webkit-mask:linear-gradient(transparent 28%,#000 72%);mask:linear-gradient(transparent 28%,#000 72%)}
-.stage svg.waben,.stage .zelle{display:none}
-html:not([data-start="foto"]) .stage svg.waben{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-html:not([data-start="foto"]) .stage .zelle.da{display:block}
-.waben polygon{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:.07;transition:opacity .7s ease,filter .7s ease}
-.waben polygon.an{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #9fb4ff)}
-.waben polygon.halb{opacity:.42;filter:drop-shadow(0 0 6px #cfd8ff)}
-.stage .zelle{position:absolute;width:150px;text-align:center;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .8s ease}
-.stage .zelle.an{opacity:1}
-.stage .zelle span{display:block;font-family:var(--mono);font-weight:500;font-size:var(--zs,12px);letter-spacing:.25em;text-transform:uppercase;color:#D0AB64}
-.stage .zelle b{display:block;margin-top:6px;font-family:var(--sans);font-weight:800;font-stretch:115%;font-size:var(--zf,27px);line-height:1.05;color:#fff;text-shadow:0 0 18px #9fb4ff}
-@media (min-width:900px){html:not([data-start="foto"]) .stage svg.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%);mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%)}}
-@media (max-width:899px){.waben polygon{stroke-width:4}.waben polygon.halb{opacity:.3}.stage .zelle b{margin-top:3px}}
-@media (prefers-reduced-motion:reduce){.waben polygon,.stage .zelle{transition:none}}
-</style>
 <script id="wabendecke-js">(function(){
 var st=document.querySelector(".stage"),sv=document.getElementById("waben"),ze=document.getElementById("zelle"),zt=document.getElementById("zelle-t");if(!st||!sv||!ze)return;
 var NS="http://www.w3.org/2000/svg",ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,erst=true;
 function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^Feiertag/.test(ht.textContent);
-if(!H[d]||ft){zt.textContent="geschlossen";}else{zt.innerHTML=H[d]+"<br>bis "+E[d];}}
+if(!H[d]||ft){zt.textContent="geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
 function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
 function frei(x,y,r,R,W,H,m){var hx=m.hx*r-6+12,hy=m.hy*r-4+8;if(x-hx<0||x+hx>W||y-hy<0||y+hy>H)return false;for(var i=0;i<R.length;i++){var b=R[i];if(x+hx>b[0]&&x-hx<b[2]&&y+hy>b[1]&&y-hy<b[3])return false;}return true;}
 var MODI=[{hx:2.6,hy:2.5,an:function(d,r,dy){return d<r*2.6;}},{hx:2.6,hy:1,an:function(d,r,dy){return Math.abs(dy)<1&&d<r*2;}},{hx:.87,hy:1,an:function(d,r,dy){return d<1;}}];
@@ -1890,78 +2063,6 @@ var t=0;function bald(){clearTimeout(t);t=setTimeout(bau,260)}
 new MutationObserver(bald).observe(sv,{childList:true});new MutationObserver(gleich).observe(sv,{subtree:true,attributes:true,attributeFilter:["class"]});new ResizeObserver(bald).observe(document.body);bald();
 })();
 </script>
-<style id="nachtrag-16-12">
-/* 1. Auf den Waben keine Trennlinien */
-html body .about .ab-l,html body .about .ab-l li{border:0}
-html body .about .ab-l{margin-top:20px}
-html body .about .ab-l li{padding:10px 0}
-/* 2. Bewertungen: immer zwei, seitlich blättern, feste Höhe */
-html.v-new body .rv-right{position:relative;padding:0 60px}
-html.v-new body .reviews .quotes{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:100%;gap:0!important;grid-template-rows:auto auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:6px}
-html body .reviews .quotes::-webkit-scrollbar{display:none}
-html.v-new body .reviews .quotes li{box-sizing:border-box;min-width:0;align-content:center;padding:20px 2px;scroll-snap-align:start;scroll-snap-stop:always;border:0!important}
-html.v-new body .reviews .quotes li:nth-child(even){border-top:1px solid rgba(226,214,190,.16)!important;align-content:start}
-html.v-new body .reviews .quotes li:last-child{border-bottom:0!important}
-html body .reviews .quotes q{text-wrap:wrap}
-html body .reviews .quotes .gross{grid-template-columns:minmax(0,1fr)!important}
-html body .reviews .quotes .gross::before{content:none}
-html body .reviews .quotes .gross q{quotes:"«" "»";font-style:normal;font-size:clamp(28px,3vw,42px);line-height:1.1;font-weight:800;color:var(--acc-text);text-wrap:balance}
-html body .reviews .quotes .gross.done:hover q{color:#F0CF83}
-html body .rv-b{top:50%;margin-top:-27px}
-html body .rv-p{left:0}html body .rv-n{right:0}
-html body .rv-b[disabled]{opacity:.28}
-@media (min-width:900px){html body .reviews>.wrap{grid-template-columns:290px minmax(0,1fr)!important;column-gap:36px!important}}
-@media (min-width:900px) and (max-width:1199px){html body .reviews .quotes q{font-size:18px}}
-@media (max-width:599px){
-  html.v-new body .rv-right{padding:0 34px}
-  html body .reviews .quotes li{grid-template-columns:minmax(0,1fr)!important;padding:16px 4px!important}
-  html body .reviews .quotes li::before{content:none}
-  html body .reviews .quotes li:not(.gross) q{font-size:17px;line-height:1.45}
-  html body .reviews .quotes li:not(.gross) q::before{content:"«";margin-right:5px;font-style:normal;font-weight:800;font-size:24px;line-height:0;color:var(--acc-text)}
-  html body .rv-b{width:44px;height:50px;margin-top:-25px}html body .rv-b svg{width:34px;height:38px}
-  html body .rv-p{left:-9px}html body .rv-n{right:-9px}
-}
-/* 3. Öffnungszeiten: Platz für den längsten Tag ist immer reserviert */
-html body .pick .pick-d,html body .pick .pick-t{display:block;line-height:1.6;white-space:nowrap}
-html body .pick .pick-d::after{content:"Donnerstag, morgen\a Donnerstag, heute\a Mittwoch, morgen\a Mittwoch, heute\a Samstag, morgen\a Samstag, heute\a Dienstag, morgen\a Dienstag, heute";display:block;height:0;overflow:hidden;visibility:hidden;white-space:pre}
-html body .pick .pick-t{min-width:5.95em}
-html body .pick.zu .pick-t{font-family:var(--sans);font-size:19px}
-@media (min-width:900px){html body .pick.zu .pick-t{font-size:21px}}
-/* 4. Leistungen im Blau von «Kontakt & Standort» */
-html[data-k="1"] body #leistungen .board,html[data-k="1"] body #leistungen .ask{--paper-card:#22303C;--paper-ink:#F1ECE2;--paper-muted:#C3CBD3;--muted:#C3CBD3;--paper-line:rgba(150,176,202,.34);--paper-acc:#E0BC74;--paper-focus:#F1ECE2;
- position:relative;isolation:isolate;overflow:hidden;color:#F1ECE2;border:1px solid rgba(112,142,172,.5);border-radius:20px;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:0 14px 30px -12px rgba(40,32,18,.5)}
-html[data-k="1"] body #leistungen .board::before,html[data-k="1"] body #leistungen .ask::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;width:60%;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
-  -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
-  -webkit-mask-composite:source-in;mask-composite:intersect;}
-html[data-k="1"] body #leistungen .menu .lead{opacity:.8}
-html[data-k="1"] body #leistungen .menu .lead::after{background:linear-gradient(90deg,rgba(224,188,116,.25),#E0BC74 40%,#F6E2AE 78%,#E0BC74)}
-html[data-k="1"] body #leistungen .menu .pr{color:#E9C983}
-html[data-k="1"] body #leistungen .menu .pr small{color:#C3CBD3}
-html[data-k="1"] body #leistungen .feat .big b{background-image:linear-gradient(110deg,#E0BC74 0 42%,#F0D390 46%,#FFF3CF 50%,#F0D390 54%,#E0BC74 58% 100%)}
-html[data-k="1"] body #leistungen .board.live .menu li.tap .pr{color:#F6DFA6;text-shadow:none}
-html[data-k="1"] body #leistungen .board.live .menu li.tap .pr small{color:#F6DFA6}
-html[data-k="1"] body #leistungen .nw-bart .big{color:#E0BC74}
-html[data-k="1"] body #leistungen .nw-bart .big small{color:#C3CBD3}
-html[data-k="1"] body #leistungen .ask{padding:18px 20px 20px}
-html[data-k="1"] body #leistungen .ask-t{color:#F1ECE2;margin:0}
-html[data-k="1"] body #leistungen .board .btn::before,html[data-k="1"] body #leistungen .ask .btn::before{background:linear-gradient(135deg,#B48C45,#F3DA9C 45%,#C9A057 70%,#E9CC86)}
-html[data-k="1"] body #leistungen .board .btn::after,html[data-k="1"] body #leistungen .ask .btn::after{background:var(--metal-btn)}
-html[data-k="1"] body #leistungen .board .btn,html[data-k="1"] body #leistungen .ask .btn{color:#17120A;filter:drop-shadow(0 0 5px rgba(240,196,98,.3))}
-@media (hover:hover){
- html[data-k="1"] body #leistungen .board.live .menu li:hover .pr{color:#F6DFA6;text-shadow:none}
- html[data-k="1"] body #leistungen .board.live .menu li:hover .pr small{color:#F6DFA6}
- html[data-k="1"] body #leistungen .board .btn:hover,html[data-k="1"] body #leistungen .ask .btn:hover{color:#17120A;filter:drop-shadow(0 0 9px rgba(246,206,110,.75))}
- html[data-k="1"] body #leistungen .board .btn:hover::after,html[data-k="1"] body #leistungen .ask .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}
-}
-@media (min-width:600px){
- html.v-new[data-k="1"] body #leistungen .side>.ask{align-self:stretch;align-content:center}
- html.v-new[data-k="1"] body #leistungen .boards>.board:first-child{align-self:stretch;display:flex;flex-direction:column}
- html.v-new[data-k="1"] body #leistungen .boards>.board:first-child .menu{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-}
-@media (max-width:599px){html.v-new[data-k="1"] body #leistungen .nw-bart{margin-top:0}}
-@media (max-width:899px){html[data-k="1"] body .prices>.wrap{padding-bottom:78px!important}}
-@media (min-width:900px){html[data-k="1"] body #leistungen .ask{padding:16px 32px}}
-</style>
 <script id="bewertungen-blaettern">(function(){
 var q=document.querySelector(".reviews .quotes"),a=document.querySelector(".rv-p"),b=document.querySelector(".rv-n");if(!q||!a||!b)return;
 var ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,ziel=null,t=0;
@@ -1975,27 +2076,6 @@ q.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(fertig,160);
 var w=q.clientWidth,s=0;q.addEventListener("scrollend",function(){s=jetzt()});
 addEventListener("resize",function(){if(q.clientWidth!==w){w=q.clientWidth;q.scrollTo({left:s*w,behavior:"instant"})}stand(s)});
 stand(0)})();</script>
-<style id="schalter-16-12">
-/* Schalter 1 / 2 */
-html body #leistungen .p-head{position:relative}
-html body .v12{position:absolute;right:0;bottom:0;display:flex;gap:2px;padding:3px;border-radius:999px;background:#17150F;border:1px solid #B98F45;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-html body .v12 button{all:unset;box-sizing:border-box;position:relative;width:38px;height:32px;border-radius:999px;display:grid;place-items:center;font:700 15px/1 var(--sans);color:#E5C57C;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-html body .v12 button::after{content:"";position:absolute;inset:-7px 0}
-html body .v12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
-html body .v12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
-@media (hover:hover){html body .v12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
-@media (max-width:767px){html body .v12{bottom:-18px}html body .v12 button{height:30px}}
-/* 2: ganzer Block im Blau von «Kontakt & Standort», Karten wie vorher */
-html[data-k="2"] body #leistungen.prices{background:linear-gradient(to bottom,rgba(18,17,16,0) calc(100% - 130px),#121110 100%),#121110 url(img/bg_dunkel.webp) 0 var(--korn,0)/640px 640px repeat!important}
-html[data-k="2"] body #leistungen.prices.prices::before{content:""!important;display:block!important;position:absolute;inset:0!important;height:auto!important;z-index:-1;filter:none;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B!important;-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 20px,rgba(0,0,0,0.18) 48px,rgba(0,0,0,0.42) 76px,rgba(0,0,0,0.67) 105px,rgba(0,0,0,0.88) 136px,rgba(0,0,0,1) 170px,rgba(0,0,0,1) calc(100% - 150px),rgba(0,0,0,0.88) calc(100% - 120px),rgba(0,0,0,0.67) calc(100% - 93px),rgba(0,0,0,0.42) calc(100% - 68px),rgba(0,0,0,0.18) calc(100% - 42px),rgba(0,0,0,0.04) calc(100% - 18px),rgba(0,0,0,0) calc(100% - 0px))!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
-@media (max-width:899px){html[data-k="2"] body #leistungen.prices.prices::before{-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important;mask:linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0.04) 14px,rgba(0,0,0,0.18) 34px,rgba(0,0,0,0.42) 54px,rgba(0,0,0,0.67) 74px,rgba(0,0,0,0.88) 96px,rgba(0,0,0,1) 120px,rgba(0,0,0,1) calc(100% - 110px),rgba(0,0,0,0.88) calc(100% - 88px),rgba(0,0,0,0.67) calc(100% - 68px),rgba(0,0,0,0.42) calc(100% - 50px),rgba(0,0,0,0.18) calc(100% - 31px),rgba(0,0,0,0.04) calc(100% - 13px),rgba(0,0,0,0) calc(100% - 0px))!important}}
-html[data-k="2"] body #leistungen .waben3 polygon{stroke:#BACCE2;opacity:.1}
-html[data-k="2"] body #leistungen .h2{color:#F1ECE2}
-html[data-k="2"] body #leistungen .h2::before{background:var(--metal)}
-html[data-k="2"] body #leistungen .p-head p{color:#D5DAE0}
-html[data-k="2"] body #leistungen .ask-t{color:#F1ECE2}
-html[data-k="2"] body #leistungen .ask .btn:focus-visible{outline-color:#F1ECE2}
-</style>
 <script id="schalter-js">(function(){
 var d=document.documentElement,w=document.querySelector(".v12");if(!w)return;var b=w.querySelectorAll("button");
 function zeig(v){d.setAttribute("data-k",v);for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
@@ -2005,66 +2085,10 @@ w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k)re
  var n=w.getBoundingClientRect().top-y;if(Math.abs(n)>.5)window.scrollBy({top:n,behavior:"instant"});
  try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
 })();</script>
-<style id="rund-16-12">
-/* 2: Karten rund wie in 1, die goldene Linie laeuft oben in der Rundung aus */
-html[data-k="2"] body #leistungen .board{border:0;border-radius:20px;overflow:hidden;padding:25px 21px 15px;box-shadow:inset 0 3px 0 var(--paper-acc),inset 0 0 0 1px var(--paper-line)}
-@media (min-width:900px){html[data-k="2"] body #leistungen .board{padding:31px 33px 19px}}
-@media (min-width:900px) and (max-height:800px){html[data-k="2"] body #leistungen .board{padding-top:23px!important;padding-bottom:13px!important}}
-</style>
 <script id="anker-js">/* direkter Link auf einen Block: nach dem Laden genau zur Ueberschrift wie ueber das Menue, ausser es wird schon geblaettert */
 (function(){var s=/^#[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(!s||s.tagName!=="SECTION")return;
 var frei=true,h=s.querySelector("h2")||s,k=document.querySelector(".head");["wheel","touchstart","pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){frei=false},{once:true,passive:true})});
 function hin(){if(!frei)return;for(var i=0;i<2;i++){var o=k?Math.max(0,k.offsetHeight+(parseFloat(getComputedStyle(k).top)||0)):0,d=h.getBoundingClientRect().top-o-18;if(Math.abs(d)>3)scrollBy({top:d,behavior:"instant"})}}
 function los(){hin();setTimeout(hin,350)}if(document.readyState==="complete")los();else addEventListener("load",los)})();</script>
-<style id="team-16-12">
-/* Impressum und Datenschutz in der Schrift der Seite */
-dialog{font-family:var(--sans,Archivo,system-ui,sans-serif)}
-/* 2: kleine Zusaetze auf hellen Karten lesbar (wie das Grau der Karte gedacht war) */
-html[data-k="2"].v-new body #leistungen .nw-sub{color:var(--paper-muted)}
-/* Rest des alten goldenen Strichs unter dem weissen Rahmen von Heute */
-html.v-new body .tile.is-today::before{display:none}
-/* helle Haarlinie am Telefon zwischen den zwei Bloecken */
-html body .about.about{margin-bottom:-1px}
-/* Safari: schwarzes Quadrat auf Kontakt, solange Route planen noch unter dem Rand liegt */
-html body .contact .c-btns .btn{transform:translateZ(0)}
-/* Telefon quer ab 900: die Hoehe fuer flache Laptops gilt hier nicht */
-@media (orientation:landscape) and (max-height:500px) and (min-width:900px){html body .stage{height:calc(100svh - 104px)!important;min-height:250px!important}}
-/* 320: Route planen passt in den Rahmen */
-@media (max-width:345px){html body .stage .cta .btn:not([href^="tel:"]){font-size:13.5px;gap:6px;padding-left:10px;padding-right:10px}}
-/* Links unten mit dem Finger treffbar, Zeile bleibt gleich hoch */
-html body .jr-fuss a{padding-top:12px;padding-bottom:12px}
-</style>
-<style id="kante-16-12">
-/* Block 2 beginnt genau in der Farbe, in der Block 1 endet, die Koernung kommt weich dazu */
-html body .about.about.about.about{background:linear-gradient(#121110 0,rgba(18,17,16,.94) 40px,rgba(18,17,16,.75) 100px,rgba(18,17,16,.45) 170px,rgba(18,17,16,.18) 235px,rgba(18,17,16,0) 290px),#121110 url(img/bg_dunkel.webp) 0 0/640px 640px repeat!important}
-/* Safari: das Foto deckte den unteren Goldrand zu */
-html body .about .arch .hx-in{position:absolute!important;inset:3px;width:auto!important;height:auto!important}
-/* Galerie am Computer: 5 ganze Fotos (schmaler 4), nichts angeschnitten */
-@media (min-width:900px){html body .gal-wrap .strip-x{margin:0 38px;padding-left:2px!important;padding-right:2px!important;scroll-padding:0 2px;grid-auto-columns:calc((100% - 36px)/4)!important}}
-@media (min-width:1200px){html body .gal-wrap .strip-x{grid-auto-columns:calc((100% - 48px)/5)!important}}
-</style>
-<style id="kopf-16-12">
-/* Kopf in einer Zeile; bis 999 steht bei Instagram nur das Zeichen */
-@media (min-width:800px) and (max-width:1099px){
- html body .head{top:0!important}
- html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
- html body .head .mark{grid-row:1!important;grid-column:auto}
- html body .head .head-in>.mark{grid-column:1!important}
- html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
- html body .head .tools{grid-row:1!important;grid-column:3!important}
-}
-@media (min-width:800px) and (max-width:999px){html body .head .mark-alt span{display:none}}
-@media (min-width:660px) and (max-width:799px) and (orientation:landscape) and (max-height:500px){
- html body .head{top:0!important}
- html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
- html body .head .mark{grid-row:1!important;grid-column:auto}
- html body .head .head-in>.mark{grid-column:1!important}
- html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
- html body .head .tools{grid-row:1!important;grid-column:3!important}
- html body .head .nav{gap:14px!important}html body .head .nav a{font-size:14px}html body .head .nav .nav-x{display:none}
- html body .head .mark-alt span{display:none}
-}
-@media (min-width:660px) and (orientation:landscape) and (max-height:500px){html body .head-in{min-height:52px}html body .stage{height:calc(100svh - 60px)!important}}
-</style>
 </body>
 </html>
