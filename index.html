@@ -1339,6 +1339,9 @@ html body .about.about.about{background-clip:border-box!important;background-ori
 .gold polygon.g2{opacity:.16;transition-duration:.3s}
 html body .about .arch img{object-position:38% 60%}
 @media (prefers-reduced-motion:reduce){.gold polygon{transition:none}}
+/* 16.12 Waben laufen unten weich aus */
+html:not([data-start="foto"]) body .stage svg.gold.gold{-webkit-mask:linear-gradient(#000 64%,transparent 94%);mask:linear-gradient(#000 64%,transparent 94%)}
+html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%),linear-gradient(#000 64%,transparent 94%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 30%,#000 62%),linear-gradient(#000 64%,transparent 94%);mask-composite:intersect}
 </style>
 </head>
 <body>
