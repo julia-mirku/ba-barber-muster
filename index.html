@@ -1021,7 +1021,8 @@ document.addEventListener("click",function(e){
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({top:Math.max(0,y),behavior:rm?"auto":"smooth"});
   history.replaceState(null,"","#"+id);
-  setTimeout(function(){var d=h.getBoundingClientRect().top-hb-18;if(Math.abs(d)>3){window.scrollBy({top:d,behavior:"auto"});}},rm?60:900);
+  var selbst=false;["wheel","touchstart","pointerdown","keydown"].forEach(function(n){addEventListener(n,function(){selbst=true},{once:true,passive:true})});
+  setTimeout(function(){var d=h.getBoundingClientRect().top-hb-18;if(!selbst&&Math.abs(d)>3){window.scrollBy({top:d,behavior:"auto"});}},rm?60:900);
 });
 </script>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style id="telefon-25-11">
@@ -1456,7 +1457,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
           </article>
           <article class="board nw nw-bart" aria-labelledby="h-bart">
             <h3 id="h-bart">Pflege für daheim <svg viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg></h3>
-            <p class="nw-bart-l">Wax und Bartöl.<br>Geschenk beim ersten Besuch: Wax, Bartöl oder Powder&nbsp;Wax nach&nbsp;Wahl</p>
+            <p class="nw-bart-l">Wax und Bartöl.<br>Geschenk beim ersten Besuch: Wax, Bartöl oder Powder&nbsp;Wax nach&nbsp;Wahl.</p>
             <div class="nw-bart-f"><span class="big"><small>je CHF</small><b>15.–</b></span>
             <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Wax%20und%20Bart%C3%B6l%20f%C3%BCr%20daheim." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg> WhatsApp</a></div>
           </article>
@@ -1648,12 +1649,13 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
   var DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
   var pick=document.getElementById("pick"),pd2=document.getElementById("pick-d"),pt=document.getElementById("pick-t");
   var dbs=document.querySelectorAll(".days .dbtn");
+  var feier={};
   function timeOf(n){for(var q=0;q<tiles.length;q++){if((" "+tiles[q].getAttribute("data-days")+" ").indexOf(" "+n+" ")>-1){var tm=tiles[q].querySelector(".time");return {tile:tiles[q],txt:tm?tm.textContent:""};}}return null;}
   function choose(n){
     var r=timeOf(n);if(!r){return;}
     for(var q=0;q<dbs.length;q++){var on=dbs[q].getAttribute("data-d")===String(n);dbs[q].setAttribute("aria-pressed",on?"true":"false");dbs[q].parentNode.classList.toggle("d-sel",on);}
     for(var q2=0;q2<tiles.length;q2++){tiles[q2].classList.toggle("is-sel",tiles[q2]===r.tile);}
-    if(pd2&&pt&&pick){pd2.textContent=DN[n]+(n===d?", heute":(n===(d+1)%7?", morgen":""))+" ";pt.textContent=r.txt;pick.classList.toggle("zu",r.tile.classList.contains("off"));}
+    if(pd2&&pt&&pick){pd2.textContent=DN[n]+(n===d?", heute":(n===(d+1)%7?", morgen":""))+" ";pt.textContent=feier[n]?"geschlossen":r.txt;pick.classList.toggle("zu",!!feier[n]||r.tile.classList.contains("off"));}
   }
   for(var q3=0;q3<dbs.length;q3++){dbs[q3].addEventListener("click",function(){choose(parseInt(this.getAttribute("data-d"),10));});}
   choose(d);
@@ -1667,8 +1669,10 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
     function ds(x){return x.getMonth()+1+"-"+x.getDate();}
     function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);}
     var FT={};
-    [Y,Y+1].forEach(function(yy){var E=easter(yy);["1-1","1-2","8-1","11-1","12-25","12-26"].forEach(function(k){FT[yy+"-"+k]=1;});[-2,1,39,50].forEach(function(n){var x=plus(E,n);FT[yy+"-"+ds(x)]=1;});});
+    [Y,Y+1].forEach(function(yy){var E=easter(yy);["1-1","8-1","11-1","12-25","12-26"].forEach(function(k){FT[yy+"-"+k]=1;});[-2,1,39,50].forEach(function(n){var x=plus(E,n);FT[yy+"-"+ds(x)]=1;});});
     function isFT(x){return !!FT[x.getFullYear()+"-"+ds(x)];}
+    if(isFT(now)){feier[d]=1;for(var f1=0;f1<tiles.length;f1++){tiles[f1].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}choose(d);}
+    if(isFT(plus(now,1))){feier[(d+1)%7]=1;}
     var HRS={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8.5,17]},hh=Z.h+Z.mi/60,o=HRS[d];
     function two(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?"0":"")+h+"."+(m<10?"0":"")+m;}
     function nextOpen(){for(var n=1;n<9;n++){var x=plus(now,n),w=x.getDay();if(HRS[w]&&!isFT(x)){return (n===1?"Morgen":DN[w])+" ab "+two(HRS[w][0]);}}return "";}
@@ -1729,8 +1733,9 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
     if(!st||!pv||!nx){return;}
     function step(){var f=st.querySelector(".crop");return f?(f.getBoundingClientRect().width+12):300;}
     function upd(){pv.disabled=st.scrollLeft<4;nx.disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4;}
-    pv.addEventListener("click",function(){st.scrollBy({left:-step(),behavior:"smooth"});});
-    nx.addEventListener("click",function(){st.scrollBy({left:step(),behavior:"smooth"});});
+    var zi=null,zt;function geh(r){var s=step(),m=st.scrollWidth-st.clientWidth,x=st.scrollLeft/s,n=zi===null?(r>0?Math.floor(x+.1):Math.ceil(x-.1)):zi;zi=Math.max(0,Math.min(Math.ceil(m/s-.02),n+r));st.scrollTo({left:Math.min(m,zi*s),behavior:"smooth"});clearTimeout(zt);zt=setTimeout(function(){zi=null},700);}
+    pv.addEventListener("click",function(){geh(-1);});
+    nx.addEventListener("click",function(){geh(1);});
     var gLast=0;
     st.addEventListener("wheel",function(e){
       if(innerWidth<900){return;}
@@ -1784,13 +1789,13 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
     return t.replace(/\s+/g," ").trim();}
   [].forEach.call(document.querySelectorAll("#leistungen .menu li, #leistungen .feat"),function(el){
     el.setAttribute("data-wa","");
-    function go(){if(!d.classList.contains("v-new")){return;}window.open(WA+encodeURIComponent("Grüezi, ich möchte einen Termin für "+nameOf(el)+"."),"_blank","noopener");}
+    function go(){if(!d.classList.contains("v-new")){return;}window.open(WA+encodeURIComponent("Grüezi, ich möchte gerne einen Termin: "+nameOf(el)+"."),"_blank","noopener");}
     el.addEventListener("click",go);
     el.addEventListener("keydown",function(e){if(d.classList.contains("v-new")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go();}});
   });
   function a11y(){var on=d.classList.contains("v-new");[].forEach.call(document.querySelectorAll("#leistungen [data-wa]"),function(el){if(on){el.setAttribute("tabindex","0");el.setAttribute("role","link");el.setAttribute("aria-label","Termin per WhatsApp: "+nameOf(el));}else{el.removeAttribute("tabindex");el.removeAttribute("role");el.removeAttribute("aria-label");}});}
   new MutationObserver(a11y).observe(d,{attributes:true,attributeFilter:["class"]});
-  window.__k1wa=function(i){var els=document.querySelectorAll("#leistungen [data-wa]");return WA+encodeURIComponent("Grüezi, ich möchte einen Termin für "+nameOf(els[i])+".");};
+  window.__k1wa=function(i){var els=document.querySelectorAll("#leistungen [data-wa]");return WA+encodeURIComponent("Grüezi, ich möchte gerne einen Termin: "+nameOf(els[i])+".");};
   prog();a11y();
 })();
 </script>
@@ -1802,7 +1807,8 @@ addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200 Gossau SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
 <script>
 (function(){[].forEach.call(document.querySelectorAll("[data-dlg]"),function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();});});
-[].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-zu]")){d.close();}});});})();
+[].forEach.call(document.querySelectorAll("dialog"),function(d){d.addEventListener("click",function(e){var b=d.getBoundingClientRect(),aus=e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom);if(aus||e.target.closest("[data-zu]")){d.close();}});
+["wheel","touchmove"].forEach(function(n){d.addEventListener(n,function(e){if(d.scrollHeight<=d.clientHeight+1||!d.contains(e.target)){e.preventDefault();}},{passive:false});});});})();
 </script>
 <style id="zeilen-v5-15-12">
 html body .p-head p{text-wrap:wrap}
@@ -2010,5 +2016,23 @@ html[data-k="2"] body #leistungen .board{border:0;border-radius:20px;overflow:hi
 var frei=true,h=s.querySelector("h2")||s,k=document.querySelector(".head");["wheel","touchstart","pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){frei=false},{once:true,passive:true})});
 function hin(){if(!frei)return;for(var i=0;i<2;i++){var o=k?Math.max(0,k.offsetHeight+(parseFloat(getComputedStyle(k).top)||0)):0,d=h.getBoundingClientRect().top-o-18;if(Math.abs(d)>3)scrollBy({top:d,behavior:"instant"})}}
 function los(){hin();setTimeout(hin,350)}if(document.readyState==="complete")los();else addEventListener("load",los)})();</script>
+<style id="team-16-12">
+/* Impressum und Datenschutz in der Schrift der Seite */
+dialog{font-family:var(--sans,Archivo,system-ui,sans-serif)}
+/* 2: kleine Zusaetze auf hellen Karten lesbar (wie das Grau der Karte gedacht war) */
+html[data-k="2"].v-new body #leistungen .nw-sub{color:var(--paper-muted)}
+/* Rest des alten goldenen Strichs unter dem weissen Rahmen von Heute */
+html.v-new body .tile.is-today::before{display:none}
+/* helle Haarlinie am Telefon zwischen den zwei Bloecken */
+html body .about.about{margin-bottom:-1px}
+/* Safari: schwarzes Quadrat auf Kontakt, solange Route planen noch unter dem Rand liegt */
+html body .contact .c-btns .btn{transform:translateZ(0)}
+/* Telefon quer ab 900: die Hoehe fuer flache Laptops gilt hier nicht */
+@media (orientation:landscape) and (max-height:500px) and (min-width:900px){html body .stage{height:calc(100svh - 104px)!important;min-height:250px!important}}
+/* 320: Route planen passt in den Rahmen */
+@media (max-width:345px){html body .stage .cta .btn:not([href^="tel:"]){font-size:13.5px;gap:6px;padding-left:10px;padding-right:10px}}
+/* Links unten mit dem Finger treffbar, Zeile bleibt gleich hoch */
+html body .jr-fuss a{padding-top:12px;padding-bottom:12px}
+</style>
 </body>
 </html>
