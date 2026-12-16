@@ -1413,7 +1413,7 @@ html:not([data-start="foto"]) body .stage svg.waben.waben{-webkit-mask:linear-gr
     </div>
     <div class="about">
       <div class="wrap">
-        <figure class="arch r" aria-hidden="true"><span class="hx-in"><img src="img/stuhl_spiegel.jpg" alt="" width="1020" height="1340" loading="lazy"></span></figure>
+        <figure class="arch r" aria-hidden="true"><span class="hx-in"><img src="stuhl_abend.jpg" alt="" width="1020" height="1340" loading="lazy"></span></figure>
         <div class="ab r">
           <p class="ab-k">Unser Motto</p>
           <p class="ab-lead">Moderne Haarschnitte <br>für&nbsp;den <em>modernen&nbsp;Mann</em></p>
@@ -1869,7 +1869,7 @@ var g1=neu("licht",st,sv.nextSibling),w2=neu("waben2",ab,ab.firstChild),g2=neu("
 function leeren(s){while(s.firstChild)s.removeChild(s.firstChild)}
 function ecken(x,y,r){var p=[];for(var n=0;n<6;n++){var a=Math.PI/3*n+Math.PI/6;p.push((x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1))}return p.join(" ")}
 function poly(s,pts){var e=document.createElementNS(NS,"polygon");e.setAttribute("points",pts);s.appendChild(e);return e}
-function netz(W,H,c,r,f){var dx=(r+7)*Math.sqrt(3),dy=(r+7)*1.5;for(var j=Math.floor((-r-c.y)/dy);j*dy+c.y<H+r+7;j++){if(j*dy+c.y<-r-7)continue;var o=((j%2)+2)%2?dx/2:0;for(var i=Math.floor((-dx-c.x)/dx)-1;i*dx+c.x+o<W+dx;i++){var x=i*dx+c.x+o;if(x>-dx)f(x,j*dy+c.y)}}}
+function netz(W,H,c,r,f){var dx=(r+7)*Math.sqrt(3),dy=(r+7)*1.5;for(var j=Math.floor((-r-c.y)/dy);j*dy+c.y<H+r+7;j++){if(j*dy+c.y<-r-77)continue;var o=((j%2)+2)%2?dx/2:0;for(var i=Math.floor((-dx-c.x)/dx)-1;i*dx+c.x+o<W+dx;i++){var x=i*dx+c.x+o;if(x>-dx)f(x,j*dy+c.y)}}}
 function bau(){var p0=sv.firstChild;if(!p0)return;var W=st.clientWidth,H=st.clientHeight,A=ab.clientHeight,L=pr?pr.clientHeight:0,k=[W,H,A,L,p0.getAttribute("points")].join("|");if(k===von)return;von=k;
  an=[];letzt=null;Z=[];N=[];var o=ab.getBoundingClientRect(),T=[].map.call(ab.querySelectorAll(".ab>*"),function(e){var b=e.getBoundingClientRect();return[b.left-o.left-4,b.top-o.top-4,b.right-o.left+4,b.bottom-o.top+4]});[g1,g2,w2].forEach(leeren);
  g1.setAttribute("viewBox","0 0 "+W+" "+H);g2.setAttribute("viewBox","0 0 "+W+" "+A);w2.setAttribute("viewBox","0 0 "+W+" "+A);
@@ -2033,6 +2033,15 @@ html body .contact .c-btns .btn{transform:translateZ(0)}
 @media (max-width:345px){html body .stage .cta .btn:not([href^="tel:"]){font-size:13.5px;gap:6px;padding-left:10px;padding-right:10px}}
 /* Links unten mit dem Finger treffbar, Zeile bleibt gleich hoch */
 html body .jr-fuss a{padding-top:12px;padding-bottom:12px}
+</style>
+<style id="kante-16-12">
+/* Block 2 beginnt genau in der Farbe, in der Block 1 endet, die Koernung kommt weich dazu */
+html body .about.about.about.about{background:linear-gradient(#121110 0,rgba(18,17,16,.94) 40px,rgba(18,17,16,.75) 100px,rgba(18,17,16,.45) 170px,rgba(18,17,16,.18) 235px,rgba(18,17,16,0) 290px),#121110 url(img/bg_dunkel.webp) 0 0/640px 640px repeat!important}
+/* Safari: das Foto deckte den unteren Goldrand zu */
+html body .about .arch .hx-in{position:absolute!important;inset:3px;width:auto!important;height:auto!important}
+/* Galerie am Computer: 5 ganze Fotos (schmaler 4), nichts angeschnitten */
+@media (min-width:900px){html body .gal-wrap .strip-x{margin:0 38px;padding-left:2px!important;padding-right:2px!important;scroll-padding:0 2px;grid-auto-columns:calc((100% - 36px)/4)!important}}
+@media (min-width:1200px){html body .gal-wrap .strip-x{grid-auto-columns:calc((100% - 48px)/5)!important}}
 </style>
 </body>
 </html>
