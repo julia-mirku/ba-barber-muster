@@ -2043,5 +2043,28 @@ html body .about .arch .hx-in{position:absolute!important;inset:3px;width:auto!i
 @media (min-width:900px){html body .gal-wrap .strip-x{margin:0 38px;padding-left:2px!important;padding-right:2px!important;scroll-padding:0 2px;grid-auto-columns:calc((100% - 36px)/4)!important}}
 @media (min-width:1200px){html body .gal-wrap .strip-x{grid-auto-columns:calc((100% - 48px)/5)!important}}
 </style>
+<style id="kopf-16-12">
+/* Kopf in einer Zeile; bis 999 steht bei Instagram nur das Zeichen */
+@media (min-width:800px) and (max-width:1099px){
+ html body .head{top:0!important}
+ html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
+ html body .head .mark{grid-row:1!important;grid-column:auto}
+ html body .head .head-in>.mark{grid-column:1!important}
+ html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
+ html body .head .tools{grid-row:1!important;grid-column:3!important}
+}
+@media (min-width:800px) and (max-width:999px){html body .head .mark-alt span{display:none}}
+@media (min-width:660px) and (max-width:799px) and (orientation:landscape) and (max-height:500px){
+ html body .head{top:0!important}
+ html body .head-in{grid-template-columns:auto 1fr auto!important;column-gap:16px!important;min-height:60px}
+ html body .head .mark{grid-row:1!important;grid-column:auto}
+ html body .head .head-in>.mark{grid-column:1!important}
+ html body .head .nav{grid-row:1!important;grid-column:2!important;height:48px!important;margin:0!important;padding:0!important;border-bottom:0!important;justify-content:flex-end!important;gap:22px!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
+ html body .head .tools{grid-row:1!important;grid-column:3!important}
+ html body .head .nav{gap:14px!important}html body .head .nav a{font-size:14px}html body .head .nav .nav-x{display:none}
+ html body .head .mark-alt span{display:none}
+}
+@media (min-width:660px) and (orientation:landscape) and (max-height:500px){html body .head-in{min-height:52px}html body .stage{height:calc(100svh - 60px)!important}}
+</style>
 </body>
 </html>
