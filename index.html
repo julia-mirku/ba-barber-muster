@@ -1147,7 +1147,7 @@ html.ld-on body .about::before,html.ld-on body .about::after,html.ld-on body .cr
 @media (prefers-reduced-motion:reduce){html.ld-js body .about::before,html.ld-js body .about::after,html.ld-js body .crops::before,html.ld-js body .crops::after,html.ld-js body .reviews::before,html.ld-js body .reviews::after,html.ld-js body .hours::before,html.ld-js body .hours::after,html.ld-js body .contact::before,html.ld-js body .contact::after,html.ld-js body footer.foot::before,html.ld-js body footer.foot::after{-webkit-clip-path:none;clip-path:none;transition:none}}
 </style>
 <script id="led-fliessen-js">(function(){var d=document.documentElement,V=700,S='.about,.crops,.reviews,.hours,.contact,footer.foot';
-function calc(){var els=document.querySelectorAll(S),y0=null;for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e,'::before'),t=e.getBoundingClientRect().top+scrollY+(parseFloat(cs.top)||0),h=parseFloat(cs.height)||e.offsetHeight;if(y0===null)y0=t;e.style.setProperty('--ld',((t-y0)/V).toFixed(3)+'s');e.style.setProperty('--lt',(h/V).toFixed(3)+'s');}}
+function calc(){var els=[document.querySelector('.about'),document.querySelector('.page')],y0=null;for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e,'::before'),t=e.getBoundingClientRect().top+scrollY+(parseFloat(cs.top)||0),h=parseFloat(cs.height)||e.offsetHeight;if(y0===null)y0=t;e.style.setProperty('--ld',((t-y0)/V).toFixed(3)+'s');e.style.setProperty('--lt',(h/V).toFixed(3)+'s');}}
 function go(){if(d.classList.contains('ld-on'))return;calc();d.classList.add('ld-on');removeEventListener('scroll',on);}
 function on(){if(scrollY>2)go();}
 function init(){d.classList.add('ld-js');calc();if(scrollY>2)requestAnimationFrame(go);else addEventListener('scroll',on,{passive:true});}
@@ -1244,6 +1244,102 @@ dialog h2{margin:0 0 14px;font-size:26px}dialog p{margin:0 0 14px}dialog::backdr
 html body .about.about.about{background:#121110 url(img/bg_dunkel.webp) 0 0/640px 640px repeat content-box!important;padding-bottom:40px}
 html body .about.about>.wrap{margin-bottom:-40px}
 </style>
+<style id="ideen-auto">
+/* Idee A: das Leder ihres Barberstuhls. Geknöpft liegt es hinter allem, glatt unter jedem Text. */
+html body .page{background:linear-gradient(rgba(16,14,15,.16),rgba(16,14,15,.16)),url(img/leder_geknoepft.webp) 50% 0/660px 640px repeat #1d1b1f!important}
+
+html body .hours.hours,html body .contact.contact,html body .reviews.reviews,html body footer.foot.foot{background:none!important;border:0}
+/* Lichtleisten: ein durchgehendes Paar hinter allen Polstern */
+html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{content:none!important;display:none!important}
+html body .page.page{position:relative;isolation:isolate}
+html body .page::before,html body .page::after{content:"";position:absolute;top:0;bottom:0;width:min(380px,28vw);z-index:-1;pointer-events:none}
+html body .page::before{left:0;background:linear-gradient(to right,rgba(232,222,200,.12) 0,rgba(242,232,210,.3) 12px,#FFF6E4 16px,#FFF6E4 21px,rgba(248,238,214,.62) 22px,rgba(238,226,200,.34) 30px,rgba(232,218,192,.2) 12%,rgba(228,212,186,.1) 30%,rgba(224,208,182,.04) 55%,rgba(222,206,180,0) 80%)}
+html body .page::after{right:0;background:linear-gradient(to left,rgba(232,222,200,.12) 0,rgba(242,232,210,.3) 12px,#FFF6E4 16px,#FFF6E4 21px,rgba(248,238,214,.62) 22px,rgba(238,226,200,.34) 30px,rgba(232,218,192,.2) 12%,rgba(228,212,186,.1) 30%,rgba(224,208,182,.04) 55%,rgba(222,206,180,0) 80%)}
+
+
+
+
+@media (max-width:899px){
+  html body .page::before,html body .page::after{width:110px}
+  html body .page::before{background:linear-gradient(to right,rgba(232,222,200,.1) 0,#FFF6E4 6px,#FFF6E4 9px,rgba(248,238,214,.55) 10px,rgba(238,226,200,.26) 16px,rgba(230,214,190,.1) 40%,rgba(222,206,180,0) 100%)}
+  html body .page::after{background:linear-gradient(to left,rgba(232,222,200,.1) 0,#FFF6E4 6px,#FFF6E4 9px,rgba(248,238,214,.55) 10px,rgba(238,226,200,.26) 16px,rgba(230,214,190,.1) 40%,rgba(222,206,180,0) 100%)}
+  
+  
+}
+html.ld-js body .page::before,html.ld-js body .page::after{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);transition:-webkit-clip-path var(--lt,1s) linear var(--ld,0s),clip-path var(--lt,1s) linear var(--ld,0s)}
+html.ld-on body .page::before,html.ld-on body .page::after{-webkit-clip-path:inset(0);clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){html.ld-js body .page::before,html.ld-js body .page::after{-webkit-clip-path:none;clip-path:none;transition:none}}
+
+/* Schatten unter Block 2, die Lichtlinie läuft hindurch */
+
+@media (max-width:899px){}
+
+/* Polster: glattes Leder, Keder, Goldnaht */
+html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap,html body .foot .polster{position:relative;isolation:isolate;box-sizing:border-box;border-radius:26px;background:radial-gradient(120% 90% at 50% 0,rgba(255,250,240,.07),rgba(255,250,240,0) 60%),url(img/leder_glatt.webp) 0 0/450px 450px #2b282d;
+box-shadow:0 0 0 1px #121013,0 0 0 2px #37333a,0 0 0 4px #77717e,0 0 0 6px #4d4852,0 0 0 8px #151316,0 12px 20px 6px rgba(6,5,7,.6),0 30px 50px 4px rgba(6,5,7,.45),inset 0 0 34px rgba(8,7,9,.55)}
+html body .reviews>.wrap::after,html body .hours>.wrap::after,html body .contact>.wrap::after,html body .foot .polster::after{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(208,171,100,.62);border-radius:18px;pointer-events:none;z-index:-1;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.75))}
+
+
+
+
+
+
+html body .reviews .quotes .who,html body .nw-big .who{color:#C9C0B0}
+html body .tile.off .time{color:#C9C0B0}
+html body .reviews .quotes li{border-color:rgba(226,214,190,.16)}
+html body .foot .polster{padding:16px 24px 10px}
+html body .foot .foot-in{border:0;padding-top:0;margin:0;max-width:none}
+@media (min-width:900px){
+  
+  html body .crops{padding-top:14px}
+  html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap{width:calc(100% - 80px);max-width:1200px;margin-left:auto;margin-right:auto;padding:46px 48px 48px!important}
+  html body .reviews{padding-top:96px}
+  html body .hours,html body .contact{padding-top:96px}
+  html body footer.foot{margin-top:0;padding:88px 40px 72px}
+  html body .foot .polster{max-width:620px;margin:0 auto}
+  html body .reviews>.wrap{grid-template-columns:minmax(0,397fr) minmax(0,667fr)!important;column-gap:40px!important}
+  html body .contact .card{grid-template-columns:1fr 1fr;padding-left:36px;padding-right:36px;column-gap:32px}
+  
+  
+  
+}
+@media (max-width:899px){
+  html body .page{background-size:auto,440px 427px!important}
+  html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap,html body .foot .polster{border-radius:20px;background-size:auto,380px 380px}
+  html body .reviews>.wrap::after,html body .hours>.wrap::after,html body .contact>.wrap::after,html body .foot .polster::after{inset:7px;border-radius:14px}
+  
+  
+  
+  html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap{width:auto;margin-left:16px;margin-right:16px;padding:28px 14px 24px!important}
+  html body .reviews,html body .hours,html body .contact{padding-top:76px}
+  html body .crops{padding-top:24px}
+  html body footer.foot{padding-top:70px;padding-bottom:56px}
+  
+  html body .reviews .quotes li{column-gap:8px;grid-template-columns:22px minmax(0,1fr)}
+}
+@media (min-width:900px) and (max-width:1199px){
+  
+  
+}
+@media (max-width:400px){
+  html body .reviews .h2,html body .hours .h2,html body .contact .h2{font-size:min(26px,6.6vw)}
+}
+</style>
+<style id="julia-16-12">
+/* Uebergang vom hellen Block 3 in das Leder: erst dunkel, dann taucht das Leder auf */
+html body .crops.crops{background-image:linear-gradient(to bottom,#121110 0,rgba(18,17,16,.9) 50px,rgba(18,17,16,.5) 150px,rgba(18,17,16,0) 290px)!important}
+/* Deckenstreifen mit harter Kante entfaellt, die Lichtleisten laufen weich aus */
+html body .prices.prices::before,html body .prices.prices::after{content:none!important;display:none!important}
+html body .about.about.about{background-clip:border-box!important;background-origin:border-box!important}
+/* Goldenes Licht in den Waben unter der Maus */
+.stage svg.gold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gold polygon{fill:#E9B95A;fill-opacity:0;stroke:#FFD98A;stroke-width:4.5;stroke-linejoin:round;opacity:0;transition:opacity .55s ease,fill-opacity .55s ease}
+.gold polygon.g0{opacity:1;fill-opacity:.16;filter:drop-shadow(0 0 7px #FFCF70) drop-shadow(0 0 22px #E2A63C);transition-duration:.12s}
+.gold polygon.g1{opacity:.5;fill-opacity:.05;filter:drop-shadow(0 0 9px #E2A63C);transition-duration:.2s}
+.gold polygon.g2{opacity:.16;transition-duration:.3s}
+html body .about .arch img{object-position:38% 60%}
+@media (prefers-reduced-motion:reduce){.gold polygon{transition:none}}
+</style>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur&nbsp;Ansicht.</div>
@@ -1305,7 +1401,7 @@ html body .about.about>.wrap{margin-bottom:-40px}
     </div>
     <div class="about">
       <div class="wrap">
-        <figure class="arch r" aria-hidden="true"><span class="hx-in"><img src="img/stuhl.jpg" alt="" width="837" height="1100" loading="lazy"></span></figure>
+        <figure class="arch r" aria-hidden="true"><span class="hx-in"><img src="img/stuhl_spiegel.jpg" alt="" width="1020" height="1340" loading="lazy"></span></figure>
         <div class="ab r">
           <p class="ab-k">Unser Motto</p>
           <p class="ab-lead">Moderne Haarschnitte <br>für&nbsp;den <em>modernen&nbsp;Mann</em></p>
@@ -1366,16 +1462,16 @@ html body .about.about>.wrap{margin-bottom:-40px}
     <div class="gal-wrap">
     <button type="button" class="gal-b gal-p" aria-label="Vorherige Fotos"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
     <div class="strip-x">
-      <figure class="crop gx r" style="--d:0.00s"><span class="cin"><img src="img/g1.jpg" alt="Schnitt mit sauberem Übergang im Nacken" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.08s"><span class="cin"><img src="img/g6.jpg" alt="Fade mit gestyltem Deckhaar" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.16s"><span class="cin"><img src="img/g4.jpg" alt="Kontur mit dem Rasiermesser" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.24s"><span class="cin"><img src="img/s2.jpg" alt="Empfang mit Logo und Waschplatz" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g5.jpg" alt="Dunkles Haar mit Fade, von hinten" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g3.jpg" alt="Strukturierter Schnitt mit längerem Nacken" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g8.jpg" alt="Bart mit klarer Kontur" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g2.jpg" alt="Leuchtschild mit dem Logo" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g7.jpg" alt="Klassischer Schnitt mit weichem Nacken" width="900" height="1200" loading="lazy"></span></figure>
-      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/haus.jpg" alt="Schaufenster und Eingang des Studios" width="900" height="1200" loading="lazy"></span></figure>
+      <figure class="crop gx r" style="--d:0.00s"><span class="cin"><img src="img/g1.jpg" alt="Schnitt mit sauberem Übergang im Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.08s"><span class="cin"><img src="img/g6.jpg" alt="Fade mit gestyltem Deckhaar" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.16s"><span class="cin"><img src="img/g4.jpg" alt="Kontur mit dem Rasiermesser" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.24s"><span class="cin"><img src="img/s2.jpg" alt="Empfang mit Logo und Waschplatz" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g5.jpg" alt="Dunkles Haar mit Fade, von hinten" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g3.jpg" alt="Strukturierter Schnitt mit längerem Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g8.jpg" alt="Bart mit klarer Kontur" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g2.jpg" alt="Leuchtschild mit dem Logo" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/g7.jpg" alt="Klassischer Schnitt mit weichem Nacken" width="900" height="1200" loading="eager" decoding="async"></span></figure>
+      <figure class="crop gx r" style="--d:0.32s"><span class="cin"><img src="img/haus.jpg" alt="Schaufenster und Eingang des Studios" width="900" height="1200" loading="eager" decoding="async"></span></figure>
     </div>
     <button type="button" class="gal-b gal-n" aria-label="Weitere Fotos"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>›</b></button>
     </div>
@@ -1447,11 +1543,13 @@ html body .about.about>.wrap{margin-bottom:-40px}
   </section>
 </main>
 <footer class="foot">
+<div class="polster">
   <nav class="foot-in" aria-label="Rechtliches">
     <button type="button" data-dlg="impressum">Impressum</button>
     <button type="button" data-dlg="datenschutz">Datenschutz</button>
   </nav>
   <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
+</div>
 </footer>
 <div class="nw-prog" aria-hidden="true"><i></i></div>
 <div class="ribbon" aria-hidden="true">Entwurf, nur zur Ansicht</div>
@@ -1738,16 +1836,23 @@ function los(){text();bau();var tw=W0();window.addEventListener("resize",functio
 function W0(){return st.clientWidth+"x"+st.clientHeight;}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(los);}else{window.addEventListener("load",los);}
 })();</script>
-<!-- Umschalter 1-2-3, nur im Entwurf -->
-<div id="v123p" style="height:70px;background:#14141a"></div>
-<style>#v123{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;gap:4px;padding:5px;border-radius:999px;background:#14141af2;box-shadow:0 0 0 1px #ffffff40,0 8px 24px #0006}
-#v123 a{display:grid;place-items:center;width:42px;height:38px;border-radius:999px;font:700 16px/1 system-ui,sans-serif;color:#fff;text-decoration:none;background:none;border:0}
-#v123 a[aria-current]{background:#fff;color:#14141a}@media(hover:hover){#v123 a:not([aria-current]):hover{background:#ffffff33}}</style>
-<div id="v123" role="group" aria-label="Varianten 1, 2 und 3"><a href="./" aria-current=page>1</a><a href="variante-2.html">2</a><a href="variante-3.html">3</a></div>
-<script>/* beim Wechsel bleibt der gleiche Abschnitt im Blick */
-(()=>{const S='v123:'+location.pathname.replace(/[^/]*$/,''),A=()=>[...document.querySelectorAll('section[id],main [id],footer[id]')].filter(e=>e.offsetHeight>200);
-document.querySelectorAll('#v123 a').forEach(a=>a.addEventListener('click',()=>{let s=null;A().forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.4)s=e});sessionStorage.setItem(S,JSON.stringify(s&&scrollY>80?{i:s.id,f:-s.getBoundingClientRect().top/s.offsetHeight}:{}))}));
-const d=sessionStorage.getItem(S);if(!d)return;sessionStorage.removeItem(S);const o=JSON.parse(d),g=()=>{const e=o.i&&document.getElementById(o.i);if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY+o.f*e.offsetHeight,behavior:'instant'})};
-g();addEventListener('load',()=>{g();setTimeout(g,350)})})()</script>
+<script>
+/* 16.12: die Wabe unter der Maus leuchtet golden, die Nachbarn glimmen mit */
+(function(){
+var st=document.querySelector(".stage"),sv=document.getElementById("waben");if(!st||!sv)return;
+var NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"svg"),Z=[],von="",an=[],aus=0;
+g.setAttribute("class","gold");g.setAttribute("aria-hidden","true");sv.parentNode.insertBefore(g,sv.nextSibling);
+function bau(){var n=sv.children.length,k=sv.getAttribute("viewBox")+"|"+n+"|"+(n?sv.firstChild.getAttribute("points"):"");if(k===von)return;von=k;an=[];Z=[];while(g.firstChild)g.removeChild(g.firstChild);
+ g.setAttribute("viewBox",sv.getAttribute("viewBox")||"0 0 1 1");
+ [].forEach.call(sv.children,function(p){var c=p.cloneNode(false),q=p.getAttribute("points").split(" ").map(function(s){return s.split(",").map(Number)}),x=0,y=0;q.forEach(function(a){x+=a[0]/6;y+=a[1]/6});c.removeAttribute("class");g.appendChild(c);Z.push({e:c,x:x,y:y,r:Math.hypot(q[0][0]-x,q[0][1]-y)+7})})}
+function leer(){an.forEach(function(z){z.e.removeAttribute("class")});an=[];letzt=null}
+var letzt=null;
+function zeig(x,y){bau();if(!Z.length)return;var b=null,bd=1e9;Z.forEach(function(z){var d=Math.hypot(z.x-x,z.y-y);if(d<bd){bd=d;b=z}});if(b===letzt)return;leer();letzt=b;
+ Z.forEach(function(z){var d=Math.hypot(z.x-b.x,z.y-b.y)/b.r,k=d<.1?"g0":d<1.9?"g1":d<3.6?"g2":"";if(k){z.e.setAttribute("class",k);an.push(z)}})}
+function ort(e){var r=st.getBoundingClientRect();zeig(e.clientX-r.left,e.clientY-r.top);clearTimeout(aus);if(e.pointerType!=="mouse")aus=setTimeout(leer,1100)}
+st.addEventListener("pointermove",ort,{passive:true});st.addEventListener("pointerdown",ort,{passive:true});
+st.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")leer()});
+})();
+</script>
 </body>
 </html>
