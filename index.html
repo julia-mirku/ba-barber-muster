@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-k="2" lang="de-CH" translate="no" class="v-new">
+<html data-k="1" lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1555,6 +1555,40 @@ html:has(dialog[open]){overflow:hidden}
 @media (max-width:799px),(max-width:999px) and (orientation:landscape) and (max-height:500px){html body .head{top:0!important;transition:transform .35s ease}html body .head.weg{transform:translateY(-102%)}}
 @media (prefers-reduced-motion:reduce){html body .head{transition:none!important}}
 </style>
+<style id="foto-oben-17-12">
+/* Foto mit dem Stuhl im ersten Block */
+html body .stage .st-foto{z-index:1;flex:none;align-self:flex-end;width:auto;height:clamp(168px,calc(100svh - 640px),300px);aspect-ratio:3/4;margin:16px 0 0;--cut:34px!important;justify-self:auto}
+html body .st-foto .hx-in{position:absolute!important;inset:3px;width:auto!important;height:auto!important}
+html body .st-foto img{object-position:38% 60%;transition:transform .5s ease,filter .35s ease}
+@media (hover:hover){html body .st-foto:hover img{transform:scale(1.06);filter:saturate(1.12) contrast(1.05) brightness(1.1)}}
+@media (max-width:899px){html body .stage{min-height:600px}html body .stage .stage-low{margin-top:0;padding-top:18px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:501px){html body .stage .st-foto{height:280px}}
+@media (min-width:900px){html body .stage .st-foto{position:absolute;right:var(--pad);top:0;bottom:0;margin:auto 0;height:min(84%,470px);--cut:68px!important}}
+@media (min-width:900px) and (max-width:1279px) and (min-height:501px){html body .stage .st-foto{top:auto;bottom:40px;margin:0;height:min(58%,350px);--cut:50px!important}}
+@media (orientation:landscape) and (max-height:500px){html body .stage{min-height:250px!important}html body .stage .st-foto{position:absolute;left:var(--pad);right:auto;top:12px;bottom:auto;margin:0;height:calc(100% - 116px);--cut:28px!important}}
+@media (min-width:900px) and (max-width:1010px) and (min-height:501px){html body .stage .stage-low{max-width:540px}}
+@media (min-width:1800px) and (min-height:501px){html body .stage .st-foto{height:min(84%,440px);bottom:130px}}
+html body .stage #zelle{z-index:1}
+/* Waben enden weich im Dunkel */
+html body .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,22%,160px);pointer-events:none;background:linear-gradient(rgba(18,17,16,0),rgba(18,17,16,.5) 45%,rgba(18,17,16,.88) 78%,#121110)}
+html body .stage .stage-in{z-index:1}
+html body svg.waben2,html body svg.licht2,html body svg.waben3{display:none}
+/* Faktur 1 ohne Waben vom ersten Block bis zum Leder */
+html body .about.about.about.about{background:linear-gradient(#121110 0,rgba(18,17,16,.94) 30px,rgba(18,17,16,.75) 75px,rgba(18,17,16,.45) 130px,rgba(18,17,16,.18) 185px,rgba(18,17,16,0) 235px),#18160F url(bg_putz_ba.webp) 0 0/640px 640px repeat!important}
+html[data-k] body #leistungen.prices.prices{background:linear-gradient(to bottom,rgba(18,17,16,0) calc(100% - 190px),rgba(18,17,16,.35) calc(100% - 120px),rgba(18,17,16,.8) calc(100% - 45px),#121110 100%),#18160F url(bg_putz_ba.webp) 0 var(--korn,0)/640px 640px repeat!important}
+html[data-k] body #leistungen.prices.prices::before,html[data-k] body #leistungen.prices.prices::after{content:none!important;display:none!important}
+html[data-k] body #leistungen .h2{color:#F1ECE2}
+html[data-k] body #leistungen .h2::before{background:var(--metal)}
+html[data-k] body #leistungen .p-head p{color:#D5DAE0}
+/* Motto als Textblock, bis es in den Preisblock zieht */
+@media (min-width:900px){
+ html body .about .wrap{display:block!important;padding-top:44px!important;padding-bottom:0!important}
+ html body .about .ab{max-width:none;grid-template-columns:1.15fr 1fr;column-gap:64px;grid-template-rows:auto auto 1fr auto}
+ html body .about .ab>*{grid-column:1}
+ html body .about .ab>.ab-l{grid-column:2;grid-row:1/5;margin:0;align-self:center}
+}
+html body .v12{display:none!important}
+</style>
 </head>
 <body>
 <div class="page" id="top">
@@ -1594,6 +1628,7 @@ html:has(dialog[open]){overflow:hidden}
       <div class="zelle" id="zelle" aria-hidden="true"><span>Heute</span><b id="zelle-t">09.00<br>bis 19.00</b></div>
       <div class="stage-in wrap">
         <h1 class="name" id="h-start"><span class="n2">BA <span class="one">Barber</span></span><span class="n3">Studio · Gossau</span></h1>
+        <figure class="arch st-foto" aria-hidden="true"><span class="hx-in"><img src="stuhl_abend.jpg" alt="" width="1020" height="1340" fetchpriority="high"></span></figure>
         <div class="stage-low">
           <div class="facts">
             <a class="today" href="#zeiten" id="heute"><i aria-hidden="true"></i><span id="heute-t">Öffnungszeiten</span></a>
@@ -1615,7 +1650,6 @@ html:has(dialog[open]){overflow:hidden}
     </div>
     <div class="about">
       <div class="wrap">
-        <figure class="arch r" aria-hidden="true"><span class="hx-in"><img src="stuhl_abend.jpg" alt="" width="1020" height="1340" loading="lazy"></span></figure>
         <div class="ab r">
           <p class="ab-k">Unser Motto</p>
           <p class="ab-lead">Moderne Haarschnitte <br>für&nbsp;den <em>modernen&nbsp;Mann</em></p>
@@ -2030,7 +2064,7 @@ var st=document.querySelector(".stage"),sv=document.getElementById("waben"),ze=d
 var NS="http://www.w3.org/2000/svg",ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,erst=true;
 function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^Feiertag/.test(ht.textContent);
 if(!H[d]||ft){zt.textContent="geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
-function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
+function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*,.st-foto");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
 function frei(x,y,r,R,W,H,m){var hx=m.hx*r-6+12,hy=m.hy*r-4+8;if(x-hx<0||x+hx>W||y-hy<0||y+hy>H)return false;for(var i=0;i<R.length;i++){var b=R[i];if(x+hx>b[0]&&x-hx<b[2]&&y+hy>b[1]&&y-hy<b[3])return false;}return true;}
 var MODI=[{hx:2.6,hy:2.5,an:function(d,r,dy){return d<r*2.6;}},{hx:2.6,hy:1,an:function(d,r,dy){return Math.abs(dy)<1&&d<r*2;}},{hx:.87,hy:1,an:function(d,r,dy){return d<1;}}];
 function bau(){
@@ -2098,7 +2132,7 @@ stand(0)})();</script>
 var d=document.documentElement,w=document.querySelector(".v12");if(!w)return;var b=w.querySelectorAll("button");
 function zeig(v){d.setAttribute("data-k",v);for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
 var ab=document.querySelector(".about"),pr=document.getElementById("leistungen");if(ab&&pr){var ko=function(){pr.style.setProperty("--korn",-ab.offsetHeight+"px")};ko();if(window.ResizeObserver)new ResizeObserver(ko).observe(ab)}
-var m=/[?&]v=([12])(?:&|$)/.exec(location.search);if(m)zeig(m[1]);
+
 w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k)return;var y=w.getBoundingClientRect().top;zeig(k.dataset.v);
  var n=w.getBoundingClientRect().top-y;if(Math.abs(n)>.5)window.scrollBy({top:n,behavior:"instant"});
  try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
