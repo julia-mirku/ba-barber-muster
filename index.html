@@ -1639,6 +1639,10 @@ html body .motto .ab-l .t>span{text-wrap:balance}
 /* Telefon quer: Knoepfe enden rechts auf einer Linie mit «geoeffnet» */
 @media (orientation:landscape) and (max-height:500px){html body .stage .cta{justify-content:flex-end}html body .motto .ab-l{grid-template-columns:1fr!important;gap:10px!important}html body .motto .ab-l li{max-width:none!important}html body .motto .ab-l .t{display:flex!important}html body .motto .ab-l .t b,html body .motto .ab-l span span{display:inline!important;margin-top:0!important}}
 </style>
+<style id="zitat-18-12">
+html body .reviews .quotes li:not(.gross) q::after{content:"»";margin-left:4px;font-style:normal;font-weight:800;color:var(--acc-text)}
+@media (max-width:599px){html body .reviews .quotes li:not(.gross) q::after{font-size:24px;line-height:0}}
+</style>
 </head>
 <body>
 <div class="page" id="top">
@@ -1733,7 +1737,7 @@ html body .motto .ab-l .t>span{text-wrap:balance}
           </article>
           <div class="ask r" style="--d:.2s">
             <p class="ask-t">Fragen zu den Preisen oder&nbsp;zu&nbsp;einem&nbsp;Termin? <br class="nur-tel">Wir&nbsp;antworten gerne.</p>
-            <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." rel="noopener" target="_blank">
+            <a class="btn" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20habe%20eine%20Frage." rel="noopener" target="_blank">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
               WhatsApp</a>
           </div>
@@ -1783,7 +1787,7 @@ html body .motto .ab-l .t>span{text-wrap:balance}
       <div class="rv-right">
       <button type="button" class="gal-b rv-b rv-p" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
       <ul class="quotes" tabindex="0" aria-label="Bewertungen von Google">
-        <li class="r gross"><q>The best Barbier in town</q><span class="who">Michael K.</span></li>
+        <li class="r gross"><q>…&nbsp;The best Barbier in town</q><span class="who">Michael K.</span></li>
         <li class="r" style="--d:.08s"><q>Ich habe mir hier den Bart machen lassen und bin sehr&nbsp;zufrieden.<br>Der Bart wurde mit der Rasierklinge sehr sauber und präzise&nbsp;konturiert.<br>Das Ergebnis hat mir richtig gut&nbsp;gefallen.<br>Sehr empfehlenswert!</q><span class="who">Aras Abde</span></li>
         <li class="r"><q>Super Coiffeur, nur zu empfehlen.<br>Seit Jahren Kunde dort, noch nie eine Beschwerde&nbsp;gehabt.</q><span class="who">Kushtrim Musa</span></li>
         <li class="r"><q>Ali ist sehr freundlich und&nbsp;zuvorkommend.<br>Top Service und schöner Haarschnitt auch beim&nbsp;Bart.<br>Vielen Dank und jederzeit wieder.<br>Ich kann BA Barberstudio nur&nbsp;weiterempfehlen.</q><span class="who">Marcel Häberli</span></li>
@@ -1969,7 +1973,7 @@ html body .motto .ab-l .t>span{text-wrap:balance}
     if(isFT(now)){var no=nextOpen();ht.textContent=no?"Feiertag · "+no:"Öffnungszeiten";hl.classList.add("zu");}
     else if(o&&hh<o[0]){ht.textContent="Heute ab "+two(o[0])+" geöffnet";}
     else if(o&&hh<o[1]){ht.textContent="Jetzt geöffnet bis "+two(o[1]);}
-    else{ht.textContent="Geschlossen · "+nextOpen();hl.classList.add("zu");}
+    else{ht.textContent="Geschlossen · "+nextOpen();hl.classList.add("zu");if(o){for(var f3=0;f3<tiles.length;f3++){tiles[f3].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}}}
     if(hl.classList.contains("zu")){for(var nn=1;nn<9;nn++){var xx=plus(now,nn),ww=xx.getDay();if(HRS[ww]&&!isFT(xx)){if(nn<7){wahl(ww);}break;}}}
     }
     stand();
@@ -2103,7 +2107,7 @@ html body .motto .ab-l .t>span{text-wrap:balance}
 var st=document.querySelector(".stage"),sv=document.getElementById("waben"),ze=document.getElementById("zelle"),zt=document.getElementById("zelle-t");if(!st||!sv||!ze)return;
 var NS="http://www.w3.org/2000/svg",ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,erst=true;
 function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^Feiertag/.test(ht.textContent);
-if(!H[d]||ft){zt.textContent="geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
+var zl=ze.querySelector("span"),DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m=ht&&!ft&&H[d]&&ht.textContent.match(/^Geschlossen · (\S+) ab /),n=m?(m[1]==="Morgen"?(d+1)%7:DN.indexOf(m[1])):-1;if(zl)zl.textContent=n>-1&&H[n]?m[1]:"Heute";if(n>-1&&H[n]){zt.classList.remove("zu");zt.innerHTML=H[n]+"<br>bis "+E[n];}else if(!H[d]||ft){zt.textContent="geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
 function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*,.st-foto");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
 function frei(x,y,r,R,W,H,m){var hx=m.hx*r-6+12,hy=m.hy*r-4+8;if(x-hx<0||x+hx>W||y-hy<0||y+hy>H)return false;for(var i=0;i<R.length;i++){var b=R[i];if(x+hx>b[0]&&x-hx<b[2]&&y+hy>b[1]&&y-hy<b[3])return false;}return true;}
 var MODI=[{hx:2.6,hy:2.5,an:function(d,r,dy){return d<r*2.6;}},{hx:2.6,hy:1,an:function(d,r,dy){return Math.abs(dy)<1&&d<r*2;}},{hx:.87,hy:1,an:function(d,r,dy){return d<1;}}];
