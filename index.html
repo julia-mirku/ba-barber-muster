@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-stil="2" data-k="1" lang="de-CH" translate="no" class="v-new">
+<html data-stil="1" data-fond="3" data-k="1" lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1652,7 +1652,7 @@ html body .rv-left .rv-schreib .btn::after{background:var(--metal-btn)}
 @media (hover:hover){html body .rv-left .rv-schreib .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}}
 @media (max-width:899px){html body .rv-left .rv-schreib{margin-top:18px}}
 </style>
-<style id="freie-wabe-21-12">
+<style id="freie-wabe-21-12" media="not all">
 /* Idee «Die freie Wabe»: fünf goldene Waben mit Stern, die sechste ist frei und führt zum Bewertungsfenster */
 html body .rv-left{display:contents}
 html body .reviews>.wrap{gap:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"t" "s" "w" "f" "a" "k"!important}
@@ -1709,7 +1709,7 @@ html body .rv-left .rv-schreib{margin-top:18px}
 @keyframes fw-an{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes fw-lampe{0%{opacity:0}10%{opacity:.8}18%{opacity:.15}34%{opacity:.15}42%{opacity:.9}52%{opacity:.4}70%,100%{opacity:1}}
 </style>
-<style id="ein-stil-21-12">
+<style id="ein-stil-21-12" media="not all">
 /* unter dem ersten Block laeuft eine einzige dunkle Faktur bis zum Ende */
 html body .page{background:#18160F url(bg_putz_ba.webp) 0 0/640px 640px repeat!important}
 html[data-k] body #leistungen.prices.prices{background:linear-gradient(#121110 0,rgba(18,17,16,.9) 30px,rgba(18,17,16,.6) 80px,rgba(18,17,16,.25) 140px,rgba(18,17,16,0) 200px)!important}
@@ -1797,6 +1797,64 @@ html[data-stil="2"] body #leistungen .motto::before{content:"";position:absolute
  html[data-stil="2"] body #leistungen .motto::before{inset:10px 0;box-shadow:0 0 50px 24px rgba(14,13,14,.62)}
 }
 </style>
+<style id="stein-21-12">
+/* Variante 3: ein einziger graublauer Stein mit Goldadern unter der ganzen Seite, vom ersten Block bis zum Fuss */
+html[data-fond="3"] body .page.page{background:url(img/stein_d.webp) 50% 0/1600px 2200px repeat #384756!important}
+html[data-fond="3"] body #leistungen.prices.prices,html[data-fond="3"] body .crops.crops{background:none!important}
+/* erster Block: derselbe Stein, nur im Halbdunkel; das Licht geht nach unten ohne Kante auf */
+html[data-fond="3"] body #start{position:relative}
+html[data-fond="3"] body #start::before{content:"";position:absolute;z-index:-1;inset:0 0 -190px;pointer-events:none;background:linear-gradient(rgba(13,17,23,.80) 0,rgba(13,17,23,.78) 45%,rgba(13,17,23,.66) 62%,rgba(13,17,23,.46) 76%,rgba(13,17,23,.22) 88%,rgba(13,17,23,.07) 95%,rgba(13,17,23,0) 100%)}
+html[data-fond="3"] body .stage.stage{background:none}
+html[data-fond="3"] body .stage::after{content:none}
+html[data-fond="3"] body .stage .stage-img,html[data-fond="3"] body .stage .stage-shade{display:none!important}
+/* Waben laufen unten weich in den Stein aus */
+html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);mask-composite:intersect}
+/* Goldadern beginnen erst unter dem ersten Block (dort sind die leuchtenden Waben), laufen hinter den Karten durch */
+.gold{display:none}
+@supports (overflow:clip){
+ html[data-fond="3"] body .page.page{overflow:clip}
+ html[data-fond="3"] .gold{display:block;position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
+ html[data-fond="3"] .gold i{display:block;height:575px;background:50% 0/1900px 575px repeat-x}
+ html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_d1.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_d2.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_d3.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_d4.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_d5.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_d6.webp)}
+}
+/* Karten und Lederplatten liegen auf dem Stein: blaue statt schwarze Schatten */
+html[data-fond="3"] body #leistungen .board.board,html[data-fond="3"] body #leistungen .ask.ask{border-color:#6A8099;box-shadow:0 22px 40px -14px rgba(8,12,18,.72),0 3px 8px rgba(8,12,18,.42)}
+html[data-fond="3"] body #leistungen .motto .ab-k{color:#EBCB86}
+/* Text direkt auf dem Stein: der Stein wird dahinter ruhiger */
+html[data-fond="3"]{--ruhe:url(data:image/webp;base64,UklGRlYEAABXRUJQVlA4TEkEAAAvn8AnELkyRPQ/FL4lSbIkSbKt+p/+/y9UNa8LlPZrITFMyNjs/wT8b/5f/wPP+YP/iP0Ue0jsp/6SIew29JChWxj6ExPmPmJeGiP3MP2yGO2YjPWURaajEetrsQZrzbLYM2JZWgtarA+sNdYarHlrC1qL1vK9rGEZrMFiD4gFLchCy7qwpjFMBmv0gNGCTIim5cdlzmEwzTubIOTM8r0M5hzmcw/IZ8gZZF2WOdewZpllesBkydJCy5nle9YwrME0L2yCFkJLfp9mGcZcmje2iwhZmr5Gg32xpnll0+IraHTBGoPBWPPSFkEQLT+uscYw51iPWOQM0aL1g7FmMcacaw9oOSNiaZHvZc7twhrLesCyaHEpZ9aHaQbDsIa1B7TQQgjS5FzLYKxZw7DWA9ZCaGkRZC2YxhrDmM89IJ8RokWTczGYG2PH9IDpiJwhiOW6bJk1g2WwBwRZkJasLD8OgzWGMXnjRIgWhHxOhjXGnNO8sskZ0UKmC3OdCzNZe0TLJC5yzY/L1lhjMG8NokUry/c0rLGGNewZoYUWLTR94LDGnPPenNFy+HkN5hyTPSUTOYPWL2vZOuY6r821Y2Wtj2UNy5zzuSd0Qc4stKyLZa5rzTSs9YS10KS1XLOcy7mMNVimeWWTBS2ynMt1WnNOa85pT2hytiZna/LrGg3WMu/NWtBo+Qvnuqa1RvvXa7TWtFzzF69jGqzF+tdbrAVNx/or1tqRybLmlS3LZEdr/ak/u6b1jDUt//n/P///5/9/2Za1Z7Ss/U2tdUymaT1jTZPpWGt/Cu3IgtZo/3qN1mDZ0fzFHbSstVj/eou1ljXX+QtbrKM1ee+0dizWfspazqzlzHrCMuda5lzLbs3ZRAuaLK9cpsEa05zN2eTaWrLQ2hNawzJrzXWaa9NCkzOfPWE+55yGNe1Ca2oh1y4vneuwNq35sQUHkekpkzHnYM3PQYucee+cYw3mx+xo0UILPWNYwxprR/ZBU4sWQd46GGusTfNjriFIpvWINZnBMNd9ZELrkjPLK5c5d1nDZBeEoEWI7BEZw1iDYX5satISNEEPGEyDWTNt2q0RhJwRZA/IYMw5DEZzZtG6RT57wHyO3dZYBq0JoqWF0NoDWsOwZo3BtFyzBCG00HrAGtYwDGaZzyZnEbRo2gOaxhqMzTntg2hpl8jZesCac+zSrDE/tmgRckbzxsacw1hj7QctgiBaXrrGYDDWfMaChKBlPWNZg2EGi12QpX3lbD1izbmvZpnf00JoXawnLJc1DGvmu8nZQkuTJntApplmDWvO6aAJcoZ89oD5HOYcTPPd5AxBlncug2HOaX5sWYRM0GIPiDWYDGNZ+2haaIIWNHrAaLAG07Cm29latBa0vHUN1hprzY+NFrSWptEzRtOsNVijL41YkInmpY3JYDHya4bcY/SUEXMf8mfDkGvYQ8Jch/zV+XX0kJF/ev5fBAA=)}
+html[data-fond="3"] body #leistungen .p-head{position:relative}
+html[data-fond="3"] body #leistungen .p-head::before{content:"";position:absolute;z-index:-1;inset:-46px 16% -46px -80px;pointer-events:none;background:var(--ruhe) 0 0/100% 100% no-repeat;opacity:.75}
+html[data-fond="3"] body #leistungen .p-head p,html[data-fond="3"] body #leistungen .motto .ab-p,html[data-fond="3"] body #leistungen .motto .ab-l .t>span{color:#E4DFD5}
+html[data-fond="3"] body #leistungen .motto{position:relative}
+html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute;z-index:-1;inset:-50px -70px -50px -110px;pointer-events:none;background:var(--ruhe) 0 0/100% 100% no-repeat}
+@media (max-width:899px) and (orientation:portrait){html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px))}}
+@media (max-width:899px){
+ html[data-fond="3"] .gold i{height:630px;background-size:1000px 630px}
+ html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_t1.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_t2.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_t3.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_t4.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_t5.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_t6.webp)}
+ html[data-fond="3"] body .page.page{background:url(img/stein_m.webp) 50% 0/620px 1500px repeat #384756!important}
+ html[data-fond="3"] body #leistungen .motto::before{inset:-84px -40px -50px}
+ html[data-fond="3"] body #leistungen .p-head::before{inset:-44px -20px;opacity:.9}
+}
+@media (max-width:599px){
+ html[data-fond="3"] .gold i{height:390px;background-size:700px 390px}
+ html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_m1.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_m2.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_m3.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_m4.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_m5.webp)}
+ html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_m6.webp)}
+}
+</style>
 </head>
 <body>
 <div class="page" id="top">
@@ -1851,6 +1909,7 @@ html[data-stil="2"] body #leistungen .motto::before{content:"";position:absolute
       </div>
     </div>
   </section>
+  <div class="gold" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <section class="prices on-paper" id="leistungen" aria-labelledby="h-leist">
     <div class="wrap">
       <div class="p-head">
@@ -2438,17 +2497,17 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<div class="ba12" role="group" aria-label="Ansicht wählen"><button type="button" data-v="1" aria-pressed="false" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="true" aria-label="Variante 2">2</button></div>
+<div class="ba12" role="group" aria-label="Ansicht wählen"><button type="button" data-v="1" aria-pressed="false" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button><button type="button" data-v="3" aria-pressed="true" aria-label="Variante 3">3</button></div>
 <script id="schalter-js">(function(){
 var d=document.documentElement,w=document.querySelector(".ba12"),b=w.querySelectorAll("button"),st=["freie-wabe-21-12","ein-stil-21-12"].map(function(i){return document.getElementById(i)}),T=document.querySelectorAll("main section,section,footer.foot");
 var mo=document.querySelector(".rv-left .more"),sc=document.querySelector(".rv-schreib");
-function zeig(v){d.setAttribute("data-stil",v);if(v==="1")sc.before(mo);else sc.after(mo);st.forEach(function(s){s.media=v==="1"?"not all":"all"});for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
-var m=/[?&]v=([12])(?:&|$)/.exec(location.search);if(m)zeig(m[1]);
+var jetzt="3";function zeig(v){jetzt=v;d.setAttribute("data-stil",v==="2"?"2":"1");d.setAttribute("data-fond",v);if(v!=="2")sc.before(mo);else sc.after(mo);st.forEach(function(s){s.media=v!=="2"?"not all":"all"});for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
+var m=/[?&]v=([123])(?:&|$)/.exec(location.search);zeig(m?m[1]:"3");
 /* Telefon: laeuft die Leiste gerade ueber die Knoepfe des ersten Blocks, macht sie Platz */
 var kn=[].slice.call(document.querySelectorAll(".stage a")),mq=matchMedia("(max-width:899px)"),rq=0;
 function platz(){rq=0;var o=innerHeight-w.offsetHeight,weg=mq.matches&&kn.some(function(e){var r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>o});w.classList.toggle("weg",weg)}
 function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);document.addEventListener("animationend",function(e){if(e.target.closest&&e.target.closest(".stage"))an()});setTimeout(an,1600);platz();
-w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||d.getAttribute("data-stil")===k.dataset.v)return;
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||jetzt===k.dataset.v)return;
  var s=null,y=0,i,r;for(i=0;i<T.length;i++){r=T[i].getBoundingClientRect();if(r.height&&r.top<innerHeight*.5){s=T[i];y=r.top}}
  zeig(k.dataset.v);if(s){var n=s.getBoundingClientRect().top-y;if(Math.abs(n)>.5)scrollBy({top:n,behavior:"instant"})}
  dispatchEvent(new Event("resize"));
