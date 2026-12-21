@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-k="1" lang="de-CH" translate="no" class="v-new">
+<html data-stil="2" data-k="1" lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1652,6 +1652,95 @@ html body .rv-left .rv-schreib .btn::after{background:var(--metal-btn)}
 @media (hover:hover){html body .rv-left .rv-schreib .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}}
 @media (max-width:899px){html body .rv-left .rv-schreib{margin-top:18px}}
 </style>
+<style id="freie-wabe-21-12">
+/* Idee «Die freie Wabe»: fünf goldene Waben mit Stern, die sechste ist frei und führt zum Bewertungsfenster */
+html body .rv-left{display:contents}
+html body .reviews>.wrap{gap:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"t" "s" "w" "f" "a" "k"!important}
+html body .rv-left .h2{grid-area:t;margin:0}
+html body .rv-left .score{grid-area:s;display:flex;align-items:center;gap:16px;margin:10px 0 0}
+html body .score .fw-z{font-family:var(--sans);font-weight:800;font-stretch:118%;font-size:60px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+html body .rv-left .fw{grid-area:w}html body .rv-left .rv-schreib{grid-area:f}html body .rv-left .more{grid-area:a;justify-self:start}html body .rv-right{grid-area:k!important}
+html body .fw{--g:8px;--w:calc((100vw - 60px + var(--g))/3.5 - var(--g));position:relative;width:calc(3.5*(var(--w) + var(--g)) - var(--g));height:calc(.866*(var(--w) + var(--g)) + 1.1547*var(--w));margin:20px 0 0}
+html body .fw-w{position:absolute;display:block;left:calc(var(--x)*(var(--w) + var(--g)));top:calc(var(--y)*.866*(var(--w) + var(--g)));width:var(--w);height:calc(1.1547*var(--w))}
+html body .fw-w svg{display:block;width:100%;height:100%;overflow:visible}
+html body .fw .st{fill:#17120A}
+html body .fw-frei{text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent;outline:0}
+html body .fw-frei .fw-n{position:absolute;inset:0;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #9fb4ff)}
+html body .fw-frei .fw-n polygon{fill:#121110;stroke:#fff;stroke-width:4;stroke-linejoin:round}
+html body .fw-frei .fw-g{position:absolute;inset:0;opacity:0;transform:scale(.94);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+html body .fw-frei b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--sans);font-weight:700;font-stretch:100%;font-size:13px;line-height:1.25;color:#fff;transition:opacity .2s ease}
+html body .fw-frei:focus-visible .fw-g,html body .fw-frei:active .fw-g{opacity:1;transform:none}
+html body .fw-frei:focus-visible b,html body .fw-frei:active b{opacity:0}
+html body .fw-frei:focus-visible .fw-n polygon{stroke-width:7}
+@media (hover:hover){html body .fw-frei:hover .fw-g{opacity:1;transform:none}html body .fw-frei:hover b{opacity:0}}
+html body .rv-left .rv-schreib{margin-top:18px}
+@media (max-width:699px){
+ html body .rv-left .rv-schreib{justify-items:stretch}
+ html body .rv-left .rv-schreib .btn{display:flex;justify-content:center;width:100%}
+ html body .rv-left .more{margin-top:14px!important}
+ html body .rv-right{margin-top:22px}
+}
+@media (max-width:359px){html body .fw{--g:4px}html body .fw-frei b{font-variation-settings:"wdth" 80}}
+@media (min-width:360px) and (max-width:399px){html body .fw{--g:6px}html body .fw-frei b{font-variation-settings:"wdth" 88}}
+@media (min-width:480px) and (max-width:699px){html body .fw{--g:11px;--w:108px;margin-inline:auto}html body .fw-frei b{font-size:15px}}
+@media (min-width:700px){
+ html body .reviews>.wrap{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto 1fr auto!important;grid-template-areas:"t w" "s w" "a w" ". f" "k k"!important;column-gap:32px!important}
+ html body .fw{--g:10px;--w:100px;margin:0}
+ html body .rv-left .score{margin-top:22px;gap:18px}
+ html body .score .fw-z{font-size:84px}
+ html body .rv-left .more{margin-top:24px!important}
+ html body .fw-frei b{font-size:14px}
+ html body .rv-left .rv-schreib{justify-self:end;margin-top:18px}
+ html body .rv-right{margin-top:30px;border-top:1px solid rgba(226,214,190,.16);padding-top:12px!important}
+}
+@media (min-width:1200px){
+ html body .reviews>.wrap{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto auto 1fr auto!important;grid-template-areas:"t w f" "s w f" "a w f" "k k k"!important;column-gap:28px!important}
+ html body .fw{--g:12px;--w:116px}
+ html body .fw-frei b{font-size:16px}
+ html body .rv-left .rv-schreib{align-self:end;justify-self:start;margin:0 0 38px}
+}
+@media (prefers-reduced-motion:no-preference){
+ html.rv body .fw.r{opacity:1;transform:none;animation:none}
+ html.rv:not(.rv-all) body .fw.r:not(.in) .fw-w{opacity:0}
+ html.rv body .fw.r.in .fw-w{animation:fw-an .45s ease-out both;animation-delay:calc(var(--n)*.12s)}
+ html.rv body .fw.r.in .fw-frei{animation:fw-lampe .9s linear .72s both}
+}
+@media (prefers-reduced-motion:reduce){html body .fw-frei .fw-g,html body .fw-frei b{transition:none}}
+@keyframes fw-an{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes fw-lampe{0%{opacity:0}10%{opacity:.8}18%{opacity:.15}34%{opacity:.15}42%{opacity:.9}52%{opacity:.4}70%,100%{opacity:1}}
+</style>
+<style id="ein-stil-21-12">
+/* unter dem ersten Block laeuft eine einzige dunkle Faktur bis zum Ende */
+html body .page{background:#18160F url(bg_putz_ba.webp) 0 0/640px 640px repeat!important}
+html[data-k] body #leistungen.prices.prices{background:linear-gradient(#121110 0,rgba(18,17,16,.9) 30px,rgba(18,17,16,.6) 80px,rgba(18,17,16,.25) 140px,rgba(18,17,16,0) 200px)!important}
+html body .crops.crops{background-image:none!important}
+/* alle Karten: Blau mit Waben wie in «Unsere Leistungen» */
+html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap,html body .foot .polster{border-radius:20px;border:0;overflow:hidden;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:inset 0 0 0 1px rgba(112,142,172,.5),0 14px 30px -12px rgba(0,0,0,.5)}
+html body .reviews>.wrap::after,html body .hours>.wrap::after,html body .contact>.wrap::after,html body .foot .polster::after{content:none}
+html body .reviews>.wrap::before,html body .hours>.wrap::before,html body .contact>.wrap::before,html body .foot .polster::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:60%;border:0;border-radius:0;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
+  -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;}
+/* Kontakt: Karte in der Karte entfaellt */
+html body .contact .card{background:none;border:0;border-radius:0;padding:0!important;overflow:visible;box-shadow:none}
+html body .contact .card .honey{display:none}
+/* Zeiten: Felder im selben Blau statt schwarz */
+html body .hours .tile{background:rgba(12,20,28,.3);border:1px solid rgba(112,142,172,.5);border-radius:14px}
+html body .hours .tile::before{display:none}
+html body .hours .tile .now{background:#22303C;border-radius:6px}
+html body .hours .days li.d-sel{outline-color:transparent}
+</style>
+<style id="schalter-21-12">
+/* Schalter 1 = wie bisher, 2 = neu */
+html[data-stil="1"] body .fw,html[data-stil="1"] body .fw-z{display:none!important}
+html[data-stil="2"] body .score>svg{display:none!important}
+html body .ba12{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:#17150F;border:1px solid #B98F45;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+html body .ba12 button{all:unset;box-sizing:border-box;position:relative;width:46px;height:40px;border-radius:999px;display:grid;place-items:center;font:700 17px/1 var(--sans);color:#E5C57C;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .ba12 button::after{content:"";position:absolute;inset:-4px 0}
+html body .ba12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
+html body .ba12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
+@media (hover:hover){html body .ba12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
+@media print{html body .ba12{display:none}}
+</style>
 </head>
 <body>
 <div class="page" id="top">
@@ -1789,10 +1878,20 @@ html body .rv-left .rv-schreib .btn::after{background:var(--metal-btn)}
         <h2 class="h2 r" id="h-bew">Bewertungen</h2>
         <div class="score r">
           <svg viewBox="0 0 100 112" role="img" aria-label="5,0 von 5"><path class="hx2" d="M50 12 L88 34 L88 78 L50 100 L12 78 L12 34 Z"/><path class="hx" d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/><text class="v" x="50" y="62" text-anchor="middle">5,0</text><text class="o" x="50" y="80" text-anchor="middle">/ 5</text></svg>
+          <span class="fw-z" role="img" aria-label="5,0 von 5">5,0</span>
           <p><b>50</b> Bewertungen auf&nbsp;Google</p>
         </div>
-        <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
+        <div class="fw r">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="fw-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDB45C"/><stop offset=".3" stop-color="#F7DE9A"/><stop offset=".55" stop-color="#E0B65E"/><stop offset=".8" stop-color="#F3D78E"/><stop offset="1" stop-color="#D6A94E"/></linearGradient><linearGradient id="fw-rand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B48C45"/><stop offset=".45" stop-color="#F3DA9C"/><stop offset=".7" stop-color="#C9A057"/><stop offset="1" stop-color="#E9CC86"/></linearGradient></defs></svg>
+          <span class="fw-w" style="--x:0;--y:0;--n:0" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
+          <span class="fw-w" style="--x:1;--y:0;--n:1" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
+          <span class="fw-w" style="--x:2;--y:0;--n:2" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
+          <span class="fw-w" style="--x:0.5;--y:1;--n:3" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
+          <span class="fw-w" style="--x:1.5;--y:1;--n:4" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
+          <a class="fw-w fw-frei" style="--x:2.5;--y:1;--n:5" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" rel="noopener" target="_blank"><svg class="fw-n" viewBox="0 0 100 115.47" aria-hidden="true"><polygon points="50,2.3 98,30.02 98,85.45 50,113.17 2,85.45 2,30.02"/></svg><span class="fw-g" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span><b>Ihre<br>Bewertung</b></a>
+        </div>
         <div class="rv-schreib r"><p>Wir freuen uns über Ihre&nbsp;Bewertung.</p><a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" rel="noopener" target="_blank"><span>Auf Google bewerten</span> <span aria-hidden="true">→</span></a></div>
+        <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
       </div>
       <div class="rv-right">
       <button type="button" class="gal-b rv-b rv-p" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
@@ -2294,5 +2393,17 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<div class="ba12" role="group" aria-label="Ansicht wählen"><button type="button" data-v="1" aria-pressed="false" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="true" aria-label="Variante 2">2</button></div>
+<script id="schalter-js">(function(){
+var d=document.documentElement,w=document.querySelector(".ba12"),b=w.querySelectorAll("button"),st=["freie-wabe-21-12","ein-stil-21-12"].map(function(i){return document.getElementById(i)}),T=document.querySelectorAll("main section,section,footer.foot");
+var mo=document.querySelector(".rv-left .more"),sc=document.querySelector(".rv-schreib");
+function zeig(v){d.setAttribute("data-stil",v);if(v==="1")sc.before(mo);else sc.after(mo);st.forEach(function(s){s.media=v==="1"?"not all":"all"});for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
+var m=/[?&]v=([12])(?:&|$)/.exec(location.search);if(m)zeig(m[1]);
+w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||d.getAttribute("data-stil")===k.dataset.v)return;
+ var s=null,y=0,i,r;for(i=0;i<T.length;i++){r=T[i].getBoundingClientRect();if(r.height&&r.top<innerHeight*.5){s=T[i];y=r.top}}
+ zeig(k.dataset.v);if(s){var n=s.getBoundingClientRect().top-y;if(Math.abs(n)>.5)scrollBy({top:n,behavior:"instant"})}
+ dispatchEvent(new Event("resize"));
+ try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
+})();</script>
 </body>
 </html>
