@@ -1773,10 +1773,10 @@ html body .head .callpill .arr{display:inline-block;margin-left:5px;transition:t
 /* Beide Varianten: in Ruhe kreuzt keine Linie die Waben; unter der Maus (oder mit der Tastatur) zieht sich die Punktlinie vom Namen zum Preis */
 html body .feat-l{display:none}
 html[data-stil] body #leistungen .feat{border-bottom-color:transparent}
-html[data-stil] body #leistungen .feat-l{display:block;flex:1 1 24px;min-width:16px;height:3px;align-self:flex-end;margin-bottom:5px}
+html[data-stil] body #leistungen .feat-l{display:block;flex:1 1 0;min-width:0;overflow:hidden;margin-left:calc(var(--fg,12px)*-1);height:3px;align-self:flex-end;margin-bottom:5px}
 html[data-stil] body #leistungen .menu .lead{border-bottom-color:transparent;opacity:1;animation:none!important;transform:none!important}
 html[data-stil] body #leistungen .menu .lead::after,html[data-stil] body #leistungen .feat-l::after{content:"";display:block;height:3px;border-radius:0;transform:none!important;background:radial-gradient(circle at 1.5px 1.5px,#E9C983 0 1.1px,rgba(233,201,131,0) 1.6px) 0 0/5px 3px repeat-x;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);transition:-webkit-clip-path .45s cubic-bezier(.3,.6,.3,1),clip-path .45s cubic-bezier(.3,.6,.3,1)}
-html[data-stil] body #leistungen .feat-l::after{width:100%}
+html[data-stil] body #leistungen .feat-l::after{width:auto;margin-left:var(--fg,12px)}
 html[data-stil] body #leistungen .board .menu li:focus-visible .lead::after,html[data-stil] body #leistungen .board .menu li.tap .lead::after,html[data-stil] body #leistungen .feat:focus-visible .feat-l::after,html[data-stil] body #leistungen .feat.tap .feat-l::after{-webkit-clip-path:inset(0);clip-path:inset(0)}
 @media (hover:hover){html[data-stil] body #leistungen .board .menu li:hover .lead::after,html[data-stil] body #leistungen .feat:hover .feat-l::after{-webkit-clip-path:inset(0);clip-path:inset(0)}}
 /* die Zeile selbst bewegt sich nicht */
