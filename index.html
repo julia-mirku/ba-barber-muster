@@ -1854,6 +1854,9 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
  html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_m5.webp)}
  html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_m6.webp)}
 }
+/* Umschalter am Computer: drei Knoepfe untereinander im leeren Rand, so liegt er nicht auf der Ueberschrift */
+@media (min-width:900px){html body .ba12{flex-direction:column;border-radius:26px}html body .ba12 button::after{inset:0 -4px}}
+@media (min-width:900px) and (orientation:landscape) and (max-height:500px){html body .ba12{flex-direction:row;left:54%;border-radius:999px}html body .ba12 button::after{inset:-4px 0}}
 </style>
 </head>
 <body>
