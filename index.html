@@ -1739,6 +1739,16 @@ html body .ba12 button::after{content:"";position:absolute;inset:-4px 0}
 html body .ba12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
 html body .ba12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
 @media (hover:hover){html body .ba12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
+/* Telefon: flache Leiste am unteren Rand, der Fuss bekommt genau diesen Platz dazu */
+@media (max-width:899px){
+ html body .ba12{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;justify-content:center;gap:10px;padding:3px 0 calc(3px + env(safe-area-inset-bottom,0px));box-shadow:none;transition:transform .2s ease,visibility .2s}
+ html body .ba12 button{width:84px;height:34px;font-size:16px}
+ html body .ba12 button::after{inset:-3px 0}
+ html body .ba12.weg{transform:translateY(100%);visibility:hidden}
+ html body footer.foot{padding-bottom:calc(56px + 41px)}
+}
+/* Platz fuer die Leiste unter den Knoepfen: nur Luft um die Adresse, Tippflaechen bleiben */
+@media (max-width:599px) and (orientation:portrait){html body .stage .facts .where{margin-top:-9px;margin-bottom:-9px}}
 @media print{html body .ba12{display:none}}
 </style>
 </head>
@@ -2399,6 +2409,10 @@ var d=document.documentElement,w=document.querySelector(".ba12"),b=w.querySelect
 var mo=document.querySelector(".rv-left .more"),sc=document.querySelector(".rv-schreib");
 function zeig(v){d.setAttribute("data-stil",v);if(v==="1")sc.before(mo);else sc.after(mo);st.forEach(function(s){s.media=v==="1"?"not all":"all"});for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
 var m=/[?&]v=([12])(?:&|$)/.exec(location.search);if(m)zeig(m[1]);
+/* Telefon: laeuft die Leiste gerade ueber die Knoepfe des ersten Blocks, macht sie Platz */
+var kn=[].slice.call(document.querySelectorAll(".stage a")),mq=matchMedia("(max-width:899px)"),rq=0;
+function platz(){rq=0;var o=innerHeight-w.offsetHeight,weg=mq.matches&&kn.some(function(e){var r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>o});w.classList.toggle("weg",weg)}
+function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);document.addEventListener("animationend",function(e){if(e.target.closest&&e.target.closest(".stage"))an()});setTimeout(an,1600);platz();
 w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||d.getAttribute("data-stil")===k.dataset.v)return;
  var s=null,y=0,i,r;for(i=0;i<T.length;i++){r=T[i].getBoundingClientRect();if(r.height&&r.top<innerHeight*.5){s=T[i];y=r.top}}
  zeig(k.dataset.v);if(s){var n=s.getBoundingClientRect().top-y;if(Math.abs(n)>.5)scrollBy({top:n,behavior:"instant"})}
