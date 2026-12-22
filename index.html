@@ -2377,5 +2377,29 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .btn:hover>.rz{display:block;position:absolute;inset:0 0 -4px 0;z-index:-1}
 }
 </style>
+<!-- Umschalter nur fuer die Ansicht: 1 = bisherige Fassung, 2 = neue Fassung -->
+<style>
+.sch12{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;border-radius:10px;overflow:hidden;border:2px solid #fff;background:#23252d;box-shadow:0 6px 18px rgba(10,12,20,.5);transition:opacity .15s,visibility .15s}
+.sch12 a{width:46px;height:44px;display:grid;place-items:center;font:700 18px/1 system-ui,sans-serif;color:#fff;text-decoration:none}
+.sch12 a[aria-current]{background:#f0cf7c;color:#23252d}
+.sch12 a:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.sch12.leise{opacity:0;visibility:hidden}
+@media (max-width:699px){.sch12{left:10px;bottom:3px;border-width:1.5px}.sch12 a{width:46px;height:36px;font-size:17px}}
+@media (min-width:700px) and (max-width:1279px){.sch12{left:1px;flex-direction:column;border-width:1.5px}.sch12 a{width:27px;height:42px;font-size:16px}}
+@media (min-width:1280px){.sch12{left:4px;flex-direction:column}.sch12 a{width:43px;height:42px}}
+@media print{.sch12{display:none}}
+</style>
+<nav class="sch12" aria-label="Fassung wählen"><a href="./" aria-current="page" aria-label="Fassung 1">1</a><a href="zwei/" aria-label="Fassung 2">2</a></nav>
+<script>
+/* weicht aus, solange ein Knopf oder Schrift darunter liegt */
+(function(){var s=document.querySelector('.sch12'),w=0;if(!s)return;
+/* bei Text zaehlen die Buchstaben, nicht der Kasten */
+function text(e,r){for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){var g=document.createRange();g.selectNodeContents(n);for(var c=g.getClientRects(),k=0;k<c.length;k++)if(c[k].left<r.right&&c[k].right>r.left&&c[k].top<r.bottom&&c[k].bottom>r.top)return true}return false}
+function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll('a,button,h1,h2,h3,p,li,b,small,strong,address,q,cite,label'),zu=false;
+ for(var i=0;i<L.length;i++){var e=L[i];if(s.contains(e))continue;var q=e.getBoundingClientRect();if(q.width&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top&&(e.matches('a,button')||text(e,r))&&getComputedStyle(e).visibility!=='hidden'){zu=true;break}}
+ s.classList.toggle('leise',zu)}
+function an(){if(!w)w=setTimeout(pruef,60)}
+addEventListener('scroll',an,{passive:true});addEventListener('resize',an);an()})();
+</script>
 </body>
 </html>
