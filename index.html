@@ -1943,7 +1943,7 @@ html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
     <button type="button" data-dlg="impressum">Impressum</button>
     <button type="button" data-dlg="datenschutz">Datenschutz</button>
   </nav>
-  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
+  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="fz-p"> · </span><span class="fz">nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></div>
 </div>
 </footer>
 <div class="nw-prog" aria-hidden="true"><i></i></div>
@@ -2427,5 +2427,25 @@ function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll
 function an(){if(!w)w=setTimeout(pruef,60)}
 addEventListener('scroll',an,{passive:true});addEventListener('resize',an);an()})();
 </script>
+<style id="fuss-schmal-22-12">
+/* Fusszeile schmaler: ab 760 px eine Zeile, darunter Knoepfe und zwei kurze Zeilen */
+html body .foot .jr-fuss-z{padding:0;width:auto}
+@media (min-width:760px){
+  html body .foot .polster{display:flex;align-items:center;justify-content:space-between;gap:0 20px;padding:9px 24px}
+  html body .foot .foot-in{flex:none;flex-wrap:nowrap;gap:0 22px}
+  html body .foot .jr-fuss-z{flex:0 1 auto;text-align:right}
+}
+@media (min-width:900px){
+  html body footer.foot{padding:56px 40px 40px}
+  html body .foot .polster{max-width:1200px}
+}
+@media (min-width:1100px){html body .foot .polster{padding:9px 48px}html body .foot .foot-in{gap:0 32px}}
+@media (max-width:899px){html body footer.foot{padding-top:44px;padding-bottom:44px}}
+@media (max-width:759px){
+  html body .foot .polster{padding:8px 14px 17px}
+  html body .foot .foot-in{gap:0 36px}
+  html body .foot .fz-p{display:none}html body .foot .fz{display:block}
+}
+</style>
 </body>
 </html>
