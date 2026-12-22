@@ -1693,12 +1693,12 @@ html[data-stil="2"] body .reviews .rv-right,html[data-stil="2"] body #bewertunge
 </style>
 <style id="wand-22-12">
 /* Die Wand aus dem Salon: matte schiefergraue Farbe auf feinem Putz, eine Wand vom ersten Block bis zum Fuss */
-html body .page.page{background:linear-gradient(rgba(206,216,240,.055) 0,rgba(206,216,240,.055) 17%,rgba(206,216,240,.03) 30%,rgba(110,116,130,0) 42%,rgba(16,18,25,.09) 58%,rgba(16,18,25,.17) 78%,rgba(16,18,25,.22) 100%),url(img/wand_d.jpg) 50% 0/900px 900px repeat #4B5058!important;overflow:clip}
+html body .page.page{background:url(img/wand_d_b.jpg) 50% 0/900px 900px repeat #41454D!important;overflow:clip}
 html[data-k] body #leistungen.prices.prices{background:none!important}
 html body .crops.crops{background:none!important}
-/* erster Block: dieselbe Wand im Halbdunkel unter der Decke, das Licht geht ohne Kante auf */
+/* erster Block: dieselbe Wand im selben Ton, Licht kommt nur von den Waben */
 html body #start{position:relative}
-html body #start::before{content:"";position:absolute;z-index:-1;inset:0 0 -210px;pointer-events:none;background:linear-gradient(rgba(14,17,26,.74) 0,rgba(14,17,26,0.740) 44.0%,rgba(14,17,26,0.719) 49.6%,rgba(14,17,26,0.663) 55.2%,rgba(14,17,26,0.580) 60.8%,rgba(14,17,26,0.480) 66.4%,rgba(14,17,26,0.370) 72.0%,rgba(14,17,26,0.260) 77.6%,rgba(14,17,26,0.160) 83.2%,rgba(14,17,26,0.077) 88.8%,rgba(14,17,26,0.021) 94.4%,rgba(14,17,26,0.000) 100.0%)}
+html body #start::before{content:none}
 html body .stage.stage{background:none;overflow:visible}
 html body .stage svg.waben,html body .stage svg.licht{overflow:visible}
 html:not([data-start="foto"]) body .stage.stage svg.waben.waben{will-change:auto}
@@ -1719,10 +1719,15 @@ html body #leistungen .motto.motto .ab-k{color:#F3D99C}html body #leistungen .mo
 /* Text direkt auf der Wand */
 html body #leistungen .p-head{position:relative}
 html body #leistungen .p-head p,html body #leistungen .motto .ab-p,html body #leistungen .motto .ab-l .t>span{color:#F1EEE7}
-/* Telefon ohne Lichtflaeche ueber der ganzen Seite: Safari malt sonst bei jedem Bild beides */@media (max-width:599px){html body .page.page{background:url(img/wand_m.jpg) 50% 0/600px 600px repeat #4B5058!important}}
+@media (max-width:599px){html body .page.page{background:url(img/wand_m_b.jpg) 50% 0/600px 600px repeat #41454D!important}}
 /* fertige Einblendungen geben ihre Ebene frei, das Blaettern wird leichter */
 html body .fest.fest{animation:none!important}
 html body .r.fest.fest,html body .board .menu li.fest.fest{opacity:1;transform:none}
+/* keine dunkle Wolke hinter dem Namen: ein Wandton, die Linien dahinter sind dort leiser (--f im Skript) */
+html:root:not([data-start="foto"]) body .stage .name::before{content:none}
+html:root:not([data-start="foto"]) body .stage .name .n1,html:root:not([data-start="foto"]) body .stage .name .n2{text-shadow:0 1px 3px rgba(20,22,30,.5)}
+html:root:not([data-start="foto"]) body .stage .name .n3{text-shadow:0 1px 2px rgba(20,22,30,.6)}
+html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
 </style>
 </head>
 <body>
@@ -2196,10 +2201,10 @@ function bau(){
 var W=st.clientWidth,H=st.clientHeight,R=rects(),mob=W<900,r0=mob?56:Math.max(70,Math.min(96,W/15)),HA=H-(parseFloat(getComputedStyle(st).paddingBottom)||0),px=mob?W/2:W*.72,py=HA*(mob?.45:.42),best=null,r=r0,m=MODI[0];
 for(var mi=0;mi<MODI.length&&!best;mi++){m=MODI[mi];for(r=r0;r>=(mob?40:60)&&!best;r*=.92){for(var y=0;y<=HA;y+=4){for(var x=0;x<=W;x+=4){if(frei(x,y,r,R,W,HA,m)){var dd=Math.hypot(x-px,y-py);if(!best||dd<best.d)best={d:dd,x:x,y:y};}}}if(best)break;}}
 var ohne=!best;if(ohne){best={x:px,y:py};r=r0;}
-while(sv.firstChild)sv.removeChild(sv.firstChild);sv.setAttribute("viewBox","0 0 "+W+" "+H);var au=document.getElementById("wabe-aus"),br=Math.min(150,H*.25);au.setAttribute("y1",H-br);au.setAttribute("y2",H+(mob?30:50));var hoch=mob&&innerHeight>innerWidth;
+while(sv.firstChild)sv.removeChild(sv.firstChild);sv.setAttribute("viewBox","0 0 "+W+" "+H);var au=document.getElementById("wabe-aus"),br=Math.min(150,H*.25);au.setAttribute("y1",H-br);au.setAttribute("y2",H+(mob?30:50));var hoch=mob&&innerHeight>innerWidth,nm=st.querySelector(".name"),nb=nm?nm.getBoundingClientRect().bottom-st.getBoundingClientRect().top-4:0;
 var dx=r*Math.sqrt(3),dy=r*1.5,jo=Math.ceil(best.y/dy)+1,io=Math.ceil(best.x/dx)+1,an=[];
 for(var j=-jo;j*dy+best.y<H+r;j++){for(var i=-io;i*dx+best.x<W+dx;i++){var x=best.x+i*dx+((j%2+2)%2?dx/2:0),y=best.y+j*dy,p=[];for(var n=0;n<6;n++){var a=Math.PI/3*n+Math.PI/6;p.push((x+(r-7)*Math.cos(a)).toFixed(1)+","+(y+(r-7)*Math.sin(a)).toFixed(1));}
-var e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.join(" "));e.style.setProperty("--f",hoch?1:Math.max(.45,Math.min(1,.45+.55*(x/W-.3)/.32)).toFixed(2));sv.appendChild(e);var d=Math.hypot(x-best.x,y-best.y);if(ohne)continue;if(m.an(d,r,y-best.y))an.push([e,"an",d]);else if(d<r*4.2)an.push([e,"halb",d]);}}
+var e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.join(" "));e.style.setProperty("--f",mob&&y-r<nb?.3:hoch?1:Math.max(.45,Math.min(1,.45+.55*(x/W-.3)/.32)).toFixed(2));sv.appendChild(e);var d=Math.hypot(x-best.x,y-best.y);if(ohne)continue;if(m.an(d,r,y-best.y))an.push([e,"an",d]);else if(d<r*4.2)an.push([e,"halb",d]);}}
 ze.style.left=best.x+"px";ze.style.width=(r*1.4)+"px";ze.style.setProperty("--zf",(r*.235).toFixed(1)+"px");ze.style.setProperty("--zs",Math.max(9,r*.115).toFixed(1)+"px");ze.style.top=best.y+"px";ze.classList.toggle("da",!ohne);
 an.sort(function(a,b){return a[2]-b[2];});
 var weich=erst&&!ruhig;erst=false;
