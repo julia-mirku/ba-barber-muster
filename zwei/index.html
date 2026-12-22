@@ -269,6 +269,15 @@ dialog .knopf{margin-top:22px}
  .k2 .wer{grid-auto-columns:92px}
 }
 .zeiten .feier{display:none}.zeiten .feier.an{display:grid}
+/* Bewertung: dieselbe Leuchte wie oben um den Kopf, hier um den Text; die Schrift steht frei auf der Wand */
+.stapel{background:none;border-radius:0;position:relative;z-index:1}
+.stapel li{padding:50px 58px;min-height:276px;overflow:hidden}
+.stapel q,.stapel cite{transform:translateX(var(--dx,0px))}
+.stimmen canvas{position:absolute;pointer-events:none}
+.stimmen .pfeil{z-index:2}
+.stapel:focus-visible{outline:none}.stimmen:has(.stapel:focus-visible){outline:3px solid var(--gelb);outline-offset:3px;border-radius:12px}
+@media (max-width:1279px) and (min-width:700px){.stapel li{padding:44px 46px}}
+@media (max-width:699px){.stapel li{padding:40px 32px;justify-content:center}.stimmen{padding-bottom:64px}}
 </style>
 </head>
 <body>
@@ -349,7 +358,7 @@ dialog .knopf{margin-top:22px}
  <div class="bw">
   <div><p class="note"><strong>5,0</strong><span>51 Bewertungen<br>auf Google</span></p>
    <div class="tun"><a class="knopf rand" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" target="_blank" rel="noopener">Bewerten</a><a class="knopf rand" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" target="_blank" rel="noopener">Auf Google ansehen</a></div></div>
-  <div class="stimmen"><ul class="stapel" tabindex="0" aria-label="Bewertungen auf Google">
+  <div class="stimmen"><canvas id="bhof" aria-hidden="true"></canvas><canvas id="blicht" aria-hidden="true"></canvas><ul class="stapel" tabindex="0" aria-label="Bewertungen auf Google">
    <li><q><span>«Ich habe mir hier den Bart machen lassen und bin sehr zufrieden.</span><span>Der Bart wurde mit der Rasierklinge sehr sauber und präzise konturiert.</span><span>Das Ergebnis hat mir richtig gut gefallen.</span><span>Sehr empfehlenswert!»</span></q><cite>Aras Abde</cite></li>
    <li><q><span>«Super Coiffeur, nur zu empfehlen.</span><span>Seit Jahren Kunde dort, noch nie eine Beschwerde gehabt.»</span></q><cite>Kushtrim Musa</cite></li>
    <li class=kurz><q><span>«… The best Barbier in town»</span></q><cite>Michael K.</cite></li>
@@ -512,7 +521,7 @@ function stand(){
   if(h==='anfrage')s='Zeiten auf Anfrage';
   else if(h&&n>=h[0]&&n<h[1]){s='Jetzt geöffnet bis '+uhr(h[1]);auf=1}
   else if(h&&n<h[0])s='Öffnet heute um '+uhr(h[0]);
-  else{s='Jetzt geschlossen';for(var i=1;i<8;i++){var q=tag(u+i*864e5);if(q==='anfrage')break;if(q){s='Öffnet '+(i===1?'morgen':['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(u+i*864e5).getUTCDay()])+' um '+uhr(q[0]);break}}}
+  else{s='Jetzt geschlossen';for(var i=1;i<8;i++){var q=tag(u+i*864e5);if(q==='anfrage')continue;if(q){s='Öffnet '+(i===1?'morgen':['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(u+i*864e5).getUTCDay()])+' um '+uhr(q[0]);break}}}
   e.textContent=s;e.classList.toggle('offen',!!auf);document.documentElement.dataset.tag=h==='anfrage'?'anfrage':!h&&new Date(u).getUTCDay()?'zu':''}
 stand();setInterval(function(){if(!document.hidden)stand()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)stand()});
 /* ---------- Beginn ---------- */
@@ -635,19 +644,69 @@ function kopfstand(){warte=0;var y=Math.max(0,window.scrollY);kopf.classList.tog
 addEventListener('scroll',function(){if(!warte)warte=requestAnimationFrame(kopfstand)},{passive:true});
 kopf.addEventListener('focusin',function(){kopf.classList.remove('weg')});
 /* Reihen: ein Klick, ein Bild */
-function reihe(l,box){
+function reihe(l,box,neu){
   var a=$('.zur',box),b=$('.vor',box),z=0,ziel=null,zt=0;
   function weite(){var k=l.children;return k.length>1?k[1].offsetLeft-k[0].offsetLeft:l.clientWidth}
-  function stand(){z=0;a.disabled=l.scrollLeft<8;b.disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-8}
+  function stand(){z=0;if(neu&&ziel===null)neu(Math.round(l.scrollLeft/weite()));a.disabled=l.scrollLeft<8;b.disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-8}
   /* schnelle Klicks zaehlen vom Ziel weiter, nicht von der laufenden Bewegung */
   function frei(){ziel=null}
-  function geh(d){var w=weite(),m=l.scrollWidth-l.clientWidth;ziel=Math.max(0,Math.min(Math.ceil(m/w-.02),(ziel===null?Math.round(l.scrollLeft/w):ziel)+d));l.scrollTo({left:ziel*w,behavior:ruhig.matches?'auto':'smooth'});clearTimeout(zt);zt=setTimeout(frei,900)}
+  function geh(d){var w=weite(),m=l.scrollWidth-l.clientWidth;ziel=Math.max(0,Math.min(Math.ceil(m/w-.02),(ziel===null?Math.round(l.scrollLeft/w):ziel)+d));if(neu)neu(ziel);l.scrollTo({left:ziel*w,behavior:ruhig.matches?'auto':'smooth'});clearTimeout(zt);zt=setTimeout(frei,900)}
   ['pointerdown','touchstart','wheel'].forEach(function(n){l.addEventListener(n,frei,{passive:true})});
   a.addEventListener('click',function(){geh(-1)});b.addEventListener('click',function(){geh(1)});
   l.addEventListener('scroll',function(){if(ziel!==null){clearTimeout(zt);zt=setTimeout(frei,160)}if(!z)z=requestAnimationFrame(stand)},{passive:true});
   l.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();geh(1)}else if(e.key==='ArrowLeft'){e.preventDefault();geh(-1)}});
   if(window.ResizeObserver)new ResizeObserver(stand).observe(l);stand()}
-reihe($('.reihe'),$('.schiene'));reihe($('.stapel'),$('.stimmen'));
+reihe($('.reihe'),$('.schiene'));
+/* Leuchte um die Bewertung: eine geschlossene Linie, passt sich jedem Text an. Gerechnet wird nur, solange sich etwas bewegt */
+var leuchte=(function(){
+  var l=$('.stapel'),box=$('.stimmen'),hv=$('#bhof'),lv=$('#blicht'),hx=hv.getContext('2d'),cx=lv.getContext('2d'),N=12,DIMM=.25,ZE=8;
+  /* je Bewertung: vier Ecken (Anteil), Lage und Hoehe der Knicke oben und unten, Knick links */
+  var FORM=[[1,.8,1.05,.7,.22,8,-.3,6,.1],[.7,1.1,.75,1,-.35,9,.28,7,-.2],[1.1,.7,.9,1.1,.4,6,-.12,9,.24],[.85,1,.7,1.05,-.15,9,.4,6,-.1],[1.05,.75,1.1,.8,.3,7,.1,9,.2],[.75,1.05,.85,.9,-.4,8,-.35,7,-.24]];
+  var P=new Float32Array(2*N),A=new Float32Array(2*N),Q=new Float32Array(2*N),E=new Float32Array(4*N),L=new Float32Array(N).fill(DIMM);
+  var W=0,H=0,X=0,Y=0,MX=64,MY=56,K=1,HW=0,HH=0,D,R,n=0,m=1,zeit=9,an=ruhig.matches?1:0,lauf=0,vor=0,masse=[];
+  function weich(t){return t<=0?0:t>=1?1:t*t*(3-2*t)}
+  function messen(){ /* wie breit und hoch der Text wirklich ist */
+    masse=[].map.call(l.children,function(li){var r=document.createRange(),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,b=li.getBoundingClientRect(),dx=parseFloat(li.style.getPropertyValue('--dx'))||0;
+      [].forEach.call(li.querySelectorAll('q span,cite'),function(s){r.selectNodeContents(s);[].forEach.call(r.getClientRects(),function(c){x0=Math.min(x0,c.left);x1=Math.max(x1,c.right);y0=Math.min(y0,c.top);y1=Math.max(y1,c.bottom)})});
+      var q=Math.round((b.left+b.right)/2-(x0+x1)/2+dx);li.style.setProperty('--dx',q+'px');return [x1-x0,y1-y0]})}
+  function form(i,z){var f=FORM[i%FORM.length],t=masse[i]||[W,H],eng=W<560,ma=W/2-(eng?5:9),mb=H/2-16,a=Math.max(ma*.8,Math.min(ma,t[0]/2+(eng?28:52))),b=Math.max(mb*.74,Math.min(mb,t[1]/2+(eng?30:38))),c=eng?30:46,u=W/2,v=H/2,
+      p=[-a+c*f[0],-b, f[4]*a,-b-f[5], a-c*f[1],-b, a-c*f[1]*.28,-b+c*f[1]*.5, a,-b+c*f[1]*1.2, a,b-c*f[2], a-c*f[2]*.9,b, f[6]*a,b+f[7], -a+c*f[3],b, -a,b-c*f[3]*.85, -a-(eng?3:6),f[8]*b, -a,-b+c*f[0]*.8];
+    for(var k=0;k<N;k++){z[2*k]=u+p[2*k];z[2*k+1]=v+p[2*k+1]}}
+  /* Licht auf der Wand: nach aussen weit, nach innen kurz, damit es die Schrift nicht beruehrt */
+  function hof(){var d=D.data,g=[],j,o;for(j=0;j<N;j++){o=(j+1)%N;var ax=P[2*j],ay=P[2*j+1],bx=P[2*o]-ax,by=P[2*o+1]-ay;g.push(ax,ay,bx,by,1/(bx*bx+by*by+1e-6),Math.pow(L[j],.75))}
+    for(var y=0,k=3;y<HH;y++){var py=(y+.5)*ZE-MY,fy=weich(Math.min(y+.5,HH-y-.5)*ZE/MY*1.1);
+      for(var x=0;x<HW;x++,k+=4){var px=(x+.5)*ZE-MX,best=0,nah=1e9,innen=false,li=0;
+        for(var q=0;q<g.length;q+=6){var ex=px-g[q],ey=py-g[q+1],t=(ex*g[q+2]+ey*g[q+3])*g[q+4];t=t<0?0:t>1?1:t;var fx=ex-t*g[q+2],fz=ey-t*g[q+3],s=Math.sqrt(fx*fx+fz*fz);
+          if((g[q+1]>py)!==(g[q+1]+g[q+3]>py)&&px<g[q]+(py-g[q+1])*g[q+2]/g[q+3])innen=!innen;
+          if(s<nah)nah=s;li=Math.max(li,g[q+5]*Math.exp(-s/60))}
+        s=Math.max(0,nah-3);best=innen?.8*Math.exp(-s/9):.62*Math.exp(-s/15)+.38*Math.exp(-s/48);
+        var h=0,w=0;for(q=0;q<g.length;q+=6){ex=px-g[q];ey=py-g[q+1];t=(ex*g[q+2]+ey*g[q+3])*g[q+4];t=t<0?0:t>1?1:t;fx=ex-t*g[q+2];fz=ey-t*g[q+3];s=1/(fx*fx+fz*fz+40);h+=s*g[q+5];w+=s}
+        d[k]=best*h/w*fy*(MX<64?1:weich(Math.min(x+.5,HW-x-.5)*ZE/MX*1.1))*150+R[(k-3)>>2]}}
+    hx.putImageData(D,0,0)}
+  function ecken(r){for(var i=0;i<N;i++){var a=(i+N-1)%N,b=(i+1)%N,ux=P[2*i]-P[2*a],uy=P[2*i+1]-P[2*a+1],vx=P[2*b]-P[2*i],vy=P[2*b+1]-P[2*i+1],q=Math.sqrt(ux*ux+uy*uy)||1;ux/=q;uy/=q;q=Math.sqrt(vx*vx+vy*vy)||1;vx/=q;vy/=q;
+      var nx=-(uy+vy),ny=ux+vx;q=Math.sqrt(nx*nx+ny*ny)||1;nx/=q;ny/=q;var w=r/Math.max(nx*-uy+ny*ux,.5);E[4*i]=P[2*i]+nx*w;E[4*i+1]=P[2*i+1]+ny*w;E[4*i+2]=P[2*i]-nx*w;E[4*i+3]=P[2*i+1]-ny*w}}
+  function ring(dy,f){cx.fillStyle=f;cx.beginPath();for(var s=0;s<4;s+=2){for(var i=0;i<N;i++)cx[i?'lineTo':'moveTo'](E[4*i+s],E[4*i+s+1]+dy);cx.closePath()}cx.fill('evenodd')}
+  function glas(a,z){for(var j=0;j<N;j++){var o=(j+1)%N,t=Math.max(0,(L[j]-DIMM)/(1-DIMM));cx.fillStyle='rgb('+(a[0]+(z[0]-a[0])*t|0)+','+(a[1]+(z[1]-a[1])*t|0)+','+(a[2]+(z[2]-a[2])*t|0)+')';cx.beginPath();cx.moveTo(E[4*j],E[4*j+1]);cx.lineTo(E[4*o],E[4*o+1]);cx.lineTo(E[4*o+2],E[4*o+3]);cx.lineTo(E[4*j+2],E[4*j+3]);cx.closePath();cx.fill()}}
+  function malen(){hof();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,lv.width,lv.height);cx.setTransform(K,0,0,K,8*K,8*K);
+    ecken(5);ring(2.5,'rgba(18,20,28,.34)');ring(0,'#434858');ecken(4.3);ring(0,'#7d859a');ecken(3.4);glas([104,117,150],[226,235,252]);ecken(2);glas([138,152,187],[255,255,255]);ecken(1);glas([180,196,230],[255,255,255]);
+    ecken(3.4);cx.lineWidth=.8;cx.strokeStyle='rgba(70,77,96,.55)';for(var i=0;i<N;i++){cx.beginPath();cx.moveTo(E[4*i],E[4*i+1]);cx.lineTo(E[4*i+2],E[4*i+3]);cx.stroke()}
+    /* beim Wechsel gleitet der Text im Rahmen: nichts steht je ueber die Leuchte hinaus */
+    for(var s=[],k=0;k<N;k++)s.push(P[2*k].toFixed(1)+'px '+P[2*k+1].toFixed(1)+'px');s='polygon('+s.join(',')+')';l.style.webkitClipPath=s;l.style.clipPath=s}
+  /* 0,7 s: Licht auf ein Viertel, die Linie biegt sich, Licht kommt laengs der Linie zurueck */
+  function takt(t){var dt=Math.min(.05,Math.max(0,(t-vor)/1000)),j,ruht=1;vor=t;zeit+=dt;
+    if(m<1&&zeit>.1){m=Math.min(1,m+dt/.34);var e=weich(m);for(j=0;j<2*N;j++)P[j]=A[j]+(Q[j]-A[j])*e}if(m<1)ruht=0;
+    for(j=0;j<N;j++){var z=an&&zeit>.42+Math.min(j,N-j)*.018?1:DIMM,v=dt/(z>L[j]?.17:.2);if(L[j]!==z){L[j]=L[j]<z?Math.min(z,L[j]+v):Math.max(z,L[j]-v);ruht=0}}
+    if(an&&zeit<.6)ruht=0;malen();lauf=ruht?0:requestAnimationFrame(takt)}
+  function los(){if(!W)return;if(ruhig.matches){P.set(Q);m=1;L.fill(1);malen();return}if(!lauf){vor=performance.now();lauf=requestAnimationFrame(takt)}}
+  function mass(){var w=l.clientWidth,h=l.clientHeight;if(!w||!h)return;W=w;H=h;X=l.offsetLeft;Y=l.offsetTop;MX=X>40?64:Math.min(64,Math.max(0,Math.floor(l.getBoundingClientRect().left)));MY=W<560?44:56;K=Math.min(2.5,window.devicePixelRatio||1);messen();
+    lv.width=Math.round((W+16)*K);lv.height=Math.round((H+16)*K);lv.style.cssText='left:'+(X-8)+'px;top:'+(Y-8)+'px;width:'+(W+16)+'px;height:'+(H+16)+'px';
+    HW=Math.ceil((W+2*MX)/ZE);HH=Math.ceil((H+2*MY)/ZE);hv.width=HW;hv.height=HH;hv.style.cssText='left:'+(X-MX)+'px;top:'+(Y-MY)+'px;width:'+(W+2*MX)+'px;height:'+(H+2*MY)+'px';
+    D=hx.createImageData(HW,HH);R=new Float32Array(HW*HH);for(var i=0;i<HW*HH;i++){R[i]=Math.random();D.data[4*i]=224;D.data[4*i+1]=232;D.data[4*i+2]=255}
+    form(n,Q);P.set(Q);m=1;if(ruhig.matches)L.fill(1);if(!lauf)malen()}
+  if(window.ResizeObserver)new ResizeObserver(mass).observe(l);else addEventListener('resize',mass);mass();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mass);
+  if(!ruhig.matches){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){an=1;zeit=.3;los();io.disconnect()}},{threshold:.45});io.observe(l)}else{an=1;los()}}
+  return function(i){if(i===n||!l.children[i])return;n=i;if(!W)return;A.set(P);form(n,Q);m=0;zeit=0;los()}})();
+reihe($('.stapel'),$('.stimmen'),leuchte);
 /* Die lange Leuchte geht an, wenn sie ins Bild kommt */
 var li=$('.rohr.licht');
 if('IntersectionObserver' in window&&!ruhig.matches){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){li.classList.add('an');io.disconnect()}},{rootMargin:'0px 0px -22% 0px'});io.observe(li)}else li.classList.add('an');
