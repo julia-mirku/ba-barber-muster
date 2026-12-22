@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-stil="1" data-fond="3" data-k="1" lang="de-CH" translate="no" class="v-new">
+<html data-stil="1" data-k="1" lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1652,104 +1652,10 @@ html body .rv-left .rv-schreib .btn::after{background:var(--metal-btn)}
 @media (hover:hover){html body .rv-left .rv-schreib .btn:hover::after{background:linear-gradient(135deg,#EAC56E 0%,#FCE8B2 30%,#ECC977 55%,#FAE3A2 80%,#E2B85C 100%)}}
 @media (max-width:899px){html body .rv-left .rv-schreib{margin-top:18px}}
 </style>
-<style id="freie-wabe-21-12" media="not all">
-/* Idee «Die freie Wabe»: fünf goldene Waben mit Stern, die sechste ist frei und führt zum Bewertungsfenster */
-html body .rv-left{display:contents}
-html body .reviews>.wrap{gap:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"t" "s" "w" "f" "a" "k"!important}
-html body .rv-left .h2{grid-area:t;margin:0}
-html body .rv-left .score{grid-area:s;display:flex;align-items:center;gap:16px;margin:10px 0 0}
-html body .score .fw-z{font-family:var(--sans);font-weight:800;font-stretch:118%;font-size:60px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
-html body .rv-left .fw{grid-area:w}html body .rv-left .rv-schreib{grid-area:f}html body .rv-left .more{grid-area:a;justify-self:start}html body .rv-right{grid-area:k!important}
-html body .fw{--g:8px;--w:calc((100vw - 60px + var(--g))/3.5 - var(--g));position:relative;width:calc(3.5*(var(--w) + var(--g)) - var(--g));height:calc(.866*(var(--w) + var(--g)) + 1.1547*var(--w));margin:20px 0 0}
-html body .fw-w{position:absolute;display:block;left:calc(var(--x)*(var(--w) + var(--g)));top:calc(var(--y)*.866*(var(--w) + var(--g)));width:var(--w);height:calc(1.1547*var(--w))}
-html body .fw-w svg{display:block;width:100%;height:100%;overflow:visible}
-html body .fw .st{fill:#17120A}
-html body .fw-frei{text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent;outline:0}
-html body .fw-frei .fw-n{position:absolute;inset:0;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #9fb4ff)}
-html body .fw-frei .fw-n polygon{fill:#121110;stroke:#fff;stroke-width:4;stroke-linejoin:round}
-html body .fw-frei .fw-g{position:absolute;inset:0;opacity:0;transform:scale(.94);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
-html body .fw-frei b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--sans);font-weight:700;font-stretch:100%;font-size:13px;line-height:1.25;color:#fff;transition:opacity .2s ease}
-html body .fw-frei:focus-visible .fw-g,html body .fw-frei:active .fw-g{opacity:1;transform:none}
-html body .fw-frei:focus-visible b,html body .fw-frei:active b{opacity:0}
-html body .fw-frei:focus-visible .fw-n polygon{stroke-width:7}
-@media (hover:hover){html body .fw-frei:hover .fw-g{opacity:1;transform:none}html body .fw-frei:hover b{opacity:0}}
-html body .rv-left .rv-schreib{margin-top:18px}
-@media (max-width:699px){
- html body .rv-left .rv-schreib{justify-items:stretch}
- html body .rv-left .rv-schreib .btn{display:flex;justify-content:center;width:100%}
- html body .rv-left .more{margin-top:14px!important}
- html body .rv-right{margin-top:22px}
-}
-@media (max-width:359px){html body .fw{--g:4px}html body .fw-frei b{font-variation-settings:"wdth" 80}}
-@media (min-width:360px) and (max-width:399px){html body .fw{--g:6px}html body .fw-frei b{font-variation-settings:"wdth" 88}}
-@media (min-width:480px) and (max-width:699px){html body .fw{--g:11px;--w:108px;margin-inline:auto}html body .fw-frei b{font-size:15px}}
-@media (min-width:700px){
- html body .reviews>.wrap{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto 1fr auto!important;grid-template-areas:"t w" "s w" "a w" ". f" "k k"!important;column-gap:32px!important}
- html body .fw{--g:10px;--w:100px;margin:0}
- html body .rv-left .score{margin-top:22px;gap:18px}
- html body .score .fw-z{font-size:84px}
- html body .rv-left .more{margin-top:24px!important}
- html body .fw-frei b{font-size:14px}
- html body .rv-left .rv-schreib{justify-self:end;margin-top:18px}
- html body .rv-right{margin-top:30px;border-top:1px solid rgba(226,214,190,.16);padding-top:12px!important}
-}
-@media (min-width:1200px){
- html body .reviews>.wrap{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto auto 1fr auto!important;grid-template-areas:"t w f" "s w f" "a w f" "k k k"!important;column-gap:28px!important}
- html body .fw{--g:12px;--w:116px}
- html body .fw-frei b{font-size:16px}
- html body .rv-left .rv-schreib{align-self:end;justify-self:start;margin:0 0 38px}
-}
-@media (prefers-reduced-motion:no-preference){
- html.rv body .fw.r{opacity:1;transform:none;animation:none}
- html.rv:not(.rv-all) body .fw.r:not(.in) .fw-w{opacity:0}
- html.rv body .fw.r.in .fw-w{animation:fw-an .45s ease-out both;animation-delay:calc(var(--n)*.12s)}
- html.rv body .fw.r.in .fw-frei{animation:fw-lampe .9s linear .72s both}
-}
-@media (prefers-reduced-motion:reduce){html body .fw-frei .fw-g,html body .fw-frei b{transition:none}}
-@keyframes fw-an{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes fw-lampe{0%{opacity:0}10%{opacity:.8}18%{opacity:.15}34%{opacity:.15}42%{opacity:.9}52%{opacity:.4}70%,100%{opacity:1}}
-</style>
-<style id="ein-stil-21-12" media="not all">
-/* unter dem ersten Block laeuft eine einzige dunkle Faktur bis zum Ende */
-html body .page{background:#18160F url(bg_putz_ba.webp) 0 0/640px 640px repeat!important}
-html[data-k] body #leistungen.prices.prices{background:linear-gradient(#121110 0,rgba(18,17,16,.9) 30px,rgba(18,17,16,.6) 80px,rgba(18,17,16,.25) 140px,rgba(18,17,16,0) 200px)!important}
-html body .crops.crops{background-image:none!important}
-/* alle Karten: Blau mit Waben wie in «Unsere Leistungen» */
-html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap,html body .foot .polster{border-radius:20px;border:0;overflow:hidden;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:inset 0 0 0 1px rgba(112,142,172,.5),0 14px 30px -12px rgba(0,0,0,.5)}
-html body .reviews>.wrap::after,html body .hours>.wrap::after,html body .contact>.wrap::after,html body .foot .polster::after{content:none}
-html body .reviews>.wrap::before,html body .hours>.wrap::before,html body .contact>.wrap::before,html body .foot .polster::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:60%;border:0;border-radius:0;pointer-events:none;background:rgba(186,204,226,.13);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16.1 L56 48.4 L28 64.5 L0 48.4 L0 16.1 Z M28 64.5 L28 97' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"),linear-gradient(to right,transparent,#000 45%);
-  -webkit-mask-size:56px 97px,100% 100%;mask-size:56px 97px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
-  -webkit-mask-composite:source-in;mask-composite:intersect;}
-/* Kontakt: Karte in der Karte entfaellt */
-html body .contact .card{background:none;border:0;border-radius:0;padding:0!important;overflow:visible;box-shadow:none}
-html body .contact .card .honey{display:none}
-/* Zeiten: Felder im selben Blau statt schwarz */
-html body .hours .tile{background:rgba(12,20,28,.3);border:1px solid rgba(112,142,172,.5);border-radius:14px}
-html body .hours .tile::before{display:none}
-html body .hours .tile .now{background:#22303C;border-radius:6px}
-html body .hours .days li.d-sel{outline-color:transparent}
-</style>
 <style id="schalter-21-12">
 /* Schalter 1 = wie bisher, 2 = neu */
 html[data-stil="1"] body .fw,html[data-stil="1"] body .fw-z{display:none!important}
 html[data-stil="2"] body .score>svg{display:none!important}
-html body .ba12{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:#17150F;border:1px solid #B98F45;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-html body .ba12 button{all:unset;box-sizing:border-box;position:relative;width:46px;height:40px;border-radius:999px;display:grid;place-items:center;font:700 17px/1 var(--sans);color:#E5C57C;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html body .ba12 button::after{content:"";position:absolute;inset:-4px 0}
-html body .ba12 button[aria-pressed="true"]{background:#E0B65E;color:#17120A}
-html body .ba12 button:focus-visible{outline:2px solid #E5C57C;outline-offset:3px}
-@media (hover:hover){html body .ba12 button:not([aria-pressed="true"]):hover{background:rgba(224,182,94,.22)}}
-/* Telefon: flache Leiste am unteren Rand, der Fuss bekommt genau diesen Platz dazu */
-@media (max-width:899px){
- html body .ba12{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;justify-content:center;gap:10px;padding:3px 0 calc(3px + env(safe-area-inset-bottom,0px));box-shadow:none;transition:transform .2s ease,visibility .2s}
- html body .ba12 button{width:84px;height:34px;font-size:16px}
- html body .ba12 button::after{inset:-3px 0}
- html body .ba12.weg{transform:translateY(100%);visibility:hidden}
- html body footer.foot{padding-bottom:calc(56px + 41px)}
-}
-/* Platz fuer die Leiste unter den Knoepfen: nur Luft um die Adresse, Tippflaechen bleiben */
-@media (max-width:599px) and (orientation:portrait){html body .stage .facts .where{margin-top:-9px;margin-bottom:-9px}}
-@media print{html body .ba12{display:none}}
 </style>
 <style id="kopf-21-12">
 /* Goldener Knopf steht von Anfang an im Kopf, der blaue Streifen darunter entfaellt */
@@ -1785,71 +1691,38 @@ html[data-stil] body #leistungen .board .menu li>span:first-child,html[data-stil
 /* Bewertungen: Luft statt Linien */
 html[data-stil="2"] body .reviews .rv-right,html[data-stil="2"] body #bewertungen .rv-right li.r.r.r.r{border-top-color:transparent!important}
 </style>
-<style id="leder-v2-21-12">
-/* Variante 2: ein einziges gestepptes Leder (dasselbe wie in Variante 1) unter allen Karten bis ganz unten */
-html[data-stil="2"] body .page.page{background:linear-gradient(rgba(16,14,15,.16),rgba(16,14,15,.16)),url(img/leder_geknoepft.webp) 50% 0/660px 640px repeat #1d1b1f!important}
-html[data-stil="2"][data-k] body #leistungen.prices.prices{background:linear-gradient(#121110 0,rgba(18,17,16,.95) 40px,rgba(18,17,16,.78) 100px,rgba(18,17,16,.5) 175px,rgba(18,17,16,.2) 255px,rgba(18,17,16,0) 330px)!important}
-/* weicher Schatten hinter dem Text, der direkt auf dem Leder steht */
-html[data-stil="2"] body #leistungen .motto{position:relative}
-html[data-stil="2"] body #leistungen .motto::before{content:"";position:absolute;z-index:-1;inset:30px 40px 30px 20px;border-radius:40px;pointer-events:none;background:rgba(14,13,14,.62);box-shadow:0 0 90px 50px rgba(14,13,14,.62)}
-@media (max-width:899px){
- html[data-stil="2"] body .page.page{background-size:auto,440px 427px!important}
- html[data-stil="2"] body #leistungen .motto::before{inset:10px 0;box-shadow:0 0 50px 24px rgba(14,13,14,.62)}
-}
-</style>
-<style id="stein-22-12">
-/* Variante 3: ein einziger graublauer Stein mit Goldadern unter der ganzen Seite, vom ersten Block bis zum Fuss */
-html[data-fond="3"] body .page.page{background:url(img/stein2_d.jpg) 50% 0/1300px 1900px repeat #3D4958!important}
-html[data-fond="3"] body #leistungen.prices.prices,html[data-fond="3"] body .crops.crops{background:none!important}
-/* erster Block: derselbe Stein, nur im Halbdunkel; das Licht geht nach unten ohne Kante auf */
-html[data-fond="3"] body #start{position:relative}
-html[data-fond="3"] body #start::before{content:"";position:absolute;z-index:-1;inset:0 0 -190px;pointer-events:none;background:linear-gradient(rgba(13,17,23,.80) 0,rgba(13,17,23,.78) 45%,rgba(13,17,23,.66) 62%,rgba(13,17,23,.46) 76%,rgba(13,17,23,.22) 88%,rgba(13,17,23,.07) 95%,rgba(13,17,23,0) 100%)}
-html[data-fond="3"] body .stage.stage{background:none}
-html[data-fond="3"] body .stage::after{content:none}
-html[data-fond="3"] body .stage .stage-img,html[data-fond="3"] body .stage .stage-shade{display:none!important}
-/* Waben laufen unten weich in den Stein aus */
-html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);mask-composite:intersect}
-/* Goldadern: kleine Bilder, je an einen Block gebunden, laufen hinter Karten, Fotos und Leder durch; nie unter Text, nie ueber den Waben */
-.ad{display:none}
-@supports (overflow:clip){
- html[data-fond="3"] body .page.page{overflow:clip}
- html[data-fond="3"] .ad{display:block;position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
- html[data-fond="3"] .ad1{width:600px;height:230px;left:calc(50% + 330px);top:-107px;background-image:url(img/ader_a1.webp)}
- html[data-fond="3"] .ad2{width:980px;height:210px;left:calc(50% - 960px);top:calc(100% - 40px);background-image:url(img/ader_a2.webp)}
- html[data-fond="3"] .ad3{width:660px;height:330px;left:calc(50% - 960px);top:-62px;clip-path:inset(69px 0 0);background-image:url(img/ader_a3.webp)}
- html[data-fond="3"] .ad4{width:700px;height:350px;left:calc(50% + 290px);top:-40px;clip-path:inset(47px 0 0);background-image:url(img/ader_a4.webp)}
- html[data-fond="3"] .ad0{display:none}
- @media (max-width:1279px){html[data-fond="3"] .ad1{display:none}html[data-fond="3"] .ad3{left:-280px}html[data-fond="3"] .ad4{left:calc(50% + 200px)}}
- @media (max-width:899px){html[data-fond="3"] .ad4{left:calc(50% + 120px)}}
- @media (max-width:599px){
-  html[data-fond="3"] .ad0,html[data-fond="3"] .ad2,html[data-fond="3"] .ad3,html[data-fond="3"] .ad4{display:block;width:620px;left:calc(50% - 310px)}
-  html[data-fond="3"] .ad0{height:130px;top:-57px;background-image:url(img/ader_m1.webp)}
-  html[data-fond="3"] .ad2{height:170px;top:calc(100% - 68px);background-image:url(img/ader_m2.webp)}
-  html[data-fond="3"] .ad3{height:170px;top:-74px;clip-path:inset(81px 0 0);background-image:url(img/ader_m3.webp)}
-  html[data-fond="3"] .ad4{height:190px;top:-90px;clip-path:inset(97px 0 0);background-image:url(img/ader_m4.webp)}
- }
-}
-/* Karten und Lederplatten liegen auf dem Stein: blaue statt schwarze Schatten */
-html[data-fond="3"] body #leistungen .board.board,html[data-fond="3"] body #leistungen .ask.ask{border-color:#6A8099;box-shadow:0 22px 40px -14px rgba(8,12,18,.72),0 3px 8px rgba(8,12,18,.42)}
-html[data-fond="3"] body #leistungen .motto .ab-k{color:#EBCB86}
-/* Text direkt auf dem Stein: der Stein wird dahinter ruhiger */
-html[data-fond="3"]{--ruhe:url(data:image/webp;base64,UklGRlYEAABXRUJQVlA4TEkEAAAvn8AnELkyRPQ/FL4lSbIkSbKt+p/+/y9UNa8LlPZrITFMyNjs/wT8b/5f/wPP+YP/iP0Ue0jsp/6SIew29JChWxj6ExPmPmJeGiP3MP2yGO2YjPWURaajEetrsQZrzbLYM2JZWgtarA+sNdYarHlrC1qL1vK9rGEZrMFiD4gFLchCy7qwpjFMBmv0gNGCTIim5cdlzmEwzTubIOTM8r0M5hzmcw/IZ8gZZF2WOdewZpllesBkydJCy5nle9YwrME0L2yCFkJLfp9mGcZcmje2iwhZmr5Gg32xpnll0+IraHTBGoPBWPPSFkEQLT+uscYw51iPWOQM0aL1g7FmMcacaw9oOSNiaZHvZc7twhrLesCyaHEpZ9aHaQbDsIa1B7TQQgjS5FzLYKxZw7DWA9ZCaGkRZC2YxhrDmM89IJ8RokWTczGYG2PH9IDpiJwhiOW6bJk1g2WwBwRZkJasLD8OgzWGMXnjRIgWhHxOhjXGnNO8sskZ0UKmC3OdCzNZe0TLJC5yzY/L1lhjMG8NokUry/c0rLGGNewZoYUWLTR94LDGnPPenNFy+HkN5hyTPSUTOYPWL2vZOuY6r821Y2Wtj2UNy5zzuSd0Qc4stKyLZa5rzTSs9YS10KS1XLOcy7mMNVimeWWTBS2ynMt1WnNOa85pT2hytiZna/LrGg3WMu/NWtBo+Qvnuqa1RvvXa7TWtFzzF69jGqzF+tdbrAVNx/or1tqRybLmlS3LZEdr/ak/u6b1jDUt//n/P///5/9/2Za1Z7Ss/U2tdUymaT1jTZPpWGt/Cu3IgtZo/3qN1mDZ0fzFHbSstVj/eou1ljXX+QtbrKM1ee+0dizWfspazqzlzHrCMuda5lzLbs3ZRAuaLK9cpsEa05zN2eTaWrLQ2hNawzJrzXWaa9NCkzOfPWE+55yGNe1Ca2oh1y4vneuwNq35sQUHkekpkzHnYM3PQYucee+cYw3mx+xo0UILPWNYwxprR/ZBU4sWQd46GGusTfNjriFIpvWINZnBMNd9ZELrkjPLK5c5d1nDZBeEoEWI7BEZw1iDYX5satISNEEPGEyDWTNt2q0RhJwRZA/IYMw5DEZzZtG6RT57wHyO3dZYBq0JoqWF0NoDWsOwZo3BtFyzBCG00HrAGtYwDGaZzyZnEbRo2gOaxhqMzTntg2hpl8jZesCac+zSrDE/tmgRckbzxsacw1hj7QctgiBaXrrGYDDWfMaChKBlPWNZg2EGi12QpX3lbD1izbmvZpnf00JoXawnLJc1DGvmu8nZQkuTJntApplmDWvO6aAJcoZ89oD5HOYcTPPd5AxBlncug2HOaX5sWYRM0GIPiDWYDGNZ+2haaIIWNHrAaLAG07Cm29latBa0vHUN1hprzY+NFrSWptEzRtOsNVijL41YkInmpY3JYDHya4bcY/SUEXMf8mfDkGvYQ8Jch/zV+XX0kJF/ev5fBAA=)}
-html[data-fond="3"] body #leistungen .p-head{position:relative}
-html[data-fond="3"] body #leistungen .p-head::before{content:"";position:absolute;z-index:-1;inset:-46px 16% -46px -80px;pointer-events:none;background:var(--ruhe) 0 0/100% 100% no-repeat;opacity:.75}
-html[data-fond="3"] body #leistungen .p-head p,html[data-fond="3"] body #leistungen .motto .ab-p,html[data-fond="3"] body #leistungen .motto .ab-l .t>span{color:#E4DFD5}
-html[data-fond="3"] body #leistungen .motto{position:relative}
-html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute;z-index:-1;inset:-50px -70px -50px -110px;pointer-events:none;background:var(--ruhe) 0 0/100% 100% no-repeat}
-@media (max-width:899px) and (orientation:portrait){html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px))}}
-@media (max-width:899px){
- html[data-fond="3"] body #leistungen .motto::before{inset:-84px -40px -50px}
- html[data-fond="3"] body #leistungen .p-head::before{inset:-44px -20px;opacity:.9}
-}
-@media (max-width:599px){html[data-fond="3"] body .page.page{background:url(img/stein2_m.jpg) 50% 0/620px 1500px repeat #3D4958!important}}
-/* Umschalter am Computer: drei Knoepfe untereinander im leeren Rand, so liegt er nicht auf der Ueberschrift */
-@media (min-width:900px){html body .ba12{flex-direction:column;border-radius:26px}html body .ba12 button::after{inset:0 -4px}}
-/* schmalere Fenster: Rand ist dort nur 40 px, darum schlank */
-@media (min-width:900px) and (max-width:1399px) and (min-height:501px){html body .ba12{left:3px;padding:2px;border-radius:18px}html body .ba12 button{width:30px;height:36px;font-size:15px}html body .ba12 button::after{inset:0 -2px}}
-@media (min-width:900px) and (orientation:landscape) and (max-height:500px){html body .ba12{flex-direction:row;left:54%;border-radius:999px}html body .ba12 button::after{inset:-4px 0}}
+<style id="wand-22-12">
+/* Die Wand aus dem Salon: matte schiefergraue Farbe auf feinem Putz, eine Wand vom ersten Block bis zum Fuss */
+html body .page.page{background:linear-gradient(rgba(206,216,240,.055) 0,rgba(206,216,240,.055) 17%,rgba(206,216,240,.03) 30%,rgba(110,116,130,0) 42%,rgba(16,18,25,.09) 58%,rgba(16,18,25,.17) 78%,rgba(16,18,25,.22) 100%),url(img/wand_d.jpg) 50% 0/900px 900px repeat #4B5058!important;overflow:clip}
+html[data-k] body #leistungen.prices.prices{background:none!important}
+html body .crops.crops{background:none!important}
+/* erster Block: dieselbe Wand im Halbdunkel unter der Decke, das Licht geht ohne Kante auf */
+html body #start{position:relative}
+html body #start::before{content:"";position:absolute;z-index:-1;inset:0 0 -210px;pointer-events:none;background:linear-gradient(rgba(14,17,26,.74) 0,rgba(14,17,26,0.740) 44.0%,rgba(14,17,26,0.719) 49.6%,rgba(14,17,26,0.663) 55.2%,rgba(14,17,26,0.580) 60.8%,rgba(14,17,26,0.480) 66.4%,rgba(14,17,26,0.370) 72.0%,rgba(14,17,26,0.260) 77.6%,rgba(14,17,26,0.160) 83.2%,rgba(14,17,26,0.077) 88.8%,rgba(14,17,26,0.021) 94.4%,rgba(14,17,26,0.000) 100.0%)}
+html body .stage.stage{background:none;overflow:visible}
+html body .stage svg.waben,html body .stage svg.licht{overflow:visible}
+html:not([data-start="foto"]) body .stage.stage svg.waben.waben{will-change:auto}
+html body .stage::after{content:none}
+html body .stage .stage-img,html body .stage .stage-shade{display:none!important}
+/* Waben gehen unten weich in die Wand ueber: Linie, Schein und Leuchten zusammen, ohne Maske (Verlauf #wabe-aus in der Linie, --f je Wabe) */
+html:not([data-start="foto"]) body .stage.stage svg.waben.waben.waben{-webkit-mask:none!important;mask:none!important}
+html body .stage svg.waben polygon{stroke:url(#wabe-aus);opacity:calc(.085*var(--f,1))}
+html body .stage svg.waben polygon.halb{opacity:calc(.42*var(--f,1))}
+html body .stage svg.waben polygon.an{opacity:var(--f,1)}
+html body .stage svg.licht polygon{stroke:url(#wabe-aus)}
+@media (max-width:899px){html body .stage svg.waben polygon.halb{opacity:calc(.3*var(--f,1))}}
+/* Karten: Wabenlinien laufen nach allen Seiten aus, fertig gerechnet statt mit Masken */
+html[data-k="1"] body #leistungen .board::before,html[data-k="1"] body #leistungen .ask::before{width:min(448px,100%);-webkit-mask:none;mask:none;background:linear-gradient(to top,#212C38 0,rgba(33,44,56,.86) 18px,rgba(33,44,56,.4) 48px,rgba(33,44,56,0) 84px),url(img/waben_karte.webp) 100% 0/448px 582px no-repeat}
+html body .contact .card .honey{width:min(448px,100%);-webkit-mask:none;mask:none;background:url(img/waben_kontakt.webp) 100% 0/448px 346px no-repeat}
+html body #leistungen .board.board,html body #leistungen .ask.ask{border-color:#66788F;box-shadow:0 24px 42px -14px rgba(10,12,19,.74),0 3px 8px rgba(10,12,19,.42)}
+html body #leistungen .motto.motto .ab-k{color:#F3D99C}html body #leistungen .motto.motto .ab-lead em{color:#EFCF86}
+/* Text direkt auf der Wand */
+html body #leistungen .p-head{position:relative}
+html body #leistungen .p-head p,html body #leistungen .motto .ab-p,html body #leistungen .motto .ab-l .t>span{color:#F1EEE7}
+/* Telefon ohne Lichtflaeche ueber der ganzen Seite: Safari malt sonst bei jedem Bild beides */@media (max-width:599px){html body .page.page{background:url(img/wand_m.jpg) 50% 0/600px 600px repeat #4B5058!important}}
+/* fertige Einblendungen geben ihre Ebene frei, das Blaettern wird leichter */
+html body .fest.fest{animation:none!important}
+html body .r.fest.fest,html body .board .menu li.fest.fest{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -1880,7 +1753,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
     <div class="stage on-stage">
       <img class="stage-img" src="salon_dunkel.webp" alt="BA Barber Studio: Decke mit Lichtlinien in Sechseckform, Barberstühle und Spiegel" width="1600" height="1600" fetchpriority="high">
       <div class="stage-shade" aria-hidden="true"></div>
-      <svg class="waben" id="waben" aria-hidden="true" focusable="false"></svg>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="wabe-aus" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1.000"/><stop offset="0.125" stop-color="#fff" stop-opacity="0.957"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.844"/><stop offset="0.375" stop-color="#fff" stop-opacity="0.684"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.500"/><stop offset="0.625" stop-color="#fff" stop-opacity="0.316"/><stop offset="0.75" stop-color="#fff" stop-opacity="0.156"/><stop offset="0.875" stop-color="#fff" stop-opacity="0.043"/><stop offset="1" stop-color="#fff" stop-opacity="0.000"/></linearGradient></defs></svg><svg class="waben" id="waben" aria-hidden="true" focusable="false"></svg>
       <div class="zelle" id="zelle" aria-hidden="true"><span>Heute</span><b id="zelle-t">09.00<br>bis 19.00</b></div>
       <div class="stage-in wrap">
         <h1 class="name" id="h-start"><span class="n2">BA <span class="one">Barber</span></span><span class="n3">Studio · Gossau</span></h1>
@@ -1910,7 +1783,6 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
       <div class="p-head">
         <h2 class="h2 r" id="h-leist">Unsere Leistungen</h2>
         <p class="r">Haarschnitt, Fade und Bart in einem Studio.<br>Alle&nbsp;Preise in&nbsp;Franken.</p>
-        <i class="ad ad1" aria-hidden="true"></i>
       </div>
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
@@ -1949,7 +1821,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
           <p class="ab-lead">Moderne Haarschnitte <br>für&nbsp;den <em>modernen&nbsp;Mann</em></p>
           <p class="ab-p">Low Fade, Taper, Crew Cut, Textured&nbsp;Crop oder Side Part: Sie wählen den Look, wir schneiden ihn mit sauberer Kontur.</p>
           <ul class="ab-l">
-            <li><i aria-hidden="true"></i><span class="t"><b>Spontan</b> <span>mit oder ohne Termin</span></span></li>
+            <li><i aria-hidden="true"></i><span class="t"><b>Flexibel</b> <span>mit oder ohne Termin</span></span></li>
             <li><i aria-hidden="true"></i><span class="t"><b>Kaffee</b> <span>und kühle Getränke, für&nbsp;Kunden&nbsp;kostenlos</span></span></li>
             <li><i aria-hidden="true"></i><span class="t"><b>Geschenk</b> <span>beim ersten Besuch</span></span></li>
           </ul>
@@ -1959,7 +1831,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
       </div>
     </div>
   </section>
-  <div class="crops" aria-label="Fotos aus dem Studio" role="group"><i class="ad ad0" aria-hidden="true"></i><i class="ad ad2" aria-hidden="true"></i>
+  <div class="crops" aria-label="Fotos aus dem Studio" role="group">
     <div class="gal-wrap">
     <button type="button" class="gal-b gal-p" aria-label="Vorherige Fotos"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
     <div class="strip-x">
@@ -1984,7 +1856,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
         <div class="score r">
           <svg viewBox="0 0 100 112" role="img" aria-label="5,0 von 5"><path class="hx2" d="M50 12 L88 34 L88 78 L50 100 L12 78 L12 34 Z"/><path class="hx" d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/><text class="v" x="50" y="62" text-anchor="middle">5,0</text><text class="o" x="50" y="80" text-anchor="middle">/ 5</text></svg>
           <span class="fw-z" role="img" aria-label="5,0 von 5">5,0</span>
-          <p><b>50</b> Bewertungen auf&nbsp;Google</p>
+          <p><b>51</b> Bewertungen auf&nbsp;Google</p>
         </div>
         <div class="fw r">
           <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="fw-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDB45C"/><stop offset=".3" stop-color="#F7DE9A"/><stop offset=".55" stop-color="#E0B65E"/><stop offset=".8" stop-color="#F3D78E"/><stop offset="1" stop-color="#D6A94E"/></linearGradient><linearGradient id="fw-rand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B48C45"/><stop offset=".45" stop-color="#F3DA9C"/><stop offset=".7" stop-color="#C9A057"/><stop offset="1" stop-color="#E9CC86"/></linearGradient></defs></svg>
@@ -1995,8 +1867,8 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
           <span class="fw-w" style="--x:1.5;--y:1;--n:4" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span>
           <a class="fw-w fw-frei" style="--x:2.5;--y:1;--n:5" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" rel="noopener" target="_blank"><svg class="fw-n" viewBox="0 0 100 115.47" aria-hidden="true"><polygon points="50,2.3 98,30.02 98,85.45 50,113.17 2,85.45 2,30.02"/></svg><span class="fw-g" aria-hidden="true"><svg viewBox="0 0 100 115.47"><polygon points="50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87" fill="url(#fw-rand)"/><polygon points="50,2 98.3,29.87 98.3,85.6 50,113.47 1.7,85.6 1.7,29.87" fill="url(#fw-gold)"/><path class="st" d="M50 33.5l6.9 15.9 17.2 1.6-13 11.4 3.8 16.9L50 70.4l-14.9 8.9 3.8-16.9-13-11.4 17.2-1.6z"/></svg></span><b>Ihre<br>Bewertung</b></a>
         </div>
-        <div class="rv-schreib r"><p>Wir freuen uns über Ihre&nbsp;Bewertung.</p><a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" rel="noopener" target="_blank"><span>Auf Google bewerten</span> <span aria-hidden="true">→</span><i class="rz" aria-hidden="true"></i></a></div>
         <a class="btn ghost more r" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" rel="noopener" target="_blank"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span><i class="rz" aria-hidden="true"></i></a>
+        <div class="rv-schreib r"><p>Wir freuen uns über Ihre&nbsp;Bewertung.</p><a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJM-9AaA_hmkcRJcHWQASoaoQ" rel="noopener" target="_blank"><span>Auf Google bewerten</span> <span aria-hidden="true">→</span><i class="rz" aria-hidden="true"></i></a></div>
       </div>
       <div class="rv-right">
       <button type="button" class="gal-b rv-b rv-p" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
@@ -2036,7 +1908,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
         </li>
       </ul>
     </div>
-  <i class="ad ad3" aria-hidden="true"></i></section>
+  </section>
   <section class="contact" id="kontakt" aria-labelledby="h-kon">
     <div class="wrap">
       <h2 class="h2 r" id="h-kon">Kontakt &amp;&nbsp;Standort</h2>
@@ -2068,7 +1940,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
   </nav>
   <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </div>
-<i class="ad ad4" aria-hidden="true"></i></footer>
+</footer>
 <div class="nw-prog" aria-hidden="true"><i></i></div>
 </div>
 <script>
@@ -2230,7 +2102,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
     function markAll(){var a=document.querySelectorAll(".r,.stage-low");for(var i=0;i<a.length;i++){a[i].classList.add("done");}}
     if(RM||!root.classList.contains("rv")){markAll();}
     else{
-      document.addEventListener("animationend",function(e){if(e.animationName==="up"&&e.target.classList){e.target.classList.add("done");}});
+      document.addEventListener("animationend",function(e){if(e.animationName==="up"&&e.target.classList){e.target.classList.add("done");}});/* nur Chrome und Samsung: Safari blaettert mit den Ebenen ruhiger */if(navigator.userAgentData||window.chrome)document.addEventListener("animationend",function(e){var z=e.target;if(e.pseudoElement||!z.classList||!/^(up|flick|draw|pulse)$/.test(e.animationName)||(z.getAnimations&&z.getAnimations().some(function(a){return a.playState!=="finished"})))return;z.classList.add("fest");});
       setTimeout(function(){var sl=document.querySelector(".stage-low");if(sl){sl.classList.add("done");}},2500);
     }
   })();
@@ -2300,7 +2172,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
     el.addEventListener("click",go);
     el.addEventListener("keydown",function(e){if(d.classList.contains("v-new")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go();}});
   });
-  function a11y(){var on=d.classList.contains("v-new");[].forEach.call(document.querySelectorAll("#leistungen [data-wa]"),function(el){if(on){el.setAttribute("tabindex","0");el.setAttribute("role","link");el.setAttribute("aria-label","Termin per WhatsApp: "+nameOf(el));}else{el.removeAttribute("tabindex");el.removeAttribute("role");el.removeAttribute("aria-label");}});}
+  function a11y(){var on=d.classList.contains("v-new");[].forEach.call(document.querySelectorAll("#leistungen [data-wa]"),function(el){if(on){el.setAttribute("tabindex","0");el.setAttribute("role","link");var pz=el.querySelector(".pr,.big");el.setAttribute("aria-label",nameOf(el)+", CHF "+(pz?pz.textContent.replace(/[^0-9]/g,""):"")+", Termin per WhatsApp");}else{el.removeAttribute("tabindex");el.removeAttribute("role");el.removeAttribute("aria-label");}});}
   window.__k1wa=function(i){var els=document.querySelectorAll("#leistungen [data-wa]");return WA+encodeURIComponent("Grüezi, ich möchte gerne einen Termin: "+nameOf(els[i])+".");};
   prog();a11y();
 })();
@@ -2324,10 +2196,10 @@ function bau(){
 var W=st.clientWidth,H=st.clientHeight,R=rects(),mob=W<900,r0=mob?56:Math.max(70,Math.min(96,W/15)),HA=H-(parseFloat(getComputedStyle(st).paddingBottom)||0),px=mob?W/2:W*.72,py=HA*(mob?.45:.42),best=null,r=r0,m=MODI[0];
 for(var mi=0;mi<MODI.length&&!best;mi++){m=MODI[mi];for(r=r0;r>=(mob?40:60)&&!best;r*=.92){for(var y=0;y<=HA;y+=4){for(var x=0;x<=W;x+=4){if(frei(x,y,r,R,W,HA,m)){var dd=Math.hypot(x-px,y-py);if(!best||dd<best.d)best={d:dd,x:x,y:y};}}}if(best)break;}}
 var ohne=!best;if(ohne){best={x:px,y:py};r=r0;}
-while(sv.firstChild)sv.removeChild(sv.firstChild);sv.setAttribute("viewBox","0 0 "+W+" "+H);
+while(sv.firstChild)sv.removeChild(sv.firstChild);sv.setAttribute("viewBox","0 0 "+W+" "+H);var au=document.getElementById("wabe-aus"),br=Math.min(150,H*.25);au.setAttribute("y1",H-br);au.setAttribute("y2",H+(mob?30:50));var hoch=mob&&innerHeight>innerWidth;
 var dx=r*Math.sqrt(3),dy=r*1.5,jo=Math.ceil(best.y/dy)+1,io=Math.ceil(best.x/dx)+1,an=[];
 for(var j=-jo;j*dy+best.y<H+r;j++){for(var i=-io;i*dx+best.x<W+dx;i++){var x=best.x+i*dx+((j%2+2)%2?dx/2:0),y=best.y+j*dy,p=[];for(var n=0;n<6;n++){var a=Math.PI/3*n+Math.PI/6;p.push((x+(r-7)*Math.cos(a)).toFixed(1)+","+(y+(r-7)*Math.sin(a)).toFixed(1));}
-var e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.join(" "));sv.appendChild(e);var d=Math.hypot(x-best.x,y-best.y);if(ohne)continue;if(m.an(d,r,y-best.y))an.push([e,"an",d]);else if(d<r*4.2)an.push([e,"halb",d]);}}
+var e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.join(" "));e.style.setProperty("--f",hoch?1:Math.max(.45,Math.min(1,.45+.55*(x/W-.3)/.32)).toFixed(2));sv.appendChild(e);var d=Math.hypot(x-best.x,y-best.y);if(ohne)continue;if(m.an(d,r,y-best.y))an.push([e,"an",d]);else if(d<r*4.2)an.push([e,"halb",d]);}}
 ze.style.left=best.x+"px";ze.style.width=(r*1.4)+"px";ze.style.setProperty("--zf",(r*.235).toFixed(1)+"px");ze.style.setProperty("--zs",Math.max(9,r*.115).toFixed(1)+"px");ze.style.top=best.y+"px";ze.classList.toggle("da",!ohne);
 an.sort(function(a,b){return a[2]-b[2];});
 var weich=erst&&!ruhig;erst=false;
@@ -2493,22 +2365,6 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<div class="ba12" role="group" aria-label="Ansicht wählen"><button type="button" data-v="1" aria-pressed="false" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button><button type="button" data-v="3" aria-pressed="true" aria-label="Variante 3">3</button></div>
-<script id="schalter-js">(function(){
-var d=document.documentElement,w=document.querySelector(".ba12"),b=w.querySelectorAll("button"),st=["freie-wabe-21-12","ein-stil-21-12"].map(function(i){return document.getElementById(i)}),T=document.querySelectorAll("main section,section,footer.foot");
-var mo=document.querySelector(".rv-left .more"),sc=document.querySelector(".rv-schreib");
-var jetzt="3";function zeig(v){jetzt=v;d.setAttribute("data-stil",v==="2"?"2":"1");d.setAttribute("data-fond",v);if(v!=="2")sc.before(mo);else sc.after(mo);st.forEach(function(s){s.media=v!=="2"?"not all":"all"});for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].dataset.v===v?"true":"false")}
-var m=/[?&]v=([123])(?:&|$)/.exec(location.search);zeig(m?m[1]:"3");
-/* Telefon: laeuft die Leiste gerade ueber die Knoepfe des ersten Blocks, macht sie Platz */
-var kn=[].slice.call(document.querySelectorAll(".stage a")),mq=matchMedia("(max-width:899px)"),rq=0;
-function platz(){rq=0;var o=innerHeight-w.offsetHeight,weg=mq.matches&&kn.some(function(e){var r=e.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>o});w.classList.toggle("weg",weg)}
-function an(){if(!rq)rq=requestAnimationFrame(platz)}addEventListener("scroll",an,{passive:true});addEventListener("resize",an);addEventListener("load",an);document.addEventListener("animationend",function(e){if(e.target.closest&&e.target.closest(".stage"))an()});setTimeout(an,1600);platz();
-w.addEventListener("click",function(e){var k=e.target.closest("button");if(!k||jetzt===k.dataset.v)return;
- var s=null,y=0,i,r;for(i=0;i<T.length;i++){r=T[i].getBoundingClientRect();if(r.height&&r.top<innerHeight*.5){s=T[i];y=r.top}}
- zeig(k.dataset.v);if(s){var n=s.getBoundingClientRect().top-y;if(Math.abs(n)>.5)scrollBy({top:n,behavior:"instant"})}
- dispatchEvent(new Event("resize"));
- try{var u=new URL(location.href);u.searchParams.set("v",k.dataset.v);history.replaceState(null,"",u)}catch(x){}});
-})();</script>
 <style id="maus-zone-22-12">
 /* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
 .rz{display:none}
