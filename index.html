@@ -1797,9 +1797,9 @@ html[data-stil="2"] body #leistungen .motto::before{content:"";position:absolute
  html[data-stil="2"] body #leistungen .motto::before{inset:10px 0;box-shadow:0 0 50px 24px rgba(14,13,14,.62)}
 }
 </style>
-<style id="stein-21-12">
+<style id="stein-22-12">
 /* Variante 3: ein einziger graublauer Stein mit Goldadern unter der ganzen Seite, vom ersten Block bis zum Fuss */
-html[data-fond="3"] body .page.page{background:url(img/stein_d.webp) 50% 0/1600px 2200px repeat #384756!important}
+html[data-fond="3"] body .page.page{background:url(img/stein2_d.jpg) 50% 0/1300px 1900px repeat #3D4958!important}
 html[data-fond="3"] body #leistungen.prices.prices,html[data-fond="3"] body .crops.crops{background:none!important}
 /* erster Block: derselbe Stein, nur im Halbdunkel; das Licht geht nach unten ohne Kante auf */
 html[data-fond="3"] body #start{position:relative}
@@ -1809,18 +1809,25 @@ html[data-fond="3"] body .stage::after{content:none}
 html[data-fond="3"] body .stage .stage-img,html[data-fond="3"] body .stage .stage-shade{display:none!important}
 /* Waben laufen unten weich in den Stein aus */
 html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 170px),transparent calc(100% - 12px)),linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 30%,#000 62%);mask-composite:intersect}
-/* Goldadern beginnen erst unter dem ersten Block (dort sind die leuchtenden Waben), laufen hinter den Karten durch */
-.gold{display:none}
+/* Goldadern: kleine Bilder, je an einen Block gebunden, laufen hinter Karten, Fotos und Leder durch; nie unter Text, nie ueber den Waben */
+.ad{display:none}
 @supports (overflow:clip){
  html[data-fond="3"] body .page.page{overflow:clip}
- html[data-fond="3"] .gold{display:block;position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
- html[data-fond="3"] .gold i{display:block;height:575px;background:50% 0/1900px 575px repeat-x}
- html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_d1.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_d2.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_d3.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_d4.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_d5.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_d6.webp)}
+ html[data-fond="3"] .ad{display:block;position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
+ html[data-fond="3"] .ad1{width:600px;height:230px;left:calc(50% + 330px);top:-107px;background-image:url(img/ader_a1.webp)}
+ html[data-fond="3"] .ad2{width:980px;height:210px;left:calc(50% - 960px);top:calc(100% - 40px);background-image:url(img/ader_a2.webp)}
+ html[data-fond="3"] .ad3{width:660px;height:330px;left:calc(50% - 960px);top:-62px;clip-path:inset(69px 0 0);background-image:url(img/ader_a3.webp)}
+ html[data-fond="3"] .ad4{width:700px;height:350px;left:calc(50% + 290px);top:-40px;clip-path:inset(47px 0 0);background-image:url(img/ader_a4.webp)}
+ html[data-fond="3"] .ad0{display:none}
+ @media (max-width:1279px){html[data-fond="3"] .ad1{display:none}html[data-fond="3"] .ad3{left:-280px}html[data-fond="3"] .ad4{left:calc(50% + 200px)}}
+ @media (max-width:899px){html[data-fond="3"] .ad4{left:calc(50% + 120px)}}
+ @media (max-width:599px){
+  html[data-fond="3"] .ad0,html[data-fond="3"] .ad2,html[data-fond="3"] .ad3,html[data-fond="3"] .ad4{display:block;width:620px;left:calc(50% - 310px)}
+  html[data-fond="3"] .ad0{height:130px;top:-57px;background-image:url(img/ader_m1.webp)}
+  html[data-fond="3"] .ad2{height:170px;top:calc(100% - 68px);background-image:url(img/ader_m2.webp)}
+  html[data-fond="3"] .ad3{height:170px;top:-74px;clip-path:inset(81px 0 0);background-image:url(img/ader_m3.webp)}
+  html[data-fond="3"] .ad4{height:190px;top:-90px;clip-path:inset(97px 0 0);background-image:url(img/ader_m4.webp)}
+ }
 }
 /* Karten und Lederplatten liegen auf dem Stein: blaue statt schwarze Schatten */
 html[data-fond="3"] body #leistungen .board.board,html[data-fond="3"] body #leistungen .ask.ask{border-color:#6A8099;box-shadow:0 22px 40px -14px rgba(8,12,18,.72),0 3px 8px rgba(8,12,18,.42)}
@@ -1834,28 +1841,14 @@ html[data-fond="3"] body #leistungen .motto{position:relative}
 html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute;z-index:-1;inset:-50px -70px -50px -110px;pointer-events:none;background:var(--ruhe) 0 0/100% 100% no-repeat}
 @media (max-width:899px) and (orientation:portrait){html[data-fond="3"]:not([data-start="foto"]) body .stage svg.waben.waben.waben{-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px));mask:linear-gradient(#000 calc(100% - 150px),transparent calc(100% - 8px))}}
 @media (max-width:899px){
- html[data-fond="3"] .gold i{height:630px;background-size:1000px 630px}
- html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_t1.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_t2.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_t3.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_t4.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_t5.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_t6.webp)}
- html[data-fond="3"] body .page.page{background:url(img/stein_m.webp) 50% 0/620px 1500px repeat #384756!important}
  html[data-fond="3"] body #leistungen .motto::before{inset:-84px -40px -50px}
  html[data-fond="3"] body #leistungen .p-head::before{inset:-44px -20px;opacity:.9}
 }
-@media (max-width:599px){
- html[data-fond="3"] .gold i{height:390px;background-size:700px 390px}
- html[data-fond="3"] .gold i:nth-child(6n+1){background-image:url(img/gold_m1.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+2){background-image:url(img/gold_m2.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+3){background-image:url(img/gold_m3.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+4){background-image:url(img/gold_m4.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+5){background-image:url(img/gold_m5.webp)}
- html[data-fond="3"] .gold i:nth-child(6n+6){background-image:url(img/gold_m6.webp)}
-}
+@media (max-width:599px){html[data-fond="3"] body .page.page{background:url(img/stein2_m.jpg) 50% 0/620px 1500px repeat #3D4958!important}}
 /* Umschalter am Computer: drei Knoepfe untereinander im leeren Rand, so liegt er nicht auf der Ueberschrift */
 @media (min-width:900px){html body .ba12{flex-direction:column;border-radius:26px}html body .ba12 button::after{inset:0 -4px}}
+/* schmalere Fenster: Rand ist dort nur 40 px, darum schlank */
+@media (min-width:900px) and (max-width:1399px) and (min-height:501px){html body .ba12{left:3px;padding:2px;border-radius:18px}html body .ba12 button{width:30px;height:36px;font-size:15px}html body .ba12 button::after{inset:0 -2px}}
 @media (min-width:900px) and (orientation:landscape) and (max-height:500px){html body .ba12{flex-direction:row;left:54%;border-radius:999px}html body .ba12 button::after{inset:-4px 0}}
 </style>
 </head>
@@ -1912,12 +1905,12 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
       </div>
     </div>
   </section>
-  <div class="gold" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <section class="prices on-paper" id="leistungen" aria-labelledby="h-leist">
     <div class="wrap">
       <div class="p-head">
         <h2 class="h2 r" id="h-leist">Unsere Leistungen</h2>
         <p class="r">Haarschnitt, Fade und Bart in einem Studio.<br>Alle&nbsp;Preise in&nbsp;Franken.</p>
+        <i class="ad ad1" aria-hidden="true"></i>
       </div>
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
@@ -1966,7 +1959,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
       </div>
     </div>
   </section>
-  <div class="crops" aria-label="Fotos aus dem Studio" role="group">
+  <div class="crops" aria-label="Fotos aus dem Studio" role="group"><i class="ad ad0" aria-hidden="true"></i><i class="ad ad2" aria-hidden="true"></i>
     <div class="gal-wrap">
     <button type="button" class="gal-b gal-p" aria-label="Vorherige Fotos"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg><b>‹</b></button>
     <div class="strip-x">
@@ -2043,7 +2036,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
         </li>
       </ul>
     </div>
-  </section>
+  <i class="ad ad3" aria-hidden="true"></i></section>
   <section class="contact" id="kontakt" aria-labelledby="h-kon">
     <div class="wrap">
       <h2 class="h2 r" id="h-kon">Kontakt &amp;&nbsp;Standort</h2>
@@ -2075,7 +2068,7 @@ html[data-fond="3"] body #leistungen .motto::before{content:"";position:absolute
   </nav>
   <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </div>
-</footer>
+<i class="ad ad4" aria-hidden="true"></i></footer>
 <div class="nw-prog" aria-hidden="true"><i></i></div>
 </div>
 <script>
