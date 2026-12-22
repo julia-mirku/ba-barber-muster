@@ -1012,7 +1012,7 @@ html body .p-head h2,html body .p-head p{margin-top:0!important}
 document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
   var id=a.getAttribute("href").slice(1); if(!id) return;
-  if(id==="top"){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#top");return;}
+  if(id==="top"){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});history.replaceState(null,"","#top");return;}
   var sec=document.getElementById(id); if(!sec) return;
   var h=sec.querySelector("h2")||sec, head=document.querySelector(".head");
   var hb=head?Math.max(0,head.offsetHeight+(parseFloat(getComputedStyle(head).top)||0)):0;
@@ -2031,7 +2031,7 @@ html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
     var r=timeOf(n);if(!r){return;}
     for(var q=0;q<dbs.length;q++){var on=dbs[q].getAttribute("data-d")===String(n);dbs[q].setAttribute("aria-pressed",on?"true":"false");dbs[q].parentNode.classList.toggle("d-sel",on);}
     for(var q2=0;q2<tiles.length;q2++){tiles[q2].classList.toggle("is-sel",tiles[q2]===r.tile);}
-    if(pd2&&pt&&pick){pd2.textContent=DN[n]+(n===d?", heute":(n===(d+1)%7?", morgen":""))+" ";pt.textContent=feier[n]?"geschlossen":r.txt;pick.classList.toggle("zu",!!feier[n]||r.tile.classList.contains("off"));}
+    if(pd2&&pt&&pick){pd2.textContent=DN[n]+(n===d?", heute":(n===(d+1)%7?", morgen":""))+" ";pt.textContent=feier[n]===2?"auf Anfrage":feier[n]?"geschlossen":r.txt;pick.classList.toggle("zu",!!feier[n]||r.tile.classList.contains("off"));}
   }
   for(var q3=0;q3<dbs.length;q3++){dbs[q3].addEventListener("click",function(){tipp=parseInt(this.getAttribute("data-d"),10);choose(tipp);});}
   /* gewaehlter Tag bleibt, wenn der Status sich erneuert */
@@ -2053,15 +2053,16 @@ html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
     function ds(x){return x.getMonth()+1+"-"+x.getDate();}
     function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);}
     var FT={};
-    [Y,Y+1].forEach(function(yy){var E=easter(yy);["1-1","8-1","11-1","12-25","12-26"].forEach(function(k){FT[yy+"-"+k]=1;});[-2,1,39,50].forEach(function(n){var x=plus(E,n);FT[yy+"-"+ds(x)]=1;});});
+    [Y,Y+1].forEach(function(yy){var E=easter(yy);["1-1","1-2","8-1","11-1","12-25","12-26"].forEach(function(k){FT[yy+"-"+k]=1;});[-2,1,39,50].forEach(function(n){var x=plus(E,n);FT[yy+"-"+ds(x)]=1;});});
+    function isAn(x){return ["1-1","1-2","12-25","12-26"].indexOf(ds(x))>-1;}
     function isFT(x){return !!FT[x.getFullYear()+"-"+ds(x)];}
-    if(isFT(now)){feier[d]=1;for(var f1=0;f1<tiles.length;f1++){tiles[f1].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}}
-    for(var f2=1;f2<7;f2++){if(isFT(plus(now,f2))){feier[(d+f2)%7]=1;}}
+    if(isFT(now)){feier[d]=isAn(now)?2:1;for(var f1=0;f1<tiles.length;f1++){tiles[f1].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}}
+    for(var f2=1;f2<7;f2++){if(isFT(plus(now,f2))){feier[(d+f2)%7]=isAn(plus(now,f2))?2:1;}}
     wahl(d);
     var HRS={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8.5,17]},hh=Z.h+Z.mi/60,o=HRS[d];
     function two(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?"0":"")+h+"."+(m<10?"0":"")+m;}
     function nextOpen(){for(var n=1;n<9;n++){var x=plus(now,n),w=x.getDay();if(HRS[w]&&!isFT(x)){return (n===1?"Morgen":DN[w])+" ab "+two(HRS[w][0]);}}return "";}
-    if(isFT(now)){var no=nextOpen();ht.textContent=no?"Feiertag · "+no:"Öffnungszeiten";hl.classList.add("zu");}
+    if(isFT(now)){var no=nextOpen();ht.textContent=isAn(now)?"Zeiten auf Anfrage":no?"Feiertag · "+no:"Öffnungszeiten";hl.classList.add("zu");}
     else if(o&&hh<o[0]){ht.textContent="Heute ab "+two(o[0])+" geöffnet";}
     else if(o&&hh<o[1]){ht.textContent="Jetzt geöffnet bis "+two(o[1]);}
     else{ht.textContent="Geschlossen · "+nextOpen();hl.classList.add("zu");if(o){for(var f3=0;f3<tiles.length;f3++){tiles[f3].classList.remove("is-today");}if(chip){chip.classList.remove("d-today");}}}
@@ -2117,7 +2118,7 @@ html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
     if(!st||!pv||!nx){return;}
     function step(){var f=st.querySelector(".crop");return f?(f.getBoundingClientRect().width+12):300;}
     function upd(){pv.disabled=st.scrollLeft<4;nx.disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4;}
-    var zi=null,zt;function geh(r){var s=step(),m=st.scrollWidth-st.clientWidth,x=st.scrollLeft/s,n=zi===null?(r>0?Math.floor(x+.1):Math.ceil(x-.1)):zi;zi=Math.max(0,Math.min(Math.ceil(m/s-.02),n+r));st.scrollTo({left:Math.min(m,zi*s),behavior:"smooth"});clearTimeout(zt);zt=setTimeout(function(){zi=null},700);}
+    var zi=null,zt;function geh(r){var s=step(),m=st.scrollWidth-st.clientWidth,x=st.scrollLeft/s,n=zi===null?(r>0?Math.floor(x+.1):Math.ceil(x-.1)):zi;zi=Math.max(0,Math.min(Math.ceil(m/s-.02),n+r));st.scrollTo({left:Math.min(m,zi*s),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});clearTimeout(zt);zt=setTimeout(function(){zi=null},700);}
     pv.addEventListener("click",function(){geh(-1);});
     nx.addEventListener("click",function(){geh(1);});
     var gLast=0;
@@ -2192,8 +2193,8 @@ html body .stage .where{text-shadow:0 1px 3px rgba(20,22,30,.7)}
 <script id="wabendecke-js">(function(){
 var st=document.querySelector(".stage"),sv=document.getElementById("waben"),ze=document.getElementById("zelle"),zt=document.getElementById("zelle-t");if(!st||!sv||!ze)return;
 var NS="http://www.w3.org/2000/svg",ruhig=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,erst=true;
-function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^Feiertag/.test(ht.textContent);
-var zl=ze.querySelector("span"),DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m=ht&&!ft&&H[d]&&ht.textContent.match(/^Geschlossen · (\S+) ab /),n=m?(m[1]==="Morgen"?(d+1)%7:DN.indexOf(m[1])):-1;if(zl)zl.textContent=n>-1&&H[n]?m[1]:"Heute";if(n>-1&&H[n]){zt.classList.remove("zu");zt.innerHTML=H[n]+"<br>bis "+E[n];}else if(!H[d]||ft){zt.textContent="geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
+function text(){var w=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Zurich",weekday:"short"}).format(new Date()),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[w],H={1:"09.00",2:"09.00",3:"09.00",4:"09.00",5:"09.00",6:"08.30"},E={1:"19.00",2:"19.00",3:"19.00",4:"19.00",5:"19.00",6:"17.00"},ht=document.getElementById("heute-t"),ft=ht&&/^(Feiertag|Zeiten auf)/.test(ht.textContent);
+var zl=ze.querySelector("span"),DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m=ht&&!ft&&H[d]&&ht.textContent.match(/^Geschlossen · (\S+) ab /),n=m?(m[1]==="Morgen"?(d+1)%7:DN.indexOf(m[1])):-1;if(zl)zl.textContent=n>-1&&H[n]?m[1]:"Heute";if(n>-1&&H[n]){zt.classList.remove("zu");zt.innerHTML=H[n]+"<br>bis "+E[n];}else if(!H[d]||ft){zt.textContent=ft&&/^Zeiten/.test(ht.textContent)?"auf Anfrage":"geschlossen";zt.classList.add("zu");}else{zt.classList.remove("zu");zt.innerHTML=H[d]+"<br>bis "+E[d];}}
 function rects(){var r=[],q=st.querySelectorAll(".name .n2,.name .n3,.stage-low .facts>*,.stage-low .cta>*,.st-foto");for(var i=0;i<q.length;i++){var e=q[i],x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;if(!w)continue;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}r.push([x,y,x+w,y+h]);}return r;}
 function frei(x,y,r,R,W,H,m){var hx=m.hx*r-6+12,hy=m.hy*r-4+8;if(x-hx<0||x+hx>W||y-hy<0||y+hy>H)return false;for(var i=0;i<R.length;i++){var b=R[i];if(x+hx>b[0]&&x-hx<b[2]&&y+hy>b[1]&&y-hy<b[3])return false;}return true;}
 var MODI=[{hx:2.6,hy:2.5,an:function(d,r,dy){return d<r*2.6;}},{hx:2.6,hy:1,an:function(d,r,dy){return Math.abs(dy)<1&&d<r*2;}},{hx:.87,hy:1,an:function(d,r,dy){return d<1;}}];
@@ -2249,7 +2250,7 @@ function seiten(){return Math.round(q.scrollWidth/q.clientWidth)}
 function jetzt(){return Math.round(q.scrollLeft/q.clientWidth)}
 function stand(i){a.disabled=i<=0;b.disabled=i>=seiten()-1}
 function geh(n){var i=Math.max(0,Math.min(seiten()-1,(ziel===null?jetzt():ziel)+n));ziel=i;stand(i);q.scrollTo({left:i*q.clientWidth,behavior:ruhig?"auto":"smooth"});clearTimeout(t);t=setTimeout(fertig,900)}
-function fertig(){ziel=null;stand(jetzt())}
+function fertig(){ziel=null;s=jetzt();stand(s)}
 a.addEventListener("click",function(){geh(-1)});b.addEventListener("click",function(){geh(1)});
 q.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(fertig,160);if(ziel===null)stand(jetzt())},{passive:true});
 var w=q.clientWidth,s=0;q.addEventListener("scrollend",function(){s=jetzt()});
@@ -2370,6 +2371,16 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="blau-unten">
+/* PROBE fuer Julia, nicht live: untere Bloecke im selben Blau wie die Preiskarten. Text und Anordnung unveraendert */
+html body .reviews>.wrap,html body .hours>.wrap,html body .contact>.wrap,html body .foot .polster{--raised:#1A2631;--bg:#1A2631;--bg2:#1A2631;--line:rgba(150,176,202,.34);--muted:#C3CBD3;--ink:#F1ECE2;
+ border-radius:20px;background:linear-gradient(135deg,rgba(32,54,75,.78) 0%,rgba(32,54,75,.5) 55%,rgba(32,54,75,.62) 100%),#221F1B;box-shadow:0 0 0 1px #66788F,0 24px 42px -14px rgba(10,12,19,.74),0 3px 8px rgba(10,12,19,.42)}
+html body .reviews>.wrap::before,html body .hours>.wrap::before,html body .contact>.wrap::before,html body .foot .polster::before{content:none}
+html body .reviews>.wrap::after,html body .hours>.wrap::after,html body .contact>.wrap::after,html body .foot .polster::after{content:none}
+html body .contact .card{background:rgba(16,25,35,.34);border-color:rgba(150,176,202,.34)}
+html body .reviews .quotes li{border-color:rgba(150,176,202,.3)}
+html body .reviews .quotes .who,html body .nw-big .who,html body .tile.off .time{color:#C3CBD3}
+</style>
 <style id="maus-zone-22-12">
 /* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
 .rz{display:none}
@@ -2387,6 +2398,7 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 @media (max-width:699px){.sch12{left:10px;bottom:3px;border-width:1.5px}.sch12 a{width:46px;height:36px;font-size:17px}}
 @media (min-width:700px) and (max-width:1279px){.sch12{left:1px;flex-direction:column;border-width:1.5px}.sch12 a{width:27px;height:42px;font-size:16px}}
 @media (min-width:1280px){.sch12{left:4px;flex-direction:column}.sch12 a{width:43px;height:42px}}
+@media (max-width:699px) and (max-height:520px) and (min-width:560px){.sch12{left:1px;bottom:14px;flex-direction:column}.sch12 a{width:27px;height:42px;font-size:16px}}
 @media print{.sch12{display:none}}
 </style>
 <nav class="sch12" aria-label="Fassung wählen"><a href="./" aria-current="page" aria-label="Fassung 1">1</a><a href="zwei/" aria-label="Fassung 2">2</a></nav>
@@ -2395,7 +2407,7 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 (function(){var s=document.querySelector('.sch12'),w=0;if(!s)return;
 /* bei Text zaehlen die Buchstaben, nicht der Kasten */
 function text(e,r){for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){var g=document.createRange();g.selectNodeContents(n);for(var c=g.getClientRects(),k=0;k<c.length;k++)if(c[k].left<r.right&&c[k].right>r.left&&c[k].top<r.bottom&&c[k].bottom>r.top)return true}return false}
-function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll('a,button,h1,h2,h3,p,li,b,small,strong,address,q,cite,label'),zu=false;
+function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll('a,button,h1,h2,h3,p,li,b,small,strong,address,q,cite,label,span,i,h1 *'),zu=false;
  for(var i=0;i<L.length;i++){var e=L[i];if(s.contains(e))continue;var q=e.getBoundingClientRect();if(q.width&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top&&(e.matches('a,button')||text(e,r))&&getComputedStyle(e).visibility!=='hidden'){zu=true;break}}
  s.classList.toggle('leise',zu)}
 function an(){if(!w)w=setTimeout(pruef,60)}
