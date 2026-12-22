@@ -8,7 +8,7 @@
 <meta name="description" content="Moderne Haarschnitte für den modernen Mann. Haarschnitt CHF 25, Haare und Bart CHF 40.">
 <meta name="theme-color" content="#2b2e3c">
 <link rel="preload" href="redhat-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/g6.webp" as="image">
+<link rel="preload" href="img/g6.webp" as="image" fetchpriority="high">
 <script>document.documentElement.className='js'</script>
 <style>
 @font-face{font-family:RHD;src:url(redhat-display.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -76,7 +76,7 @@ h1 b,h1 i{display:block;font:inherit}
 .liste button:hover{border-color:#fff}
 .liste button[aria-pressed=true]{background:var(--dunkel);border-color:#fff;box-shadow:0 0 0 1.5px #fff}
 @media (min-width:900px){.k4 .wer button{height:auto;aspect-ratio:1}}
-@media (max-width:1279px) and (min-width:900px){
+@media (max-width:1279px) and (min-width:1024px),(max-width:1279px) and (min-width:900px) and (min-height:521px){
  :root{--rand:32px;--hs:43px}
  .kopf nav a{padding:12px 9px}.kopf a.insta{margin:0 14px}.kopf .insta span{display:none}.kopf .knopf{padding:0 24px}
  .held{display:grid;grid-template-rows:minmax(430px,1fr) auto}
@@ -87,7 +87,7 @@ h1 b,h1 i{display:block;font:inherit}
  .rechts{position:relative;right:auto;width:auto;grid-area:2/1;padding:12px 32px 22px;display:grid;grid-template-columns:1fr 1.25fr;column-gap:32px;align-items:start}
  .was{margin:0}.liste{gap:7px}.liste button{min-height:46px}.wer button{height:112px}.k4 .wer button{height:auto}
 }
-@media (max-width:899px){
+@media (max-width:899px),(max-width:1023px) and (max-height:520px) and (min-width:560px){
  :root{--rand:16px}
  body{font-size:15.5px}
  .kopf{height:56px;padding:0 6px 0 16px}.kopf .logo img{height:31px}.kopf nav,.kopf .knopf,.kopf .insta span{display:none}
@@ -255,6 +255,20 @@ dialog .knopf{margin-top:22px}
 .kurzg{display:none}
 @media (max-width:899px){.kurzg{display:inline}}
 @media (max-width:899px) and (min-width:700px){.google .lang{display:inline!important}.kurzg{display:none}}
+/* Decke reicht immer ueber die ganze Breite, die Leuchten laufen an den Seiten weich aus */
+.szene>.band{left:-100vw;width:300vw;height:calc(89*var(--u));background:linear-gradient(#2b2d3d 0 84%,#262835 91%,#1d1d28)}
+.decke{-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 9%,#000 91%,transparent 99%)}
+/* Telefon quer */
+@media (max-width:1023px) and (max-height:520px) and (min-width:560px){
+ .held{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:10px;padding-bottom:14px}
+ .buehne{grid-column:1;grid-row:1/-1;min-height:0;align-self:start;height:calc(100svh - 56px)}
+ .links>*,.rechts>*{grid-column:2;margin-left:0;margin-right:16px;position:relative;z-index:1}
+ .google .lang{display:none!important}.kurzg{display:inline!important}
+ h1{font-size:clamp(23px,3.1vw,30px);margin-top:calc((100svh - 56px)*.082 + 8px)}
+ .tun{order:3;margin:10px 16px 0 0}.was{order:4;margin-top:10px}.wahl{order:5;margin-top:10px}
+ .k2 .wer{grid-auto-columns:92px}
+}
+.zeiten .feier{display:none}.zeiten .feier.an{display:grid}
 </style>
 </head>
 <body>
@@ -269,6 +283,7 @@ dialog .knopf{margin-top:22px}
 <main id="oben">
 <section class="held">
  <div class="buehne"><div class="szene">
+  <i class="band"></i>
   <img class="decke" src="img/decke.webp" width="3700" height="140" alt="">
   <canvas id="hof" aria-hidden="true"></canvas>
   <canvas id="bild" role="img" aria-label="Fade mit gestyltem Deckhaar"></canvas>
@@ -278,7 +293,7 @@ dialog .knopf{margin-top:22px}
  <div class="links">
   <h1><b><i>Moderne</i> <i>Haarschnitte</i></b> <b><i>für den</i> <i>modernen Mann</i></b></h1>
   <div class="zeile"><p class="stand" id="stand">Mo bis Fr 09.00–19.00, Sa 08.30–17.00</p>
-  <a class="google" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" target="_blank" rel="noopener" aria-label="Google 5,0 aus 51 Bewertungen"><span class="lang">Google 5,0 aus 51 Bewertungen</span><span class="kurzg">5,0 auf Google</span></a></div>
+  <a class="google" href="https://www.google.com/maps/search/?api=1&amp;query=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" target="_blank" rel="noopener"><span class="lang">Google 5,0 aus 51 Bewertungen</span><span class="kurzg">5,0 auf Google</span></a></div>
   <p class="preis" aria-live="polite"><span id="pname">Haare und Bart</span><strong id="pwert">CHF 40</strong></p>
   <div class="tun"><a class="knopf gelb wa" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a><a class="knopf rand" href="tel:+41786796747">Anrufen</a></div>
  </div>
@@ -297,7 +312,7 @@ dialog .knopf{margin-top:22px}
 <section class="teil" id="preise" aria-labelledby="h-pr">
  <h2 id="h-pr">Preise</h2>
  <div class="pr">
-  <figure><img src="img/theke_1.webp" width="900" height="1200" alt="Theke im BA Barber Studio" loading="lazy" decoding="async"></figure>
+  <figure><img src="img/theke_1.webp" width="900" height="1200" alt="Theke im BA Barber Studio" loading="lazy" fetchpriority="low" decoding="async"></figure>
   <div class="tafel"><h3>Haare und Bart</h3>
    <a class="pz" data-was="haar" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%3A%20Haarschnitt." target="_blank" rel="noopener"><b>Haarschnitt<small>Fade, Taper, Crew Cut, Pompadour</small></b><strong><i>CHF</i>25</strong><i class="rohr"></i></a>
    <a class="pz" data-was="bart" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%3A%20Bart." target="_blank" rel="noopener"><b>Bart<small>trimmen</small></b><strong><i>CHF</i>20</strong><i class="rohr"></i></a>
@@ -317,14 +332,14 @@ dialog .knopf{margin-top:22px}
  <h2 id="h-bi">Bilder</h2>
  <div class="schiene"><i class="rohr licht"></i>
   <ul class="reihe" tabindex="0" aria-label="Bilder aus dem Studio">
-   <li><img src="img/g4_reihe.webp" width="760" height="951" alt="Kontur mit dem Rasiermesser" loading="lazy" decoding="async"><p>Kontur mit dem Rasiermesser</p></li>
-   <li><img src="img/g7_reihe.webp" width="760" height="951" alt="Klassischer Schnitt" loading="lazy" decoding="async"><p>Klassischer Schnitt</p></li>
-   <li><img src="img/g5_reihe.webp" width="760" height="951" alt="Dunkles Haar mit Fade" loading="lazy" decoding="async"><p>Dunkles Haar mit Fade</p></li>
-   <li><img src="img/stuhl_spiegel_reihe.webp" width="760" height="951" alt="Barberstuhl vor dem Spiegel" loading="lazy" decoding="async"><p>Barberstuhl vor dem Spiegel</p></li>
-   <li><img src="img/g8_reihe.webp" width="760" height="951" alt="Bart mit klarer Kontur" loading="lazy" decoding="async"><p>Bart mit klarer Kontur</p></li>
-   <li><img src="img/g3_reihe.webp" width="760" height="951" alt="Strukturierter Schnitt mit längerem Nackenhaar" loading="lazy" decoding="async"><p>Strukturierter Schnitt mit längerem Nackenhaar</p></li>
-   <li><img src="img/g6_reihe.webp" width="760" height="951" alt="Fade mit gestyltem Deckhaar" loading="lazy" decoding="async"><p>Fade mit gestyltem Deckhaar</p></li>
-   <li><img src="img/g1_reihe.webp" width="760" height="951" alt="Schnitt mit sauberem Übergang im Nacken" loading="lazy" decoding="async"><p>Schnitt mit sauberem Übergang im Nacken</p></li>
+   <li><img src="img/g4_reihe.webp" width="760" height="951" alt="Kontur mit dem Rasiermesser" loading="lazy" fetchpriority="low" decoding="async"><p>Kontur mit dem Rasiermesser</p></li>
+   <li><img src="img/g7_reihe.webp" width="760" height="951" alt="Klassischer Schnitt" loading="lazy" fetchpriority="low" decoding="async"><p>Klassischer Schnitt</p></li>
+   <li><img src="img/g5_reihe.webp" width="760" height="951" alt="Dunkles Haar mit Fade" loading="lazy" fetchpriority="low" decoding="async"><p>Dunkles Haar mit Fade</p></li>
+   <li><img src="img/stuhl_spiegel_reihe.webp" width="760" height="951" alt="Barberstuhl vor dem Spiegel" loading="lazy" fetchpriority="low" decoding="async"><p>Barberstuhl vor dem Spiegel</p></li>
+   <li><img src="img/g8_reihe.webp" width="760" height="951" alt="Bart mit klarer Kontur" loading="lazy" fetchpriority="low" decoding="async"><p>Bart mit klarer Kontur</p></li>
+   <li><img src="img/g3_reihe.webp" width="760" height="951" alt="Strukturierter Schnitt mit längerem Nackenhaar" loading="lazy" fetchpriority="low" decoding="async"><p>Strukturierter Schnitt mit längerem Nackenhaar</p></li>
+   <li><img src="img/g6_reihe.webp" width="760" height="951" alt="Fade mit gestyltem Deckhaar" loading="lazy" fetchpriority="low" decoding="async"><p>Fade mit gestyltem Deckhaar</p></li>
+   <li><img src="img/g1_reihe.webp" width="760" height="951" alt="Schnitt mit sauberem Übergang im Nacken" loading="lazy" fetchpriority="low" decoding="async"><p>Schnitt mit sauberem Übergang im Nacken</p></li>
   </ul>
   <button class="pfeil zur" type="button" aria-label="Vorherige Bilder" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="pfeil vor" type="button" aria-label="Weitere Bilder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
  </div>
@@ -347,13 +362,13 @@ dialog .knopf{margin-top:22px}
 </section>
 <section class="teil" id="kontakt" aria-labelledby="h-ko">
  <div class="ko">
-  <figure><img src="img/salon_1.webp" width="1400" height="1190" alt="BA Barber Studio mit der Wabenleuchte an der Decke" loading="lazy" decoding="async"></figure>
+  <figure><img src="img/salon_1.webp" width="1400" height="1190" alt="BA Barber Studio mit der Wabenleuchte an der Decke" loading="lazy" fetchpriority="low" decoding="async"></figure>
   <div><h2 id="h-ko">Kontakt</h2>
    <a class="tel" href="tel:+41786796747">078 679 67 47</a>
    <address>BA Barber Studio<br>Poststrasse 16, 9200 Gossau SG</address>
    <div class="tun"><a class="knopf gelb wa" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a><a class="knopf rand" href="tel:+41786796747">Anrufen</a><a class="knopf rand weg3" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" target="_blank" rel="noopener">Route planen</a></div>
    <h3>Öffnungszeiten</h3>
-   <ul class="zeiten"><li data-t="1 2 3 4 5"><b>Montag bis Freitag<em>heute</em></b><span>09.00–19.00</span><i class="rohr"></i></li><li data-t="6"><b>Samstag<em>heute</em></b><span>08.30–17.00</span><i class="rohr"></i></li><li data-t="0"><b>Sonntag<em>heute</em></b><span>geschlossen</span><i class="rohr"></i></li></ul>
+   <ul class="zeiten"><li class="feier" data-t=""><b>Heute</b><span></span><i class="rohr"></i></li><li data-t="1 2 3 4 5"><b>Montag bis Freitag<em>heute</em></b><span>09.00–19.00</span><i class="rohr"></i></li><li data-t="6"><b>Samstag<em>heute</em></b><span>08.30–17.00</span><i class="rohr"></i></li><li data-t="0"><b>Sonntag<em>heute</em></b><span>geschlossen</span><i class="rohr"></i></li></ul>
    <a class="ig" href="https://www.instagram.com/ba_barber_studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.6"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>ba_barber_studio</a>
   </div>
  </div>
@@ -381,8 +396,8 @@ function zu(v,g,s){return v<g?Math.min(g,v+s):Math.max(g,v-s)}
 var B=[];
 function laden(i){
   if(B[i])return B[i].v;
-  var e=new Image,b=B[i]={im:e,da:0};e.alt='';e.decoding='async';e.src='img/'+KUNDEN[i].id+'.webp';$('#quellen').appendChild(e);
-  b.v=new Promise(function(ok){function f(){(e.decode?e.decode():Promise.resolve()).then(ok,ok)}if(e.complete&&e.naturalWidth)f();else e.addEventListener('load',f,{once:true})}).then(function(){var c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;c.getContext('2d').drawImage(e,0,0);b.im=c;b.da=1;los()});
+  var e=new Image,b=B[i]={im:e,da:0};e.alt='';e.decoding='async';if(!i)e.fetchPriority='high';e.src='img/'+KUNDEN[i].id+'.webp';$('#quellen').appendChild(e);
+  b.v=new Promise(function(ok){function f(){(e.decode?e.decode():Promise.resolve()).then(ok,ok)}if(e.complete&&e.naturalWidth)f();else e.addEventListener('load',f,{once:true})}).then(function(){var c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;c.getContext('2d').drawImage(e,0,0);b.im=c;b.da=b.voll=1;los()});
   return b.v}
 /* ---------- Zustand ---------- */
 var want=0,ziel=0,was='beide',P=new Float32Array(26),A=new Float32Array(26),Z=new Float32Array(26),m=1,md=.4,dick=1,dA=1,dZ=1,
@@ -467,16 +482,20 @@ var lauf=0,vor=0,danach=0;
 function takt(t){var dt=Math.min(.05,Math.max(0,(t-vor)/1000));vor=t;var w=schritt(dt);malen();if(w)lauf=requestAnimationFrame(takt);else{lauf=0;nachher()}}
 function fertig(){auf=null;ziel=form=B[want]&&B[want].da?want:ziel;setz(P,KUNDEN[ziel].p);m=1;dick=1;zeit=1;var d=B[ziel]&&B[ziel].da;foto=d?1:0;for(var j=0;j<12;j++)licht[j]=soll(j);malen()}
 function los(){if(!reif)return;if(ruhig.matches){fertig();nachher();return}if(!lauf){vor=performance.now();lauf=requestAnimationFrame(takt)}}
-function nachher(){if(danach||!B[0]||!B[0].da)return;danach=1;(window.requestIdleCallback||setTimeout)(function(){KUNDEN.reduce(function(p,k,i){return p.then(function(){return laden(i)})},Promise.resolve())},{timeout:1200})}
+function nachher(){if(danach||!B[0]||!B[0].voll)return;danach=1;(window.requestIdleCallback||setTimeout)(function(){KUNDEN.reduce(function(p,k,i){return p.then(function(){return laden(i)})},Promise.resolve())},{timeout:1200})}
 function mass(){var r=cv.getBoundingClientRect(),p=Math.min(2.5,window.devicePixelRatio||1),w=Math.round(r.width*p),h=Math.round(r.height*p);if(!w||!h||(cv.width===w&&cv.height===h))return;
   cv.width=w;cv.height=h;K=w/1000;EH=h/K;var v=Math.max(0,(EH-HOCH)*.42);if(auf)for(var i=0;i<N;i++)P[2*i+1]+=VER-v;VER=v;hofmass();cx.imageSmoothingQuality='high';if(reif&&!lauf)malen()}
 /* ---------- Knoepfe ---------- */
 function druck(liste,x){liste.forEach(function(e){e.setAttribute('aria-pressed',e===x?'true':'false')})}
 var wer=alle('.wer button'),li=alle('.liste button');
-wer.forEach(function(e,i){e.addEventListener('click',function(){if(want===i)return;want=i;druck(wer,e);$('#schnitt').textContent=KUNDEN[i].text;cv.setAttribute('aria-label',KUNDEN[i].text);laden(i);los()});
+wer.forEach(function(e,i){e.addEventListener('click',function(){gewaehlt=1;if(want===i){adresse();return}want=i;adresse();druck(wer,e);$('#schnitt').textContent=KUNDEN[i].text;cv.setAttribute('aria-label',KUNDEN[i].text);laden(i);los()});
   e.addEventListener('pointerenter',function(){laden(i)});e.addEventListener('focus',function(){laden(i)})});
 li.forEach(function(e){e.addEventListener('click',function(){was=e.dataset.was;druck(li,e);$('#pname').textContent=WAS[was][0];$('#pwert').textContent=WAS[was][1];adresse();los()})});
-function adresse(){var u='https://wa.me/41786796747?text='+encodeURIComponent('Grüezi, ich möchte gerne einen Termin: '+WAS[was][0]+', '+WAS[was][1]+'.');alle('a.wa').forEach(function(a){a.href=u})}
+/* das angeklickte Foto kommt mit in die Nachricht, bei «Bart» allein nicht */
+var gewaehlt=0;
+function foto2(w){return gewaehlt&&WAS[w][2]?' Mir gefällt: '+KUNDEN[want].text+'.':''}
+function adresse(){var u='https://wa.me/41786796747?text='+encodeURIComponent('Grüezi, ich möchte gerne einen Termin: '+WAS[was][0]+', '+WAS[was][1]+'.'+foto2(was));alle('a.wa').forEach(function(a){a.href=u});
+  alle('.pz[data-was]').forEach(function(a){if(!a.dataset.h)a.dataset.h=a.href;a.href=a.dataset.h+encodeURIComponent(foto2(a.dataset.was))})}
 adresse();
 var me=$('.menue'),kl=$('#klappe');me.addEventListener('click',function(){var a=kl.classList.toggle('auf');me.setAttribute('aria-expanded',a)});
 kl.addEventListener('click',function(){kl.classList.remove('auf');me.setAttribute('aria-expanded',false)});
@@ -494,7 +513,7 @@ function stand(){
   else if(h&&n>=h[0]&&n<h[1]){s='Jetzt geöffnet bis '+uhr(h[1]);auf=1}
   else if(h&&n<h[0])s='Öffnet heute um '+uhr(h[0]);
   else{s='Jetzt geschlossen';for(var i=1;i<8;i++){var q=tag(u+i*864e5);if(q==='anfrage')break;if(q){s='Öffnet '+(i===1?'morgen':['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(u+i*864e5).getUTCDay()])+' um '+uhr(q[0]);break}}}
-  e.textContent=s;e.classList.toggle('offen',!!auf)}
+  e.textContent=s;e.classList.toggle('offen',!!auf);document.documentElement.dataset.tag=h==='anfrage'?'anfrage':!h&&new Date(u).getUTCDay()?'zu':''}
 stand();setInterval(function(){if(!document.hidden)stand()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)stand()});
 /* ---------- Beginn ---------- */
 mass();if(window.ResizeObserver)new ResizeObserver(mass).observe(cv);else addEventListener('resize',mass);
@@ -505,6 +524,9 @@ malen();
 /* Bewegung beginnt, wenn das erste Foto entpackt ist, spaetestens nach 4 s; bis dahin leuchtet die Wabe in der Decke */
 function beginn(){if(!reif){reif=1;los()}}
 laden(0).then(function(){requestAnimationFrame(function(){requestAnimationFrame(beginn)})});setTimeout(beginn,4000);
+/* langsames Netz: nach 0,7 s mit der kleinen Vorschau beginnen, das scharfe Foto loest sie ab */
+var VOR=new Image;VOR.src='data:image/webp;base64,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';
+setTimeout(function(){function f(){if(!B[0].voll){B[0].im=VOR;B[0].da=1;beginn()}}if(VOR.complete&&VOR.naturalWidth)f();else VOR.onload=f},700);
 if(ruhig.addEventListener)ruhig.addEventListener('change',function(){if(ruhig.matches){if(lauf)cancelAnimationFrame(lauf);lauf=0;fertig()}});
 })();
 </script>
@@ -614,12 +636,15 @@ addEventListener('scroll',function(){if(!warte)warte=requestAnimationFrame(kopfs
 kopf.addEventListener('focusin',function(){kopf.classList.remove('weg')});
 /* Reihen: ein Klick, ein Bild */
 function reihe(l,box){
-  var a=$('.zur',box),b=$('.vor',box),z=0;
+  var a=$('.zur',box),b=$('.vor',box),z=0,ziel=null,zt=0;
   function weite(){var k=l.children;return k.length>1?k[1].offsetLeft-k[0].offsetLeft:l.clientWidth}
   function stand(){z=0;a.disabled=l.scrollLeft<8;b.disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-8}
-  function geh(d){var w=weite();l.scrollTo({left:(Math.round(l.scrollLeft/w)+d)*w,behavior:ruhig.matches?'auto':'smooth'})}
+  /* schnelle Klicks zaehlen vom Ziel weiter, nicht von der laufenden Bewegung */
+  function frei(){ziel=null}
+  function geh(d){var w=weite(),m=l.scrollWidth-l.clientWidth;ziel=Math.max(0,Math.min(Math.ceil(m/w-.02),(ziel===null?Math.round(l.scrollLeft/w):ziel)+d));l.scrollTo({left:ziel*w,behavior:ruhig.matches?'auto':'smooth'});clearTimeout(zt);zt=setTimeout(frei,900)}
+  ['pointerdown','touchstart','wheel'].forEach(function(n){l.addEventListener(n,frei,{passive:true})});
   a.addEventListener('click',function(){geh(-1)});b.addEventListener('click',function(){geh(1)});
-  l.addEventListener('scroll',function(){if(!z)z=requestAnimationFrame(stand)},{passive:true});
+  l.addEventListener('scroll',function(){if(ziel!==null){clearTimeout(zt);zt=setTimeout(frei,160)}if(!z)z=requestAnimationFrame(stand)},{passive:true});
   l.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();geh(1)}else if(e.key==='ArrowLeft'){e.preventDefault();geh(-1)}});
   if(window.ResizeObserver)new ResizeObserver(stand).observe(l);stand()}
 reihe($('.reihe'),$('.schiene'));reihe($('.stapel'),$('.stimmen'));
@@ -631,11 +656,13 @@ function wahl(w){alle('.pz[data-was]').forEach(function(p){p.classList.toggle('a
 alle('.liste button').forEach(function(b){b.addEventListener('click',function(){wahl(b.dataset.was)});if(b.getAttribute('aria-pressed')==='true')wahl(b.dataset.was)});
 /* Heute leuchtet bei den Zeiten, Kalender von Zuerich */
 function heute(){var t=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short'}).format(new Date()),n={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[t];
-  alle('.zeiten li').forEach(function(l){l.classList.toggle('an',l.dataset.t.split(' ').indexOf(String(n))>-1)})}
+  var f=document.documentElement.dataset.tag,z=$('.zeiten .feier');
+  alle('.zeiten li').forEach(function(l){l.classList.toggle('an',!f&&l!==z&&l.dataset.t.split(' ').indexOf(String(n))>-1)});
+  if(f){z.classList.add('an');$('span',z).textContent=f==='anfrage'?'Zeiten auf Anfrage':'geschlossen'}}
 heute();document.addEventListener('visibilitychange',function(){if(!document.hidden)heute()});setInterval(function(){if(!document.hidden)heute()},60000);
 /* Rechtliches */
 alle('[data-dlg]').forEach(function(b){b.addEventListener('click',function(){$('#'+b.dataset.dlg).showModal()})});
-alle('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-zu]'))d.close()})});
+alle('dialog').forEach(function(d){d.addEventListener('click',function(e){var b=d.getBoundingClientRect(),aus=e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom);if(aus||e.target.closest('[data-zu]'))d.close()})});
 })();
 </script>
 <!-- Umschalter nur fuer die Ansicht: 1 = bisherige Fassung, 2 = neue Fassung -->
@@ -648,6 +675,7 @@ alle('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.t
 @media (max-width:699px){.sch12{left:10px;bottom:3px;border-width:1.5px}.sch12 a{width:46px;height:36px;font-size:17px}}
 @media (min-width:700px) and (max-width:1279px){.sch12{left:1px;flex-direction:column;border-width:1.5px}.sch12 a{width:27px;height:42px;font-size:16px}}
 @media (min-width:1280px){.sch12{left:4px;flex-direction:column}.sch12 a{width:43px;height:42px}}
+@media (max-width:699px) and (max-height:520px) and (min-width:560px){.sch12{left:1px;bottom:14px;flex-direction:column}.sch12 a{width:27px;height:42px;font-size:16px}}
 @media print{.sch12{display:none}}
 </style>
 <nav class="sch12" aria-label="Fassung wählen"><a href="../" aria-label="Fassung 1">1</a><a href="./" aria-current="page" aria-label="Fassung 2">2</a></nav>
@@ -656,7 +684,7 @@ alle('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.t
 (function(){var s=document.querySelector('.sch12'),w=0;if(!s)return;
 /* bei Text zaehlen die Buchstaben, nicht der Kasten */
 function text(e,r){for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){var g=document.createRange();g.selectNodeContents(n);for(var c=g.getClientRects(),k=0;k<c.length;k++)if(c[k].left<r.right&&c[k].right>r.left&&c[k].top<r.bottom&&c[k].bottom>r.top)return true}return false}
-function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll('a,button,h1,h2,h3,p,li,b,small,strong,address,q,cite,label'),zu=false;
+function pruef(){w=0;var r=s.getBoundingClientRect(),L=document.querySelectorAll('a,button,h1,h2,h3,p,li,b,small,strong,address,q,cite,label,span,i,h1 *'),zu=false;
  for(var i=0;i<L.length;i++){var e=L[i];if(s.contains(e))continue;var q=e.getBoundingClientRect();if(q.width&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top&&(e.matches('a,button')||text(e,r))&&getComputedStyle(e).visibility!=='hidden'){zu=true;break}}
  s.classList.toggle('leise',zu)}
 function an(){if(!w)w=setTimeout(pruef,60)}
