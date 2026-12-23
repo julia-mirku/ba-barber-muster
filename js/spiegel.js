@@ -113,7 +113,11 @@ var stex=wandbild(function(g){g.translate(200,200);g.scale(128,128);var P=new T.
 var schatten=new T.Mesh(new T.PlaneGeometry(640/128,400/128),new T.MeshBasicMaterial({map:stex,transparent:true,opacity:.5,depthWrite:false}));
 var sg=new T.Group();sg.position.set(.13,-.24,-1);sg.add(schatten);schatten.position.x=(320-200)/128;var sr=new T.Group();sr.rotation.z=-W;sr.add(sg);wurzel.add(sr);
 sg.position.set(.13*Math.cos(W)+.24*Math.sin(W),.13*Math.sin(W)-.24*Math.cos(W),-1);
-var htex=wandbild(function(g,w){var r=g.createRadialGradient(256,256,120,256,256,256);r.addColorStop(0,"rgba(255,208,112,1)");r.addColorStop(.4,"rgba(255,216,135,.5)");r.addColorStop(.7,"rgba(255,222,150,.1)");r.addColorStop(1,"rgba(255,222,150,0)");g.fillStyle=r;g.fillRect(0,0,w,w)},512,512);
+/* Der Schein wird direkt gerechnet: Aus einer 2D-Flaeche kippt in WebKit beim Hochladen das Rot (256 wird 0), das gab gruene Koerner */
+var htex=(function(){var n=512,d=new Uint8Array(n*n*4),P=[[0,255,208,112,1],[.4,255,216,135,.5],[.7,255,222,150,.1],[1,255,222,150,0]];
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){var u=x+.5-256,v=y+.5-256,t=Math.max(0,Math.min(1,(Math.sqrt(u*u+v*v)-120)/136)),k=t<.4?0:t<.7?1:2,A=P[k],B=P[k+1],f=(t-A[0])/(B[0]-A[0]),i=(y*n+x)*4;
+    for(var q=0;q<4;q++)d[i+q]=Math.round((A[q+1]+(B[q+1]-A[q+1])*f)*(q===3?255:1))}
+  var t2=new T.DataTexture(d,n,n);t2.colorSpace=T.SRGBColorSpace;t2.magFilter=T.LinearFilter;t2.minFilter=T.LinearMipmapLinearFilter;t2.generateMipmaps=true;t2.needsUpdate=true;return t2})();
 var schein=new T.Mesh(new T.PlaneGeometry(3.5,3.5),new T.MeshBasicMaterial({map:htex,transparent:true,depthWrite:false,opacity:0}));schein.position.z=-.9;wurzel.add(schein);
 
 /* Zustand */
