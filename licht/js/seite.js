@@ -18,15 +18,15 @@ var reihum=L&&L.reihum;
 /* ---------- Auswahl: jede Leistung ist eine Lampe, die Summe leuchtet mit ---------- */
 var leiste=null,form=$("#wahl"),kaestchen=$$(".wahl input",form),schnitte=$$(".schnitte input",form),summe=0;
 function kasten(w){return kaestchen.filter(function(k){return k.value===w})[0]}
-var H1=kasten("Haarschnitt"),B1=kasten("Bart trimmen"),HB=kasten("Haare und Bart"),K1=kasten("Kinderhaarschnitt"),vorwahl=true;
+var H1=kasten("Haarschnitt"),B1=kasten("Bart trimmen"),HB=kasten("Haare und Bart"),K1=kasten("Kinderhaarschnitt"),vorwahl=false;/* 24.12 Julia: am Anfang ist nichts gewaehlt */
 /* zu welcher Leistung der gewaehlte Schnitt gehoert */
 function traeger(){return[HB,H1,K1].filter(function(k){return k.checked})[0]||null}
 function rechne(){
   var an=kaestchen.filter(function(k){return k.checked}),t=an.filter(function(k){return k.name==="termin"}),h=an.filter(function(k){return k.name==="heim"}),s=schnitte.filter(function(k){return k.checked})[0];
   summe=an.reduce(function(a,k){return a+ +k.dataset.chf},0);
-  $("#betrag").textContent=summe;
+  $("#betrag").textContent=summe;$(".betrag").classList.toggle("leer",!an.length);
   var namen=t.map(function(k){return k.value+(s&&k===traeger()?" ("+s.value+")":"")}),ware=h.map(function(k){return k.value}).join(" und "),heim=ware?[ware+" für daheim"]:[];
-  $("#liste").textContent=namen.concat(heim).join(", ")||"Noch nichts gewählt";
+  $("#liste").textContent=namen.concat(heim).join(", ")||"Mehrere sind möglich";
   var text="Grüezi, ich möchte gerne einen Termin"+(namen.length?": "+namen.join(", "):"")+".";
   if(ware)text=namen.length?text+" Ich interessiere mich auch für "+ware+".":"Grüezi, ich interessiere mich für "+ware+".";
   $("#anfrage").href="https://wa.me/41786796747?text="+encodeURIComponent(text);$("#anfrage").textContent=(ware&&!namen.length?"Frage":"Termin")+" per WhatsApp";
