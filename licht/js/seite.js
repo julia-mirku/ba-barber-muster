@@ -8,13 +8,15 @@ addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
 function drin(x){return x.isIntersecting}
 function nah(el,f,rand){var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();f()}},{rootMargin:rand||"700px 0px"});o.observe(el)}
 function neuMass(el,f){var z=0,b=el.offsetWidth,h=el.offsetHeight;new ResizeObserver(function(){if(el.offsetWidth===b&&el.offsetHeight===h)return;b=el.offsetWidth;h=el.offsetHeight;clearTimeout(z);z=setTimeout(f,80)}).observe(el)}
+/* Finger: kurz beruehrt wirkt wie die Maus darueber. Erst nach 70 ms und nur, wenn der Finger ruht: Blaettern loest nichts aus */
+function finger(el,hell,aus){var x=0,y=0,z=0,an=false,f={passive:true};function weg(){clearTimeout(z);if(an){an=false;aus()}}
+  el.addEventListener("touchstart",function(e){weg();if(e.touches.length>1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;z=setTimeout(function(){an=true;hell(x,y);z=setTimeout(weg,900)},70)},f);
+  el.addEventListener("touchmove",function(e){if(Math.abs(e.touches[0].clientX-x)+Math.abs(e.touches[0].clientY-y)>8)weg()},f);el.addEventListener("touchcancel",weg,f)}
 var DPR=Math.min(devicePixelRatio||1,3);
-/* Ruhige Flaechen werden nacheinander vorgezeichnet, nie waehrend geblaettert wird */
-var folge=[],laeuft=false;
-function reihum(f){folge.push(f);if(laeuft)return;laeuft=true;(function w(){if(performance.now()-rollt<130){setTimeout(w,140);return}var g=folge.shift();if(!g){laeuft=false;return}g();setTimeout(w,60)})()}
+var reihum=L&&L.reihum;
 
 /* ---------- Auswahl: jede Leistung ist eine Lampe, die Summe leuchtet mit ---------- */
-var form=$("#wahl"),kaestchen=$$(".wahl input",form),schnitte=$$(".schnitte input",form),summe=0;
+var leiste=null,form=$("#wahl"),kaestchen=$$(".wahl input",form),schnitte=$$(".schnitte input",form),summe=0;
 function kasten(w){return kaestchen.filter(function(k){return k.value===w})[0]}
 var H1=kasten("Haarschnitt"),B1=kasten("Bart trimmen"),HB=kasten("Haare und Bart"),K1=kasten("Kinderhaarschnitt"),vorwahl=true;
 /* zu welcher Leistung der gewaehlte Schnitt gehoert */
@@ -28,7 +30,9 @@ function rechne(){
   var text="Grüezi, ich möchte gerne einen Termin"+(namen.length?": "+namen.join(", "):"")+".";
   if(ware)text=namen.length?text+" Ich interessiere mich auch für "+ware+".":"Grüezi, ich interessiere mich für "+ware+".";
   $("#anfrage").href="https://wa.me/41786796747?text="+encodeURIComponent(text);$("#anfrage").textContent=(ware&&!namen.length?"Frage":"Termin")+" per WhatsApp";
-  if(window.__preislampe)__preislampe()}
+  /* Fassung, Flaeche und kleine Wabe haengen an einer einzigen Klasse */
+  kaestchen.concat(schnitte).forEach(function(k){k.parentNode.classList.toggle("an",k.checked)});
+  if(window.__preislampe)__preislampe();if(window.__futter)__futter();if(leiste)leiste()}
 form.addEventListener("change",function(e){var k=e.target;
   /* der Haarschnitt brennt von Anfang an. Erster Tipp auf ihn: er bleibt. Auf Bart oder Kinderschnitt: der ersetzt ihn. Alles andere kommt dazu */
   if(vorwahl){vorwahl=false;if(k===H1)H1.checked=true;else if(k===B1||k===K1)H1.checked=false}
@@ -41,21 +45,28 @@ form.addEventListener("change",function(e){var k=e.target;
 /* ein zweiter Tipp auf denselben Schnitt nimmt ihn wieder weg */
 schnitte.forEach(function(s){s.addEventListener("click",function(){if(s.__war){s.checked=false;s.__war=false;rechne()}else{schnitte.forEach(function(x){x.__war=false});s.__war=true}})});
 rechne();
-if(L){(function(){var cv=$("#preislampe"),b=cv.parentNode,R=L.szene(cv,1);if(!R)return;var W,H,q={i:0,j:0,an:0,warm:0,stern:0},raf=0,letzt=0,sicht=false,da=false,halb=false,t1=0,fest=false,zuSpaet=0;R.Z=[q];R.hell=1;
-  function festbild(){if(da)return;fest=true;q.an=ziel();t1=-1e4;b.classList.add("fest")}
+/* Telefon: schmale Leiste mit der Summe. Erst nach dem ersten Tipp, nur solange Preise im Bild sind und die grosse Wabe noch nicht */
+(function(){var b=$("#leiste"),klein=matchMedia("(max-width:699px)"),reihen=[],lampe=false;
+  leiste=function(){var an=klein.matches&&!vorwahl&&summe>0&&reihen.length>0&&!lampe,q=$("#anfrage"),k=$("#l-knopf");$("#l-summe").textContent=summe;k.href=q.href;k.textContent=q.textContent;b.classList.toggle("da",an);b.inert=!an};
+  var o=new IntersectionObserver(function(e){e.forEach(function(x){var i=reihen.indexOf(x.target);if(x.isIntersecting){if(i<0)reihen.push(x.target)}else if(i>-1)reihen.splice(i,1)});leiste()},{rootMargin:"-60px 0px -110px 0px"});$$(".g1,.g2,.g3,.schnitte").forEach(function(x){o.observe(x)});
+  new IntersectionObserver(function(e){lampe=drin(e[e.length-1]);leiste()},{rootMargin:"0px 0px -130px 0px"}).observe($(".lampe"));klein.addEventListener("change",leiste)})();
+if(L)BAVorab.danach(function(){(function(){var cv=$("#preislampe"),b=cv.parentNode,R=L.szene(cv,1);if(!R)return;var W,H,q={i:0,j:0,an:0,warm:0,stern:0},raf=0,letzt=0,sicht=false,da=false,halb=false,fest=false,zuSpaet=0;R.Z=[q];R.hell=1;
+  function festbild(){if(da)return;fest=true;q.an=ziel();b.classList.add("fest")}
   function lage(){W=cv.offsetWidth;H=cv.offsetHeight;R.geo={aus:30,cx:W/2,yh:H/2,f:b.offsetWidth/2/.46,a:2.1,R:.46};R.maske=[W/2,H/2]}
   function ziel(){return summe?Math.min(1.12,.74+summe*.0042):0}
-  function bild(now){raf=0;if(L.belegt(now,R)||R.dauer>5&&performance.now()-rollt<130&&(halb=!halb)){an();return}var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;var z=ziel(),lebt=false,d=(now-t1)/1000;
-    if(!ruhig.matches&&d<.34&&z){q.an=z*(d<.05?.6:d<.11?1.1:d<.17?.35:d<.24?1.05:.8);lebt=true}else{var e=z-q.an;if(Math.abs(e)>.004){q.an+=e*(1-Math.exp(-dt*9));lebt=true}else q.an=z}
-    if(R.male(W,H,Math.min(DPR,2)*(lebt?L.guete||1:1))&&fest){fest=false;b.classList.remove("fest")}if(lebt)an()}
+  function bild(now){raf=0;if(L.belegt(now,R)||R.dauer>5&&performance.now()-rollt<130&&(halb=!halb)){an();return}var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;/* geht weich auf die neue Helligkeit, ohne Flackern */var z=ziel(),lebt=false,e=z-q.an;if(Math.abs(e)>.004){q.an+=e*(1-Math.exp(-dt*6));lebt=true}else q.an=z;
+    if(R.male(W,H,Math.min(DPR,2)*(lebt?L.guete||1:1)))steht();if(lebt)an()}
+  function steht(){b.classList.add("lebt");if(fest){fest=false;b.classList.remove("fest")}}
   function an(){if(!raf&&sicht&&da)raf=requestAnimationFrame(bild)}
-  window.__preislampe=function(){t1=performance.now();an()};R.neu=function(){lage();an()};
-  L.wenn(1,function(){clearTimeout(zuSpaet);lage();da=true;if(!sicht)R.male(W,H,Math.min(DPR,2));an()},festbild);new IntersectionObserver(function(e){var v=sicht;sicht=drin(e[e.length-1]);if(sicht&&!v){if(!q.an)t1=performance.now();an();if(!da&&!zuSpaet)zuSpaet=setTimeout(festbild,900)}}).observe(cv);
+  window.__preislampe=function(b){if(b&&da&&!ruhig.matches)q.an=Math.min(1.42,q.an+b);an()};R.neu=function(){lage();an()};
+  L.wenn(1,function(){clearTimeout(zuSpaet);lage();da=true;an();reihum(function(){if(!sicht&&R.male(W,H,Math.min(DPR,2)))steht()})},festbild);new IntersectionObserver(function(e){var v=sicht;sicht=drin(e[e.length-1]);if(!sicht&&da&&q.an!==ziel())reihum(function(){if(!sicht){q.an=ziel();R.male(W,H,Math.min(DPR,2))}});if(sicht&&!v){an();if(!da&&!zuSpaet)zuSpaet=setTimeout(festbild,2500)}}).observe(cv);
+  /* Maus oder Finger auf der grossen Wabe: sie leuchtet kurz auf */
+  function auf(){__preislampe(.34)}if(zeigbar)b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")auf()});finger(b,auf,function(){});
   neuMass(b,function(){lage();an()})})();
 
 /* ---------- Abglanz: die Waben setzen sich als weiches Licht auf der Wand fort. Der Zeiger macht sie in seiner Naehe heller ---------- */
 /* Anker oder Lage von rechts oben, Wabenseite, Reichweite x,y in Wabenseiten, Kraft, Waerme, stille Zonen hinter Text */
-var LAGEN={lampe:{an:".lampe",rx:2.1,ry:2.3,k:.21,w:0,f:170,s:["#preise .s-kopf>*",".gruppe,.schnitte",".liste",".betrag small,.betrag b"]},oben:{x:-40,y:92,r:140,rx:3.1,ry:2.7,k:.2,w:0,s:["#preise .s-kopf>*","#preise .g1"]},sterne:{an:".sechs",rx:3.9,ry:2.9,k:.17,w:.55,q:.05,s:["#bewertungen .s-kopf>*","#bilder .s-kopf>*","#bewertungen .sp:first-child>*","#bewertungen .sp:last-child>*"]},rechts:{x:-150,y:40,r:140,rx:4.2,ry:1.7,k:.18,w:0,q:.05,s:["#bilder .s-kopf>*","#bewertungen .stimme"]},ecke:{x:-110,y:64,r:132,rx:2.6,ry:1.25,k:.19,w:0,s:[".offen>div",".zeiten",".ort"]}};
+var LAGEN={lampe:{an:".lampe",rx:2.1,ry:2.3,k:.21,w:0,f:170,q:.04,s:["#preise .s-kopf>*",".gruppe,.schnitte",".liste",".betrag small,.betrag b"]},oben:{x:-40,y:92,r:140,rx:3.1,ry:2.7,k:.2,w:0,q:.04,s:["#preise .s-kopf>*","#preise .g1"]},sterne:{an:".sechs",rx:3.9,ry:2.9,k:.17,w:.55,q:.05,s:["#bewertungen .s-kopf>*","#bilder .s-kopf>*","#bewertungen .sp:first-child>*","#bewertungen .sp:last-child>*"]},rechts:{x:-150,y:40,r:140,rx:4.2,ry:1.7,k:.18,w:0,q:.05,s:["#bilder .s-kopf>*","#bewertungen .stimme"]},ecke:{x:-110,y:64,r:132,rx:2.6,ry:1.25,k:.19,w:0,s:[".offen>div",".zeiten",".ort"]}};
 $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage],sek=cv.parentNode;if(!R)return;var W,H,raf=0,warte=0,letzt=0,da=false,gemalt=false,blick=false,sieht=false,schuld=false,zk=0,zi=0,zz=[0,0];
   function zeig(){if(gemalt&&blick)cv.classList.add("da")}
   function zonen(){var c=cv.getBoundingClientRect(),o=[];for(var i=0;i<4;i++){var l=1e9,t=1e9,r=-1e9,b=-1e9;if(p.s[i])$$(p.s[i]).forEach(function(e){var q=e.getBoundingClientRect();if(!q.width)return;l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});
@@ -68,7 +79,8 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
   function an(){if(!raf&&da)raf=requestAnimationFrame(bild)}
   R.neu=function(){lage();an()};
   L.wenn(4,function(){reihum(function(){lage();da=true;an()})});var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();blick=true;zeig()}},{rootMargin:"-12% 0px"});o.observe(cv);new IntersectionObserver(function(e){sieht=drin(e[e.length-1]);if(sieht&&schuld)an()}).observe(cv);neuMass(cv,R.neu);
-  if(zeigbar){sek.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||performance.now()-rollt<160)return;var r=cv.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});sek.addEventListener("pointerleave",function(){zi=0;an()})}});
+  if(zeigbar){sek.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||performance.now()-rollt<160)return;var r=cv.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});sek.addEventListener("pointerleave",function(){zi=0;an()})}
+  finger(sek,function(x,y){var r=cv.getBoundingClientRect();zz=[x-r.left,y-r.top];zi=1;an()},function(){zi=0;an()})});
 
 /* ---------- Leder mit goldener Naht ---------- */
 (function(){var el=$("#leder"),cv=$("canvas",el),R=L.szene(cv,5);if(!R)return;var W,H,raf=0,warte=0,da=false,zk=0,zi=0,zz=[0,0],letzt=0;
@@ -76,13 +88,14 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
   function bild(now){raf=0;if(performance.now()-rollt<130){clearTimeout(warte);warte=setTimeout(an,140);return}if(L.belegt(now,R)){an();return}var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;var d=zi-zk,lebt=false;if(Math.abs(d)>.005){zk+=d*(1-Math.exp(-dt*7));lebt=true}else zk=zi;R.zeiger=[zz[0],zz[1],zk*.7];R.male(W,H,lebt||zi?Math.min(DPR,1.5):Math.min(DPR,2));if(lebt)an()}
   function an(){if(!raf&&da)raf=requestAnimationFrame(bild)}
   R.neu=function(){lage();an()};L.wenn(5,function(){reihum(function(){lage();da=true;an()})},function(){el.classList.add("fest")});neuMass(el,function(){lage();an()});
-  if(zeigbar&&!ruhig.matches){el.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=el.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});el.addEventListener("pointerleave",function(){zi=0;an()})}})();
+  if(zeigbar&&!ruhig.matches){el.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=el.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});el.addEventListener("pointerleave",function(){zi=0;an()})}
+  if(!ruhig.matches)finger(el,function(x,y){var r=el.getBoundingClientRect();zz=[x-r.left,y-r.top];zi=1;an()},function(){zi=0;an()})})();
 
 /* ---------- Boden: dunkle Dielen bis an die Wand ---------- */
 (function(){var cv=$("#boden"),R=L.szene(cv,2);if(!R)return;
   function male(){var W=cv.offsetWidth,H=cv.offsetHeight,f=W<700?430:640,b=1.35,Zb=W<700?3.7:3.9,yh=-(b*f/Zb);R.geo={cx:W/2,yh:yh,f:f,a:1.15,b:b,Zb:Zb,R:.47};R.hell=1;R.e=[b*f/(H-yh),0,0,0];R.male(W,H,Math.min(DPR,2))}
   R.neu=male;L.wenn(2,function(){reihum(male)});neuMass(cv,male)})();
-}
+});
 
 /* ---------- Fotos: eines nach dem anderen laden und entpacken, waehrend der Gast den ersten Bildschirm ansieht, nie waehrend geblaettert wird. Sonst entpackt Safari alle auf einmal und das Blaettern stockt ---------- */
 (function(){var l=$$(".wand img,.haus img"),an=false,sparen=navigator.connection&&navigator.connection.saveData;
@@ -90,7 +103,9 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
   if(!sparen){if(document.readyState==="complete")setTimeout(vorab,1200);else addEventListener("load",function(){setTimeout(vorab,1200)})}
   nah($(".wand"),vorab,"1400px 0px")})();
 /* die Lichtrohre gehen nacheinander an, sobald man sie sieht */
-$$(".wand .bild").forEach(function(b,n){b.style.setProperty("--n",n);var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();b.classList.add("an")}},{threshold:.1});o.observe(b)});
+/* Unter jedem Regal geht einmal weich das Licht an */
+$$(".regal").forEach(function(b){var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();b.classList.add("an")}},{threshold:.6});o.observe(b)});
+$$(".wand .bild").forEach(function(b,n){b.style.setProperty("--n",n);var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();b.classList.add("an")}},{rootMargin:"0px 0px -60px 0px"});o.observe(b)});
 
 /* ---------- Kopfzeile: beim Blaettern nach oben wieder da ---------- */
 (function(){var k=$(".kopf"),y0=scrollY,weg=0,hoch=1e9,da=false;function kopf(v){if(v!==da){da=v;k.classList.toggle("da",v)}}new ResizeObserver(function(){hoch=document.documentElement.scrollHeight}).observe(document.body);
@@ -104,24 +119,12 @@ $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var d
 $$("dialog").forEach(function(d){d.addEventListener("click",function(e){var r=d.getBoundingClientRect(),aus=e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);if(aus||e.target.closest("[data-zu]"))d.close()})});
 
 /* ---------- Zeiten: Schweizer Uhr, Feiertage ---------- */
-var DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],H={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8.5,17]};
-function zh(){var r={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(window.__jetzt?new Date(window.__jetzt):new Date()).forEach(function(x){r[x.type]=+x.value});return r}
-function ostern(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1)}
-function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n)}
-function zwei(x){var h=Math.floor(x),m=Math.round((x-h)*60);return(h<10?"0":"")+h+"."+(m<10?"0":"")+m}
-/* 0 normal, 1 geschlossen, 2 auf Anfrage */
-function art(x){var k=x.getMonth()+1+"-"+x.getDate();if(!x.getDay())return 1;if(["1-1","1-2","12-25","12-26"].indexOf(k)>-1)return 2;if(k==="8-1"||k==="11-1")return 1;
-  var o=ostern(x.getFullYear());return[-2,1,39,50].some(function(n){return+plus(o,n)===+x})?1:0}
+/* gerechnet wird im Skript am Anfang der Seite, damit die Zeit schon beim ersten Bild stimmt */
+var V=window.BAVorab,plus=V.plus,art=V.art;
 var alt="";
-function stand(){var z=zh(),j=new Date(z.year,z.month-1,z.day),d=j.getDay(),u=z.hour+z.minute/60,o=H[d],a=art(j),t,offen=false;
-  function naechster(){for(var n=1;n<12;n++){var x=plus(j,n),b=art(x);if(b===1)continue;var w=n===1?"morgen":DN[x.getDay()];return b===2?w+" Zeiten auf Anfrage":w+" ab "+zwei(H[x.getDay()][0])}return""}
-  if(a===2)t="Heute Zeiten auf Anfrage";
-  else if(a===1)t="Heute geschlossen, "+naechster();
-  else if(u<o[0])t="Heute ab "+zwei(o[0])+" geöffnet";
-  else if(u<o[1]){t="Jetzt geöffnet bis "+zwei(o[1]);offen=true}
-  else t="Geschlossen, "+naechster();
+function stand(){var z=V.zeit(),j=z.datum,d=z.tag,a=z.art,t=z.text,offen=z.offen;
   var neu=+j+t;if(neu===alt)return;alt=neu;
-  $("#heute").textContent=t;$("#stand").textContent=t;$("#offen").classList.toggle("zu",!offen);
+  if($("#heute").textContent!==t)$("#heute").textContent=t;$("#stand").textContent=t;$("#offen").classList.toggle("zu",!offen);
   $$(".zeiten div").forEach(function(r){if(r.classList.contains("fest"))r.remove();else r.classList.toggle("jetzt",!a&&r.dataset.t.split(" ").indexOf(""+d)>-1||a===1&&d===0&&r.dataset.t==="0")});
   /* Feiertage der naechsten Tage stehen mit Datum dabei, gleiche zusammen in einer Zeile */
   [2,1].forEach(function(b){var T=[],heute=false;for(var n=0;n<11;n++){var x=plus(j,n);if(!x.getDay()||art(x)!==b)continue;if(!n)heute=true;var m=("0"+(x.getMonth()+1)).slice(-2)+".",l=T[T.length-1];if(l&&l.m===m&&l.n===n-1){l.t.push(("0"+x.getDate()).slice(-2)+".");l.n=n}else T.push({m:m,n:n,t:[("0"+x.getDate()).slice(-2)+"."]})}

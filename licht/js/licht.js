@@ -11,16 +11,15 @@ uniform vec4 uG;   /* Decke ueber Kamera, Boden unter Kamera, Rueckwand z, Waben
 uniform vec4 uM;   /* Spiegel: Mitte x,y, halbe Breite, Hoehe (m) */
 uniform vec4 uMz;  /* Spiegel z, Bandbreite m, Eckradius m, Licht 0..1 */
 uniform vec4 uC;   /* Kamera x,y, Funkeln x,y */
-uniform vec4 uB;   /* Lichtleiste: Halbbreite x, z vorn, z hinten, an */
-uniform vec4 uP;   /* Foto: Ausschnitt u0,v0,u1,v1 */
-uniform vec4 uT;   /* Zeit, Umgebungslicht, Auslauf unten px, Raumhelligkeit */
+uniform vec4 uB;   /* Leuchtrohr an der Kante zur Wand: Halbbreite x, z vorn, z hinten, an */
+uniform vec4 uT;   /* frei, Umgebungslicht, Auslauf unten px, Raumhelligkeit */
 uniform vec4 uSe;  /* sechste Wabe: i, j, Fuellung, Kontur */
 uniform vec4 uW;   /* Satinglanz der Wand, Auslauf oben px, Maske Halbbreite px, Maske Halbhoehe px */
 uniform vec4 uZ;   /* Zeiger auf der Lampenebene x,y (m), Kraft, Versatz des sechsten Sterns */
 uniform vec4 uE,uE2; /* freie Werte je Flaeche */
 uniform vec4 uQ[4];  /* stille Zonen hinter Text: Mitte x,y, halbe Breite, halbe Hoehe (px) */
 uniform vec3 uWd,uWs; /* Wandfarbe der Seite: als Licht und als fertige Bildschirmfarbe */
-uniform sampler2D uS,uL,uN,uF;
+uniform sampler2D uS,uL,uN;
 const float S3=1.7320508;
 const vec3 GOLD=vec3(1.,.66,.25),KALT=vec3(.90,.93,1.);
 const float WT=.021,HT=.05;
@@ -125,12 +124,12 @@ float box(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(
 vec3 spiegelschein(vec3 P){
   float dz=abs(P.z-uMz.x)+.060;vec2 q=P.xy-uM.xy;float d=max(0.,box(q,uM.zw,uMz.z));return vec3(1.,.84,.62)*uMz.w*.20*dz/(dz*dz+d*d*9.0);}
 vec3 wand(vec3 P){
-  float H=uG.x+uG.y,y=(uG.x-P.y);
+  float H=uG.x+uG.y,y=max(0.,uG.x-P.y);
   vec3 n=texture(uN,P.xy*1.35).rgb-.5,m=texture(uN,P.xy*.21+.11).rgb-.5,f=texture(uN,P.xy*4.1+.4).rgb-.5;
   vec3 alb=vec3(.140,.154,.184);
   vec3 L=licht(vec2(P.x,y/H));float rel=1.+n.r*.20+f.r*.11;
-  float rl=uB.w>0.?.024/(.022+y*y*2.4)*uB.w:0.;
   vec3 c=uWd*(1.+m.g*.07)*mix(1.,rel,.6)*mix(.36,1.,uT.w);
+  float rl=uB.w>0.?.024/(.022+y*y*2.4)*uB.w:0.;
   c+=alb*((L*.40*exp(-y*1.1)+KALT*rl)*rel+spiegelschein(P));
   c*=mix(.72,1.,smoothstep(.0,.05,y));
   return c;}
@@ -150,12 +149,9 @@ vec4 spiegel(vec2 q,float px,bool scharf,out float gd,out vec3 gt){
   float d1=d+rb;float dk=box(q,uM.zw-rb-lu-kb*.5,max(.004,uMz.z-rb-lu-kb*.5));float ab=abs(dk)-kb*.5;
   float band=1.-smoothstep(-px,px,ab);float ob=smoothstep(-uM.w,uM.w,q.y);
   vec3 rand=vec3(.010,.011,.014)+vec3(.30,.32,.38)*(1.-smoothstep(.0,.0045,abs(d+.004)))*(.18+.82*ob)*uT.w+vec3(.10,.11,.13)*(1.-smoothstep(.0,.004,abs(d1-.003)))*uT.w;
-  vec2 hw=uM.zw-rb;vec2 g=(q/hw)*.5+.5;g.y=1.-g.y;vec2 v=g+vec2(-uC.x*.055,uC.y*.05);
-  vec3 ph=texture(uF,mix(uP.xy,uP.zw,clamp(v,0.,1.)),scharf?-.5:3.).rgb;
-  ph*=mix(.16,1.,uT.w);ph=mix(ph,ph*ph*(3.-2.*ph),.18);
+  /* Das Foto liegt als normales Bild ueber dem Glas, hier ist nur der dunkle Grund mit dem Schein des Bandes */
   float s=dk/(kb*.5);float innen=max(0.,-dk-kb*.5);
-  ph*=1.-.26*exp(-innen*20.);ph+=vec3(1.,.80,.52)*uMz.w*(.30*exp(-innen*46.)+.085*exp(-innen*12.));
-  float sp=(q.x*.80+q.y*.55)-uC.x*2.4;ph+=vec3(.75,.82,1.)*(.045*(1.-smoothstep(.0,.05,abs(sp+.46)-.10))+.03*(1.-smoothstep(.0,.02,abs(sp+.18)-.02)))*uT.w;
+  vec3 ph=vec3(.030,.036,.048)+vec3(1.,.80,.52)*uMz.w*.30*exp(-innen*46.);
   vec3 kr=scharf?kristall(q,s,px):vec3(1.,.84,.60)*(.85*uMz.w+.02);
   float gk=1.-smoothstep(-px,px,d1);
   gt=ph;gd=ca*gk*(1.-band)*(1.-smoothstep(-px,px,dk));
@@ -230,13 +226,13 @@ void main(){
   vec2 px=vec2(gl_FragCoord.x,uR.y*uD-gl_FragCoord.y)/uD;float korn=(texture(uN,gl_FragCoord.xy/256.).b-.5)*.012;vec3 c=vec3(0);float al=1.;
 #if ART==0
   vec3 d=vec3((px.x-uK.x)/uK.z,(uK.y-px.y)/uK.z,1.);vec3 C=vec3(uC.xy,0.);
-  float a=uG.x-C.y;float tw=uG.z,tc=d.y>0.?a/d.y:1e5;bool wd=tc>=tw;
+  float a=uG.x-C.y,tw=uG.z,tc=d.y>0.?a/d.y:1e5;
   vec3 gl=vec3(0),gt=vec3(0);float gd=0.;vec4 s=vec4(0);
   if(uMz.x>0.){vec3 M=C+d*uMz.x;s=spiegel(M.xy-uM.xy,uMz.x/uK.z/uD*.8,true,gd,gt);
     float dd=abs(box(M.xy-uM.xy,uM.zw-.042-uMz.y*.5,.03));gl=vec3(1.,.80,.52)*uMz.w*(.060*exp(-dd*36.)+.010*exp(-dd*13.));}
-  /* vor der Kopfzeile verlieren sich die Rohre weich im Schatten, statt gerade abzubrechen */
-  if(!wd)c=mix(vec3(.082,.094,.129),decke((C+d*((a-HT)/d.y)).xz,(C+d*tc).xz,vec3(tc/uK.z/uD*.75,d.x,tc/a),false,gl),smoothstep(-6.,min(58.,uK.y*.17),px.y));
-  else{c=ton(wand(C+d*tw)+gl);if(uT.z>0.){float k=smoothstep(uR.y-uT.z,uR.y-2.,px.y);c=mix(c,uWs,k);}}
+  /* Decke und Wand treffen sich in einer geraden Kante. Vor der Kopfzeile verlieren sich die Rohre weich im Schatten, statt gerade abzubrechen */
+  if(tc<tw)c=mix(vec3(.082,.094,.129),decke((C+d*((a-HT)/d.y)).xz,(C+d*tc).xz,vec3(tc/uK.z/uD*.75,d.x,tc/a),false,gl),smoothstep(-6.,min(58.,uK.y*.17),px.y));
+  else{c=ton(wand(C+d*tw)+gl);if(uT.z>0.)c=mix(c,uWs,smoothstep(uR.y-uT.z,uR.y-2.,px.y));}
   c=mix(c,ton(s.rgb+gl),s.a);c=mix(c,gt,gd);
   o=vec4(clamp(c+korn,0.,1.),1.);
 #elif ART==1
@@ -266,22 +262,30 @@ function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(
 function T(f){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);f();return t}
 function par(a,b){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,a);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b===undefined?gl.LINEAR:b)}
 function klemm(){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
-var NAMEN=["uR","uD","uK","uG","uM","uMz","uC","uB","uP","uT","uSe","uW","uZ","uE","uE2","uQ","uWd","uWs","uS","uL","uN","uF"];
+var NAMEN=["uR","uD","uK","uG","uM","uMz","uC","uB","uT","uSe","uW","uZ","uE","uE2","uQ","uWd","uWs","uS","uL","uN"];
 /* Jede Art Flaeche hat ihr eigenes kleines Programm. Uebersetzt wird nebenher, die Seite wartet nie darauf */
 function prog(art){var p=PR[art];if(p)return p;p=PR[art]={ok:false,tot:false,U:{}};var v=sh(gl.VERTEX_SHADER,VS);p.f=sh(gl.FRAGMENT_SHADER,"#version 300 es\n#define ART "+art+"\n"+FS);
   p.pr=gl.createProgram();gl.attachShader(p.pr,v);gl.attachShader(p.pr,p.f);gl.bindAttribLocation(p.pr,0,"p");gl.linkProgram(p.pr);return p}
 function fertig(p){if(p.ok)return true;if(p.tot)return false;if(gl.isContextLost())return false;if(parallel&&!gl.getProgramParameter(p.pr,parallel.COMPLETION_STATUS_KHR))return false;
   if(!gl.getProgramParameter(p.pr,gl.LINK_STATUS)){p.tot=true;console.error("Licht: "+(gl.getShaderInfoLog(p.f)||"")+(gl.getProgramInfoLog(p.pr)||""));return false}
-  gl.useProgram(p.pr);NAMEN.forEach(function(n){p.U[n]=gl.getUniformLocation(p.pr,n)});gl.uniform1i(p.U.uS,0);gl.uniform1i(p.U.uL,1);gl.uniform1i(p.U.uN,2);gl.uniform1i(p.U.uF,3);p.ok=true;return true}
-/* Erst der erste Bildschirm, dann alles andere. Die uebrigen Programme werden vorbereitet, waehrend er ruhig steht: jedes malt einen Probepunkt, dann ruckelt spaeter beim Blaettern nichts */
-var frei=false,wartend=[];
-function freigabe(){if(frei||!gl||gl.isContextLost()||PR[0]&&PR[0].tot)return;frei=true;var l=wartend,reihe=[1,4,5,2];wartend=[];reihe.forEach(prog);
-  (function w(){var a=reihe.shift();if(a===undefined)return;function rest(k){l.forEach(function(x){if(x[0]===a&&x[k])x[k]()});setTimeout(w,50)}
-    wenn(a,function(){gl.useProgram(PR[a].pr);gl.enable(gl.SCISSOR_TEST);gl.viewport(0,0,1,1);gl.scissor(0,0,1,1);gl.drawArrays(gl.TRIANGLES,0,3);rest(1)},function(){rest(2)})})()}
+  gl.useProgram(p.pr);NAMEN.forEach(function(n){p.U[n]=gl.getUniformLocation(p.pr,n)});gl.uniform1i(p.U.uS,0);gl.uniform1i(p.U.uL,1);gl.uniform1i(p.U.uN,2);p.ok=true;return true}
+/* Das allererste Bild eines Programms kostet das Geraet ein Zehntel Sekunde. Darum malt jedes einmal einen Probepunkt, eines nach dem anderen
+   und nur, wenn gerade nicht geblaettert wird. Danach wird es ein Fuenftelsekunde in Ruhe gelassen, sonst wartet die ganze Seite mit */
+var REIHE=[0,1,4,5,2],frei=false,wartend={},rollt=0,folge=[],laeuft=false;
+addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
+function steht(){return performance.now()-rollt>170}
+/* Ruhige Flaechen werden nacheinander vorgezeichnet, nie waehrend geblaettert wird */
+function reihum(f){folge.push(f);if(laeuft)return;laeuft=true;(function w(){if(!steht()){setTimeout(w,140);return}var g=folge.shift();if(!g){laeuft=false;return}g();setTimeout(w,60)})()}
+function freigabe(){if(frei||!gl||gl.isContextLost())return;frei=true;var P=PR;REIHE.forEach(prog);
+  (function naechstes(n){if(n>=REIHE.length)return;var a=REIHE[n],p=P[a],mal=0;
+    function weiter(k){if(P!==PR)return;p.warm=k===1;var l=wartend[a]||[];wartend[a]=null;l.forEach(function(x){if(x[k-1])x[k-1]()});naechstes(n+1)}
+    (function w(){if(P!==PR)return;if(gl.isContextLost()||!steht()){setTimeout(w,90);return}if(!fertig(p)){if(p.tot)weiter(2);else setTimeout(w,24);return}
+      gl.useProgram(p.pr);gl.enable(gl.SCISSOR_TEST);gl.viewport(0,0,1,1);gl.scissor(0,0,1,1);gl.drawArrays(gl.TRIANGLES,0,3);var s=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+      setTimeout(function z(){if(P!==PR)return;if(s&&!gl.isContextLost()&&gl.getSyncParameter(s,gl.SYNC_STATUS)!==gl.SIGNALED&&mal++<50){setTimeout(z,40);return}weiter(1)},200)})()})(0)}
 /* ruft ok, sobald die Art gezeichnet werden kann; sonst fehl */
-function wenn(art,ok,fehl){if(!start()){if(fehl)fehl();return}if(art&&!frei){wartend.push([art,ok,fehl]);return}(function w(){if(gl.isContextLost()){setTimeout(w,300);return}var p=prog(art);if(fertig(p))ok();else if(p.tot){if(fehl)fehl()}else setTimeout(w,24)})()}
+function wenn(art,ok,fehl){if(!start()){if(fehl)fehl();return}var p=PR[art];if(p&&p.warm)ok();else if(p&&p.tot){if(fehl)fehl()}else(wartend[art]=wartend[art]||[]).push([ok,fehl])}
 function bau(){
-  PR={};parallel=gl.getExtension("KHR_parallel_shader_compile");
+  PR={};frei=false;wartend={};parallel=gl.getExtension("KHR_parallel_shader_compile");
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   gl.activeTexture(gl.TEXTURE2);texN=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,rausch());gl.generateMipmap(gl.TEXTURE_2D);par(gl.LINEAR_MIPMAP_LINEAR)});
@@ -290,8 +294,8 @@ function start(){if(gl||tot)return !!gl;GC=document.createElement("canvas");GC.w
   gl=GC.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:"high-performance"});if(!gl){tot=true;return false}
   try{bau()}catch(e){console.error("Licht: "+(e.message||e));gl=null;tot=true;return false}
   GC.addEventListener("webglcontextlost",function(e){e.preventDefault()});
-  GC.addEventListener("webglcontextrestored",function(){bau();szenen.forEach(function(s){if(s.neu)wenn(s.art,s.neu)});if(!frei)wenn(0,function(){setTimeout(freigabe,300)})});
-  return true}
+  GC.addEventListener("webglcontextrestored",function(){bau();szenen.forEach(function(s){if(s.neu)wenn(s.art,s.neu)});freigabe()});
+  setTimeout(freigabe,0);return true}
 /* Das Zeichenblatt ist nur so gross, wie gerade gebraucht wird: Safari kopiert beim Uebertragen immer das ganze Blatt */
 var blattZeit=0;
 function blatt(a,b){var t=performance.now(),kurz=t-blattZeit<500,W0=GC.width,H0=GC.height;
@@ -301,35 +305,34 @@ function blatt(a,b){var t=performance.now(),kurz=t-blattZeit<500,W0=GC.width,H0=
 var bildZ=0,kosten=0,dran=null,naechste=null;
 function belegt(now,s){if(now!==bildZ){bildZ=now;kosten=0;dran=naechste;naechste=null}if(dran&&dran!==s)return true;if(kosten>5){if(!naechste)naechste=s;return true}return false}
 /* eine Flaeche der Seite */
-function Szene(cv,art){if(!start())return null;if(!art)prog(0);
-  var c2=cv.getContext("2d"),self={cv:cv,art:art,e:[0,0,0,0],e2:[0,0,0,0],Z:[],cam:[0,0],fk:[0,0],spLicht:0,umg:1,hell:0,zeit:0,rahmenAn:1,satin:1,se:[99,99,0,0],zeiger:[0,-.3,0],still:null,versatz:0,maske:[1,1],oben:0},M=null,tS,tL,tF,bild=null;
+function Szene(cv,art){if(!start())return null;
+  var c2=cv.getContext("2d"),self={cv:cv,art:art,e:[0,0,0,0],e2:[0,0,0,0],Z:[],cam:[0,0],fk:[0,0],spLicht:0,umg:1,hell:0,deck:1,davor:null,satin:1,se:[99,99,0,0],zeiger:[0,-.3,0],still:null,versatz:0,maske:[1,1],oben:0},M=null,ZW=[],tS,tL;
   self._tex=function(){
     tS=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,32,32,0,gl.RGBA,gl.UNSIGNED_BYTE,null);par(gl.NEAREST,gl.NEAREST);klemm()});
-    tL=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,LB,LH,0,gl.RGBA,gl.FLOAT,null);par(gl.LINEAR);klemm()});
-    tF=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([40,46,66,255]));par(gl.LINEAR);klemm()});
-    if(bild)self.foto(bild)};
-  self.foto=function(img){bild=img;gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tF);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);par(gl.LINEAR_MIPMAP_LINEAR);self.fb=img.naturalWidth/img.naturalHeight};
+    tL=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,LB,LH,0,gl.RGBA,gl.FLOAT,null);par(gl.LINEAR);klemm()})};
   /* Lichtkarte der Rueckwand: Beitrag jeder Wabe einmal ausrechnen */
-  self.karte=function(){var g=self.geo,n=self.Z.length;M=new Float32Array(LB*LH*n);var H=g.a+g.b;self.Z.forEach(function(z,q){for(var k=0;k<6;k++){var w0=k*Math.PI/3,w1=w0+Math.PI/3;for(var s=0;s<2;s++){var t=(s+.5)/2,X=z.x+g.R*(Math.cos(w0)*(1-t)+Math.cos(w1)*t),Zz=z.z+g.R*(Math.sin(w0)*(1-t)+Math.sin(w1)*t),dz=g.Zb-Zz;if(dz<.02)continue;
+  self.karte=function(){var g=self.geo;ZW=self.Z;var n=ZW.length;M=new Float32Array(LB*LH*n);var H=g.a+g.b;ZW.forEach(function(z,q){for(var k=0;k<6;k++){var w0=k*Math.PI/3,w1=w0+Math.PI/3;for(var s=0;s<2;s++){var t=(s+.5)/2,X=z.x+g.R*(Math.cos(w0)*(1-t)+Math.cos(w1)*t),Zz=z.z+g.R*(Math.sin(w0)*(1-t)+Math.sin(w1)*t),dz=g.Zb-Zz;if(dz<.02)continue;
     for(var j=0;j<LH;j++){var y=(j+.5)/LH*H+.03;for(var i=0;i<LB;i++){var dx=((i+.5)/LB-.5)*9-X,r2=dx*dx+y*y+dz*dz;M[(j*LB+i)*n+q]+=dz*(y+.35*Math.sqrt(r2))/(r2*r2)}}}}});
     var m=0,zahl=0,ym=g.norm||1.1;var jm=Math.min(LH-1,Math.max(0,Math.round(ym/H*LH-.5)));for(var i=LB*.40|0;i<LB*.60;i++){for(var k=0;k<n;k++)m+=M[(jm*LB+i)*n+k];zahl++}self.norm=zahl&&m?zahl/m:1};
   var St=new Uint8Array(32*32*4),Li=new Float32Array(LB*LH*4);
   function lampen(){St.fill(0);self.Z.forEach(function(z){var a=z.i+16,b=z.j+8;if(a<0||b<0||a>31||b>31)return;var k=(b*32+a)*4;St[k]=Math.max(0,Math.min(255,z.an*150));St[k+1]=255*z.warm;St[k+2]=z.frei?190:255;St[k+3]=255*(z.stern||0)});
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tS);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,32,32,gl.RGBA,gl.UNSIGNED_BYTE,St);
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tL);
-    if(M&&art===0){var n=self.Z.length,s=(self.geo.wl||.40)*self.norm;for(var p=0;p<LB*LH;p++){var a=0,b=0,q=p*n;for(var i=0;i<n;i++){var v=M[q+i]*self.Z[i].an;a+=v*(1-self.Z[i].warm);b+=v*self.Z[i].warm}
+    if(M&&art===0){var n=ZW.length,s=(self.geo.wl||.40)*self.norm;for(var p=0;p<LB*LH;p++){var a=0,b=0,q=p*n;for(var i=0;i<n;i++){var v=M[q+i]*ZW[i].an;a+=v*(1-ZW[i].warm);b+=v*ZW[i].warm}
       Li[p*4]=s*(a*.90+b*1.);Li[p*4+1]=s*(a*.93+b*.72);Li[p*4+2]=s*(a+b*.34);Li[p*4+3]=1}
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LB,LH,gl.RGBA,gl.FLOAT,Li)}}
   self.dauer=0;self.male=function(w,h,d){var g=self.geo,p=PR[art],t0=performance.now();if(!g||!w||!h||gl.isContextLost()||!p||!fertig(p))return false;var U=p.U;gl.useProgram(p.pr);var a=Math.round(w*d),b=Math.round(h*d);
     blatt(a,b);
-    gl.viewport(0,0,a,b);lampen();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,texN);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tF);
+    gl.viewport(0,0,a,b);lampen();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,texN);
     gl.uniform2f(U.uR,a/d,b/d);gl.uniform1f(U.uD,d);gl.uniform4f(U.uK,g.cx,g.yh,g.f,0);gl.uniform4fv(U.uE,self.e);gl.uniform4fv(U.uE2,self.e2);if(self.still)gl.uniform4fv(U.uQ,self.still);gl.uniform4f(U.uG,g.a,g.b||0,g.Zb||1,g.R);
-    var m=g.sp;if(art===5){gl.uniform4f(U.uM,m.r,m.e,m.w,m.h)}else if(m){gl.uniform4f(U.uM,m.x,m.y,m.w,m.h);gl.uniform4f(U.uMz,m.z,m.r,m.e,self.spLicht);var ar=(m.w-.02)/(m.h-.02),q=g.foto||{x:.5,y:.5,s:1},fb=self.fb||1,bw=ar>fb?1:ar/fb,bh=ar>fb?fb/ar:1;bw*=q.s;bh*=q.s;var u=(1-bw)*q.x,v=(1-bh)*q.y;gl.uniform4f(U.uP,u,v,u+bw,v+bh)}else gl.uniform4f(U.uMz,-1,0,0,0);
-    gl.uniform4f(U.uC,self.cam[0],self.cam[1],self.fk[0],self.fk[1]);gl.uniform4f(U.uB,g.rx||0,g.rz0||0,g.rz1||0,(g.rahmen||0)*self.rahmenAn);
-    gl.uniform4f(U.uT,self.zeit,self.umg,g.aus||0,self.hell);gl.uniform4f(U.uSe,self.se[0],self.se[1],self.se[2],self.se[3]);gl.uniform4f(U.uW,self.satin,self.oben,self.maske[0],self.maske[1]);gl.uniform4f(U.uZ,self.zeiger[0],self.zeiger[1],self.zeiger[2],self.versatz);gl.uniform3fv(U.uWd,WD);gl.uniform3fv(U.uWs,WS);
+    var m=g.sp;if(art===5){gl.uniform4f(U.uM,m.r,m.e,m.w,m.h)}else if(m){gl.uniform4f(U.uM,m.x,m.y,m.w,m.h);gl.uniform4f(U.uMz,-1,0,0,0);}else gl.uniform4f(U.uMz,-1,0,0,0);
+    gl.uniform4f(U.uC,self.cam[0],self.cam[1],self.fk[0],self.fk[1]);gl.uniform4f(U.uB,g.rx||0,g.rz0||0,g.rz1||0,g.rahmen||0);
+    gl.uniform4f(U.uT,0,self.umg,g.aus||0,self.hell);gl.uniform4f(U.uSe,self.se[0],self.se[1],self.se[2],self.se[3]);gl.uniform4f(U.uW,self.satin,self.oben,self.maske[0],self.maske[1]);gl.uniform4f(U.uZ,self.zeiger[0],self.zeiger[1],self.zeiger[2],self.versatz);gl.uniform3fv(U.uWd,WD);gl.uniform3fv(U.uWs,art===0?wandton(self.hell):WS);
     gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,a,b);gl.drawArrays(gl.TRIANGLES,0,3);
     if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}
-    c2.globalCompositeOperation="copy";c2.drawImage(GC,0,GC.height-b,a,b,0,0,a,b);t0=performance.now()-t0;kosten+=t0;self.dauer=self.dauer*.7+t0*.3;return true};
+    /* deck unter 1: das gerechnete Bild kommt weich ueber das, was schon da steht (davor malt es) */
+    if(self.deck<1&&self.davor){self.davor(c2,a,b);c2.globalCompositeOperation="source-over";c2.globalAlpha=self.deck}else c2.globalCompositeOperation="copy";
+    c2.drawImage(GC,0,GC.height-b,a,b,0,0,a,b);c2.globalAlpha=1;t0=performance.now()-t0;kosten+=t0;self.dauer=self.dauer*.7+t0*.3;return true};
   /* wie lange braucht der Rechner fuer ein Bild? einmal echt messen */
   self.messen=function(w,h,d){var t=performance.now();if(!self.male(w,h,d))return 0;var x=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,x);return performance.now()-t};
   /* nimmt der Browser auch der sichtbaren Flaeche den Speicher, wird sie danach neu gezeichnet */
@@ -337,7 +340,9 @@ function Szene(cv,art){if(!start())return null;if(!art)prog(0);
   self._tex();szenen.push(self);return self}
 /* Wandfarbe der Seite in Licht umrechnen (Umkehrung der Tonkurve) */
 var WS=[.2,.22,.28],WD=[.03,.04,.06];
+/* fertige Farbe der Wand, wenn das Licht erst zum Teil an ist (h 0..1) */
+function wandton(h){return h>=1?WS:WD.map(function(v){var c=v*(.36+.64*h)*1.10;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return Math.pow(Math.min(1,c),1/2.2)})}
 function wandfarbe(hex){var n=parseInt(hex.slice(1),16);WS=[n>>16&255,n>>8&255,n&255].map(function(v){return v/255});
   WD=WS.map(function(z){var a=0,b=4;for(var i=0;i<40;i++){var m=(a+b)/2,c=m*1.10;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);if(Math.pow(Math.min(1,c),1/2.2)<z)a=m;else b=m}return a})}
-window.BALicht={szene:Szene,geht:start,wandfarbe:wandfarbe,wenn:wenn,freigabe:freigabe,belegt:belegt};
+window.BALicht={szene:Szene,geht:start,wandfarbe:wandfarbe,wandton:wandton,wenn:wenn,reihum:reihum,belegt:belegt};
 })();
