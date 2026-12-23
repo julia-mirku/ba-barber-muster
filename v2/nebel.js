@@ -6,7 +6,7 @@
 var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
 var FS=[
 'precision highp float;varying vec2 v;',
-'uniform sampler2D F,B,P,M,D,T;uniform vec2 G,S,O;uniform float U,N,E,K;',
+'uniform sampler2D F,B,P,M,D,T;uniform vec2 G,S,O;uniform float U,N,E,K,L;',
 'vec3 foto(vec2 q){return texture2D(F,clamp(O+q*S,.002,.998)).rgb;}',
 'vec3 blur(vec2 q){return texture2D(B,clamp(O+q*S,.01,.99)).rgb;}',
 'void main(){',
@@ -32,11 +32,14 @@ var FS=[
 ' fog=mix(vec3(.89,.92,.935),fog,E>0.?1.:.5);',
 ' float li=clamp(n.y*.8+n.x*.3,-1.,1.);',
 ' fog+=li*(li>0.?.22:.16)*smoothstep(.02,.5,h);',
-' vec3 lens=foto(v-n*vec2(.17,.30));fog=mix(fog,mix(lens,blur(v-n*vec2(.17,.30)),.45)*.85+.10,smoothstep(.25,.95,h)*.62);',
+/* L = schwaches Geraet in Bewegung: nur die Lichtbrechung in den Perlen faellt weg */
+' if(L<.5){vec3 lens=foto(v-n*vec2(.17,.30));fog=mix(fog,mix(lens,blur(v-n*vec2(.17,.30)),.45)*.85+.10,smoothstep(.25,.95,h)*.62);}',
 ' float sp=smoothstep(.55,.9,-n.y*.75-n.x*.62)*smoothstep(.25,.6,h);fog+=sp*.5;',
 ' vec3 s=foto(v);',
 /* einzelne Perlen bleiben auf dem freien Glas stehen */
-' float keep=smoothstep(.80,.95,h)*N;',
+/* auf Haut nie: dort saehen sie wie Muttermale aus. Haut ist im weichen Bild die einzige warme Farbe */
+' float haut=smoothstep(-.02,.045,w.r-w.b);',
+' float keep=smoothstep(.80,.95,h)*N*(1.-haut);',
 ' s=mix(s,foto(v-n*vec2(.05,.07))*1.05+max(li,0.)*.25,keep*.75);',
 ' s*=1.-.16*rim;',
 ' vec3 schrift=mix(s*.42,vec3(.05,.075,.14),.5);',
@@ -45,7 +48,7 @@ var FS=[
 ' vec3 col=mix(fog,klar,see);',
 ' col+=(max(ku,0.)*.20-max(-ku,0.)*.10)*(1.-c)*(1.-letter);',
 ' vec4 d=texture2D(D,v);',
-' if(d.a>.02){vec2 k=(d.rg/d.a)*2.-1.;float a=smoothstep(.35,.7,d.a);',
+' if(d.a>.02){vec2 k=(d.rg/d.a)*2.-1.;float a=smoothstep(.35,.7,d.a)*(1.-haut);',
 '  vec3 r=blur(v-k*vec2(.16,.24))*.92;float hl=smoothstep(.45,.95,-k.x*.6-k.y*.75);',
 '  r+=hl*.5+smoothstep(.2,.9,k.y)*.22;r*=1.-.5*smoothstep(.55,1.,length(k))*smoothstep(.3,-.6,k.y);col=mix(col,r,a*(1.-t.g));}',
 ' col=clamp(col,0.,1.);gl_FragColor=vec4(col*fade,fade);}'].join('\n');
@@ -67,7 +70,7 @@ function Spiegel(cv,opt){
   function bau(){var p=z.p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var a=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-  z.u={};['F','B','P','M','D','T','G','S','O','U','N','E','K'].forEach(function(n){z.u[n]=gl.getUniformLocation(p,n)});
+  z.u={};['F','B','P','M','D','T','G','S','O','U','N','E','K','L'].forEach(function(n){z.u[n]=gl.getUniformLocation(p,n)});
   z.t={};['F','B','P','M','D','T'].forEach(function(n,i){var t=z.t[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
     var r=n==='P'?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,r);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,r);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(z.u[n],i)});gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)}
@@ -79,10 +82,13 @@ function Spiegel(cv,opt){
 }
 Spiegel.prototype={
   lade:function(n,q){this.q0[n]=q;var g=this.gl;g.activeTexture(g.TEXTURE0+'FBPMDT'.indexOf(n));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,q)},
-  foto:function(f,b,fx,fy){this.bw=f.naturalWidth;this.bh=f.naturalHeight;this.fx=fx==null?.5:fx;this.fy=fy==null?.5:fy;this.lade('F',f);this.lade('B',b);this.deck()},
-  deck:function(){if(!this.bw||!this.W)return;var g=this.gl,r=(this.W/this.H)/(this.bw/this.bh),sx=Math.min(1,r),sy=Math.min(1,1/r);g.uniform2f(this.u.S,sx,sy);g.uniform2f(this.u.O,(1-sx)*this.fx,(1-sy)*this.fy)},
+  foto:function(f,b,fx,fy){this.bw=f.naturalWidth;this.bh=f.naturalHeight;this.fx=fx==null?.5:fx;this.fy=fy==null?.5:fy;this.lade('F',f);this.lade('B',b);
+    var c=flaeche(this.hw=80,this.hh=Math.max(1,Math.round(80*b.naturalHeight/b.naturalWidth))),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,this.hw,this.hh);this.hd=x.getImageData(0,0,this.hw,this.hh).data;this.deck()},
+  /* Haut im Foto an dieser Stelle (CSS-Pixel)? */
+  haut:function(x,y){if(!this.hd||!this.dk)return false;var k=this.dk,i=Math.max(0,Math.min(this.hw-1,Math.floor((k[2]+x/this.W*k[0])*this.hw))),j=Math.max(0,Math.min(this.hh-1,Math.floor((k[3]+y/this.H*k[1])*this.hh))),q=(j*this.hw+i)*4;return this.hd[q]-this.hd[q+2]>-4},
+  deck:function(){if(!this.bw||!this.W)return;var g=this.gl,r=(this.W/this.H)/(this.bw/this.bh),sx=Math.min(1,r),sy=Math.min(1,1/r);this.dk=[sx,sy,(1-sx)*this.fx,(1-sy)*this.fy];g.uniform2f(this.u.S,sx,sy);g.uniform2f(this.u.O,(1-sx)*this.fx,(1-sy)*this.fy)},
   mass:function(){var w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||(w===this.W&&h===this.H))return false;
-    var alt=this.W;this.W=w;this.H=h;var d=Math.min(window.devicePixelRatio||1,w>1100?1.25:1.75);this.d=d;this.leicht=0;this.zahl=0;
+    var alt=this.W;this.W=w;this.H=h;var d=Math.min(window.devicePixelRatio||1,w>1100?1.25:1.75);this.d=d;this.leicht=0;this.zahl=0;this.traege=0;
     this.cv.width=Math.round(w*d);this.cv.height=Math.round(h*d);this.gl.viewport(0,0,this.cv.width,this.cv.height);
     this.k=w>700?.4:.6;this.mw=Math.ceil(w*this.k);this.mh=Math.ceil(h*this.k);this.m=new Float32Array(this.mw*this.mh);this.mb=new Uint8Array(this.mw*this.mh);this.my0=0;this.my1=this.mh;
     this.q=.6;this.dw=Math.ceil(w*this.q);this.dh=Math.ceil(h*this.q);this.db=new Uint8Array(this.dw*this.dh*4);this.dy0=this.dh;this.dy1=0;this.T.width=this.cv.width;this.T.height=this.cv.height;
@@ -100,13 +106,16 @@ Spiegel.prototype={
     for(var j=0;j<F.length;j++){var f=F[j],s=Math.max(1.8,r*k*f[1]),o=r*k*f[0],m=Math.max(1,Math.ceil(l*k/Math.max(1,s*.28))),a=1-Math.pow(1-st*f[2],.55);
       for(var i=1;i<=m;i++)this.stempel((x0+dx*i/m)*k+qx*o,(y0+dy*i/m)*k+qy*o,s,a)}},
   stempel:function(x,y,s,a){var M=this.m,w=this.mw,ya=Math.max(0,Math.ceil(y-s-.5)),yb=Math.min(this.mh-1,Math.floor(y+s-.5)),xa=Math.max(0,Math.ceil(x-s-.5)),xb=Math.min(w-1,Math.floor(x+s-.5)),q=256/(s*s);if(ya>yb||xa>xb)return;
-    if(ya<this.my0)this.my0=ya;if(yb+1>this.my1)this.my1=yb+1;
-    for(var j=ya;j<=yb;j++){var v=j+.5-y,z=j*w;for(var i=xa;i<=xb;i++){var u=i+.5-x,d=(u*u+v*v)*q|0;if(d<256)M[z+i]+=(255-M[z+i])*a*PINSEL[d]}}},
-  tropf:function(x,y,r,weit){if(this.tropfen.length<18)this.tropfen.push({x:x,y:y,r:r,v:0,y0:y,ziel:y+weit,ph:Math.random()*6,halt:Math.random()*.35,s:1})},
-  wische:function(x,y){var l=this.linie,r=this.o.hand||58;this.zuletzt=performance.now();this.weg=1;
+    var neu=0,al;if(ya<this.my0)this.my0=ya;if(yb+1>this.my1)this.my1=yb+1;
+    for(var j=ya;j<=yb;j++){var v=j+.5-y,z=j*w;for(var i=xa;i<=xb;i++){var u=i+.5-x,d=(u*u+v*v)*q|0;if(d<256){al=M[z+i];neu+=al=(255-al)*a*PINSEL[d];M[z+i]+=al}}}this.frei=(this.frei||0)+neu/255/(this.k*this.k)},
+  tropf:function(x,y,r,weit){
+    /* Tropfen halten ueber der Haut an und entstehen nie darauf */
+    for(var s=0;s<=weit+2*r;s+=6)if(this.haut(x,y+s)||this.haut(x-12,y+s)||this.haut(x+12,y+s)){weit=s-6-2*r;break}if(weit<14)return;
+    if(this.tropfen.length<18)this.tropfen.push({x:x,y:y,r:r,v:0,y0:y,ziel:y+weit,ph:Math.random()*6,halt:Math.random()*.35,s:1})},
+  wische:function(x,y){var l=this.linie,r=this.o.hand||58;if(!this.weg)this.frei=0;this.zuletzt=performance.now();this.weg=1;
     if(!l){this.strich(x,y,x,y,r,.7);this.linie=[x,y,0];this.los();return}
     var d=Math.hypot(x-l[0],y-l[1]);if(d<2)return;this.strich(l[0],l[1],x,y,r,.75);l[0]=x;l[1]=y;l[2]+=d;
-    if(l[2]>150){l[2]=0;if(y<this.H-120&&(!this.o.tropfAb||this.o.tropfAb(x,y))&&!ruhig.matches)this.tropf(x+(Math.random()-.5)*r,y+r*.55,3+Math.random()*3.4,50+Math.random()*170)}
+    if(l[2]>150){l[2]=0;if(!this.leicht&&y<this.H-120&&(!this.o.tropfAb||this.o.tropfAb(x,y))&&!ruhig.matches)this.tropf(x+(Math.random()-.5)*r,y+r*.55,3+Math.random()*3.4,50+Math.random()*170)}
     this.los()},
   ende:function(){this.linie=null},
   /* Bahn einer Hand als Punkte (Anteile), t 0..1 */
@@ -131,13 +140,14 @@ Spiegel.prototype={
         if(this.dauer>11){this.zurueck(1);this.dauer=0;this.weg=0}}else this.dauer=0}
     return an},
   zurueck:function(a){var M=this.m,B=this.basis;for(var i=0,n=M.length;i<n;i++)M[i]+=(B[i]-M[i])*a;this.my0=0;this.my1=this.mh;this.nass=1},
-  /* schwaches Geraet: gleiche Ansicht, weniger Punkte */
-  sparen:function(ms){if(this.leicht)return;this.traege=(this.traege||0)*.9+ms*.1;this.zahl=(this.zahl||0)+1;if(this.zahl>25&&this.traege>24&&this.d>1&&!this.linie){this.leicht=1;this.cv.width=this.W;this.cv.height=this.H;this.gl.viewport(0,0,this.W,this.H)}},
+  /* Sehr traege (unter 20 Bilder je Sekunde): nur Nebel und Tropfen werden einfacher, die Flaeche behaelt alle Punkte, Schrift und Foto bleiben scharf. 30 Bilder (Stromsparen am iPhone) zaehlen nicht als traege. Sobald nichts mehr laeuft, kommt das volle Bild zurueck */
+  sparen:function(ms){if(this.leicht)return;this.traege=(this.traege||0)*.9+ms*.1;this.zahl=(this.zahl||0)+1;if(this.zahl>25&&this.traege>50)this.leicht=1},
+  voll1:function(){if(this.leicht){this.leicht=0;this.male()}this.zahl=0;this.traege=0},
   male:function(){if(this.tot||!this.bw||!this.W)return;var g=this.gl;
     if(this.my1>this.my0){var w=this.mw,a=this.my0*w,e=this.my1*w,M=this.m,b=this.mb;for(var i=a;i<e;i++)b[i]=M[i]+.5;
       g.activeTexture(g.TEXTURE3);g.texSubImage2D(g.TEXTURE_2D,0,0,this.my0,w,this.my1-this.my0,g.LUMINANCE,g.UNSIGNED_BYTE,b.subarray(a,e));this.my0=this.mh;this.my1=0}
     if(this.tropfen.length||this.hatte)this.perlen();
-    g.uniform1f(this.u.U,this.U*this.U*(3-2*this.U));g.drawArrays(g.TRIANGLES,0,3)},
+    g.uniform1f(this.u.L,this.leicht?1:0);g.uniform1f(this.u.U,this.U*this.U*(3-2*this.U));g.drawArrays(g.TRIANGLES,0,3)},
   /* laufende Tropfen als kleine Normalenkarte (vormultipliziert) */
   perlen:function(){var g=this.gl,q=this.q,w=this.dw,h=this.dh,b=this.db,o0=this.dy0,o1=this.dy1,n0=h,n1=0;if(o1>o0)b.fill(0,o0*w*4,o1*w*4);
     for(var n=0;n<this.tropfen.length;n++){var t=this.tropfen[n],r=t.r*(.6+.4*t.s)*1.25*q,ry=r*(1+Math.min(.5,t.v/420))*1.1,A=Math.min(1,t.s*1.6),x=t.x*q,y=t.y*q;
@@ -148,11 +158,11 @@ Spiegel.prototype={
     this.dy0=n0;this.dy1=n1;this.hatte=this.tropfen.length},
   los:function(){if(this.lauf||this.tot||!this.gl)return;var z=this,alt=0;this.lauf=1;
     requestAnimationFrame(function f(t){if(!z.sicht||document.hidden){z.lauf=0;return}
-      var dt=alt?Math.min(.05,(t-alt)/1000):.016;if(alt)z.sparen(Math.min(80,t-alt));alt=t;
+      var dt=alt?Math.min(.05,(t-alt)/1000):.016;;var ms=alt?t-alt:0;alt=t;
       /* wartet der Nebel nur, wird nicht gemalt */
       var ruht=z.weg&&!z.film&&!z.tropfen.length&&z.U===z.uz&&t-z.zuletzt>120&&z.gemalt;z.nass=0;
-      var an=z.schritt(dt,t);if(!ruht||z.nass||z.tropfen.length){z.male();z.gemalt=1}
-      if(an)requestAnimationFrame(f);else{z.lauf=0}})}
+      var an=z.schritt(dt,t);if(!ruht||z.nass||z.tropfen.length){if(ms)z.sparen(Math.min(80,ms));z.male();z.gemalt=1}else z.voll1();
+      if(an)requestAnimationFrame(f);else{z.voll1();z.lauf=0}})}
 };
 window.BASpiegel={neu:function(c,o){try{var s=new Spiegel(c,o);return s.gl?s:null}catch(e){if(window.console)console.warn(e);return null}},bild:bild,ruhig:ruhig};
 })();

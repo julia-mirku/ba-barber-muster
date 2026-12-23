@@ -20,12 +20,13 @@ function bahnen(){return schmal.matches?
   [[-.10,.70],[.25,.585],[.65,.56],[1.10,.60],[1.12,.72],[.70,.70],[.30,.74],[-.10,.84],[.10,.88],[.55,.82],[1.10,.84],[.9,.76],[.3,.79]]:
   [[.56,.96],[.57,.62],[.66,.36],[.80,.22],[1.08,.18],[1.10,.36],[.90,.42],[.72,.58],[.66,.92],[.80,.92],[.86,.66],[1.10,.58],[1.10,.86],[.92,.90],[.80,.78],[.80,.58],[.98,.50],[1.10,.50]]}
 function radius(){return schmal.matches?g1.H*.088:g1.H*.17}
-/* Breit: freie Flaeche wie ein Spiegel mit runder Ecke und weichem Rand. Sie beginnt vor der Stirn, das Gesicht bleibt ganz */
-function form1(){if(schmal.matches)return;var W=g1.W,H=g1.H,r=(W/H)/(3040/1390),sx=Math.min(1,r),stirn=(.632-(1-sx))/sx*W,t=0,R=held.getBoundingClientRect().left;
-  alle('h1 span').forEach(function(e){t=Math.max(t,e.getBoundingClientRect().right-R)});
-  var weich=Math.max(80,Math.min(150,W*.085)),x0=Math.max(stirn-14,t+16)-weich*.5,y0=H*.17,y1=H-Math.min(84,H*.12),e=Math.min(H*.36,W*.22),u=Math.min(H*.16,120);
-  g1.formen(function(x,y){var ro=y<y0+e?e:y>y1-u?u:0,cx=x0+(ro||1),dx=Math.max(0,cx-x),dy=y<y0+e?y0+e-y:y>y1-u?y-(y1-u):0,d=ro?(x<cx?Math.sqrt(dx*dx+dy*dy):dy)-ro:x0-x,q=Math.max(0,Math.min(1,.5-d/weich));return q*q*(3-2*q)})}
-function grund(){if(schmal.matches)g1.bahn(bahnen(),0,1,radius());else{form1();g1.kappe(1)}g1.merke()}
+/* Von selbst wird nur die Frisur frei, mit weichem Rand. Decke, Regal und Wand bleiben beschlagen: das ist zum Wischen da. Masse in Anteilen des Fotos */
+function form1(){var s=schmal.matches,k=g1.dk,W=g1.W,H=g1.H,F=s?[.45,.82,.45,.185]:[.785,.74,.178,.375];
+  var cx=(F[0]-k[2])/k[0]*W,cy=(F[1]-k[3])/k[1]*H,rx=F[2]/k[0]*W,ry=F[3]/k[1]*H,weich=s?44:Math.max(56,Math.min(96,W*.055)),y1=H-Math.min(84,H*.12),R=held.getBoundingClientRect().left,t=0;
+  if(!s)alle('h1 span').forEach(function(e){t=Math.max(t,e.getBoundingClientRect().right-R)});
+  function sanft(q){q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)}
+  g1.formen(function(x,y){var u=(x-cx)/rx,v=Math.min(0,y-cy)/ry,l=Math.sqrt(u*u+v*v),d=(l-1)*Math.min(rx,ry);return sanft(.5-d/weich)*(s?1:sanft((x-t-6)/60)*sanft(.5-(y-y1)/weich))})}
+function grund(){g1.bahn(bahnen(),0,1,radius());form1();g1.kappe(1);g1.merke()}
 function passt(){var h=$('h1');h.style.fontSize='';var c=getComputedStyle(held),p=held.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=Math.max.apply(0,alle('h1 span').map(function(e){return e.offsetWidth}));if(b>p+1)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*p/b*10)/10+'px'}
 function text1(){passt();var r=held.getBoundingClientRect();g1.linien=[];
   g1.schrift(function(x,d){if(!schmal.matches)schutz(x,kopf,r,-14,d);alle('h1 span').forEach(function(e){g1.linien.push(zeile(x,e,r))});schutz(x,$('.fakten'),r,10,d);alle('h1 span').forEach(function(e){schutz(x,e,r,4,d,'#00f')});if(schmal.matches)schutz(x,$('.held .tun'),r,8,d)})}
@@ -39,7 +40,7 @@ function start1(){if(!g1)return;
     if(ruhig.matches){grund();g1.male();held.classList.add('an');return}
     form1();g1.male();held.classList.add('an');
     var t=-.15,alt=0;g1.film=function(dt){t+=dt/1.9;if(t<=0)return true;var e=Math.min(1,t);e=e*e*(3-2*e);if(e>alt){g1.bahn(p,alt,e,r);g1.kappe(Math.max(0,(e-.55)/.45));alt=e}
-      if(t>=1){g1.merke();(schmal.matches?[[.8,.6],[.9,.68]]:[[.76,.5],[.86,.62],[.93,.42]]).forEach(function(q){g1.tropf(q[0]*g1.W,q[1]*g1.H,3+Math.random()*2.500,60+Math.random()*90)});return false}return true};
+      if(t>=1){g1.merke();(schmal.matches?[[.62,.66],[.46,.64]]:[[.76,.47],[.86,.53]]).forEach(function(q){g1.tropf(q[0]*g1.W,q[1]*g1.H,3+Math.random()*2.500,60+Math.random()*90)});return false}return true};
     g1.los();
     var zeit=0;new ResizeObserver(function(){clearTimeout(zeit);zeit=setTimeout(function(){
       function neu(){held.classList.remove('gewischt');g1.film=null;text1();g1.leer();grund();g1.male()}
@@ -50,7 +51,8 @@ function start1(){if(!g1)return;
 function wischbar(el,s,klasse){var r=null;function neu(){r=el.getBoundingClientRect()}
   addEventListener('scroll',function(){r=null},{passive:true});addEventListener('resize',function(){r=null});
   function zieh(e){if(!s.bw||s.film)return;if(!r)neu();s.wische(e.clientX-r.left,e.clientY-r.top);
-    if(klasse&&s.linie&&s.linie[2]>60)el.classList.add(klasse)}
+    /* der Hinweis geht, sobald wirklich Nebel weggewischt ist */
+    if(klasse&&s.frei>7000)el.classList.add(klasse)}
   el.addEventListener('pointermove',zieh,{passive:true});el.addEventListener('pointerdown',function(e){s.ende();zieh(e)},{passive:true});
   ['pointerleave','pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){s.ende()})})}
 if(g1){wischbar(held,g1,'gewischt');start1()}
