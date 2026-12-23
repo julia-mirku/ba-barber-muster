@@ -33,7 +33,7 @@ h1{font-size:clamp(96px,10.4vw,156px);letter-spacing:-.04em;line-height:.9;margi
 .held-u{position:relative;z-index:2;justify-self:start}
 .heute{display:flex;gap:26px;margin-top:18px;font-size:17px;color:var(--leise)}
 .heute a{text-decoration:none;color:var(--tinte);font-weight:600;display:inline-flex;align-items:center;gap:10px}
-.heute i{width:9px;height:9px;border-radius:50%;background:#2f7d4f}.heute .zu i{background:#8c4a3a}
+.heute i{width:9px;height:9px;border-radius:50%;background:#8b929c}.heute .offen i{background:#2f7d4f}.heute .zu i{background:#8c4a3a}
 .spiegel{--k:min(720px,calc(100svh - 58px),54vw);position:absolute;width:var(--k);height:var(--k);left:calc(50% - 130px);top:max(-14px,calc((100% - var(--k))/2 - 10px))}
 .spiegel canvas,.spiegel>img{position:absolute;left:-15%;top:-15%;width:130%;height:130%;max-width:none}
 .spiegel canvas{opacity:0;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}

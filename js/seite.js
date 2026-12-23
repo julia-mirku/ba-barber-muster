@@ -28,7 +28,7 @@ function stand(){var z=zh(),j=new Date(z.year,z.month-1,z.day),d=j.getDay(),u=z.
   else if(u<o[1]){t="Jetzt geöffnet bis "+zwei(o[1]);offen=true}
   else t="Geschlossen, "+naechster();
   var neu=+j+t;if(neu===alt)return;alt=neu;
-  var h=document.getElementById("heute");h.textContent=t;h.parentNode.classList.toggle("zu",!offen&&!/^Heute ab/.test(t));document.getElementById("stand2").textContent=t;
+  var h=document.getElementById("heute");h.textContent=t;h.parentNode.classList.toggle("offen",offen);h.parentNode.classList.toggle("zu",!offen&&!/^Heute ab/.test(t));document.getElementById("stand2").textContent=t;
   for(var n=0;n<7;n++){var x=plus(j,n),w=x.getDay(),b=art(x),/* Die Wabe zeigt immer die ueblichen Zeiten; an einem Feiertag der naechsten 7 Tage steht er mit Datum dabei */
     p=!w?["geschlossen","",""]:b?[zwei(H[w][0])+"–"+zwei(H[w][1]),n?"am "+("0"+x.getDate()).slice(-2)+"."+("0"+(x.getMonth()+1)).slice(-2)+".":"heute",b===2?"auf Anfrage":"geschlossen"]:[zwei(H[w][0]),"bis "+zwei(H[w][1]),""];
     document.querySelectorAll('.wabe[data-d="'+w+'"]').forEach(function(g){g.querySelector(".z1").textContent=p[0];g.querySelector(".z2").textContent=p[1];g.querySelector(".z3").textContent=p[2];g.classList.toggle("fest",!!p[2]);g.classList.toggle("an",!n)})}}

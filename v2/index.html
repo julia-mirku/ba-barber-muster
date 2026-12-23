@@ -127,12 +127,12 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
  .liste{margin:16px 0 0}.liste h3{margin-left:12px}.pz{padding:5px 12px;min-height:52px;gap:9px}.pz b,.pz em{font-size:19px}.pz span{line-height:1.15}.pz small{font-size:15.5px;display:block}
  .dazu{grid-template-columns:1fr;justify-content:start;margin-top:34px}
  #bilder,#bewertungen{padding-top:66px}#kontakt{padding-top:66px;padding-bottom:50px}.reihe{gap:14px}
- .fotos{margin-right:calc(var(--band) - var(--rand))}.fotos li{flex-basis:72%}.stimmen li{flex-basis:100%}.pfeil{width:48px;height:48px}
+ .fotos{margin-right:calc(var(--band) - var(--rand))}.fotos li{flex-basis:72%}.fotos::after{content:"";flex:0 0 calc(28% - 14px)}.stimmen li{flex-basis:100%}.pfeil{width:48px;height:48px}
  .links{display:flex;flex-wrap:wrap}.links .knopf{padding:0 18px;font-size:17px}#kontakt .tun{flex-wrap:wrap}
  .uhr{padding:20px 22px;gap:14px;flex-direction:column;align-items:flex-start}.uhr svg{height:64px}.uhr p{font-size:17px}.zeiten li{font-size:18px;padding:10px 12px}.zeiten{margin:14px 0 0}
  footer{flex-direction:column;padding-bottom:30px}footer p br{display:inline}}
 @media(min-width:901px){footer p br{display:none}}
-@media(min-width:600px) and (max-width:900px){:root{--rand:40px}h1{font-size:62px}.held{height:max(800px,142vw)}.fakten{flex-direction:row}.fotos li{flex-basis:42%}.stimmen li{flex-basis:calc((100% - 14px)/2)}.rahmen{height:560px;max-width:520px}.wand .knopf{max-width:530px}.pz small{display:inline}.uhr{flex-direction:row;align-items:center}}
+@media(min-width:600px) and (max-width:900px){:root{--rand:40px}h1{font-size:62px}.held{height:max(800px,142vw)}.fakten{flex-direction:row}.fotos li{flex-basis:42%}.fotos::after{flex-basis:calc(16% - 28px)}.stimmen li{flex-basis:calc((100% - 14px)/2)}.rahmen{height:560px;max-width:520px}.wand .knopf{max-width:530px}.pz small{display:inline}.uhr{flex-direction:row;align-items:center}}
 @media(max-width:380px){.zeiten li{font-size:16.5px;gap:8px}.tun .knopf,.links .knopf{padding:0 14px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.glanz{display:none}}
 /* 23.12. v4: Preise mit dem Spiegel immer im Blick, Telefon quer, Zeilenenden */
@@ -217,8 +217,8 @@ footer i{font-style:normal}footer b{font-weight:600;white-space:nowrap}
 </div>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200&nbsp;Gossau&nbsp;SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
-<script src="nebel.js?v=4"></script>
-<script src="seite.js?v=4"></script>
+<script src="nebel.js?v=5"></script>
+<script src="seite.js?v=5"></script>
 <script>/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
    Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
