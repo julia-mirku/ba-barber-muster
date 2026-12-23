@@ -107,6 +107,8 @@ section{position:relative;padding:0 var(--rand)}
 .decke{aspect-ratio:1100/577;background:url(img/decke_uhr.webp) center/100% 100%;margin:0 -34px -58px}.uhr{position:relative;background:#0c0f16;border-radius:22px;padding:24px 30px 20px;color:#fff;box-shadow:0 0 0 1px #2b3140,0 24px 40px rgba(20,27,43,.32);display:flex;align-items:center;gap:30px}
 .uhr svg{height:78px;width:auto;flex:none;overflow:visible}.uhr svg [fill="#f4f7ff"]{stroke:rgba(206,220,255,.11);stroke-width:7;stroke-linejoin:round;paint-order:stroke}
 .uhr p{font-weight:650;font-size:19px;line-height:1.35}.uhr small{display:block;font-size:16px;color:#b6c0d3;font-weight:550}
+/* Status in einer Zeile; reicht der Platz neben den Ziffern nicht, steht er darunter */
+@media(min-width:961px){.uhr{flex-wrap:wrap;gap:10px 22px;padding:24px 26px 20px}.uhr p{font-size:18px}}
 .zeiten{margin-top:18px}.zeiten li{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;padding:10px 16px;border-radius:12px;font-size:20px;font-weight:600}.zeiten li.an{background:rgba(255,255,255,.5);font-weight:750}.zeiten li.feier,.zeiten li[hidden]{display:none}.zeiten li.feier.an{display:flex}
 
 footer{position:relative;padding:20px var(--rand) calc(var(--band) + 24px);display:flex;justify-content:space-between;gap:8px 30px;font-size:16px;font-weight:600;color:var(--leise)}
@@ -149,8 +151,9 @@ footer i{font-style:normal}footer b{font-weight:600;white-space:nowrap}
 @media(max-width:900px){footer p>i{display:none}}
 @media(max-width:699px){
  .pz i{display:none}.pz em{margin-left:auto}
- .wand{position:sticky;top:69px;z-index:5;margin:-8px calc(0px - var(--rand)) 0;padding:8px var(--rand) 14px}.wand.klebt{background:#acbac6;box-shadow:0 10px 18px -6px rgba(20,27,43,.28)}
  .rahmen{height:clamp(190px,32svh,330px);max-width:none}.wand .knopf{margin-top:12px;min-height:50px;max-width:none}.betrag{font-size:42px}.liste{margin-top:8px}}
+/* Telefon: der Spiegel steht zwischen den beiden Listen, so ist er bei jeder Zeile in der Naehe und deckt keine zu */
+@media(max-width:559px),(max-width:699px) and (min-height:501px){.liste{display:contents}.wand{order:1;margin-top:22px}.liste h3~h3,.liste h3~h3+ul{order:2}.liste ul+h3{margin-top:28px}}
 @media(max-width:400px){.wand .knopf{font-size:17px;padding:0 8px}footer .p2{display:none}footer b{display:block}.dazu b{font-size:19px}}
 @media(min-width:700px) and (max-width:960px){.pr{display:grid;grid-template-columns:minmax(0,1fr) min(43%,340px);gap:0 30px;align-items:stretch}.liste{order:0;margin:0}.liste h3{margin-left:12px}.wand{order:1}.rahmen{flex:1;height:auto;min-height:300px;max-width:none}.wand .knopf{max-width:none;padding:0 12px;font-size:17px}.pz small{display:block}.pz b,.pz em{font-size:19px}}
 @media(min-width:560px) and (max-width:960px) and (max-height:500px){:root{--rand:40px}
@@ -159,7 +162,7 @@ footer i{font-style:normal}footer b{font-weight:600;white-space:nowrap}
  h1{font-size:clamp(30px,10.2svh,44px);line-height:1.03}.fakten{flex-direction:column;gap:2px;margin-top:9px;font-size:16px}.tun{margin-top:11px}.tun .knopf{min-height:46px;padding:0 18px;font-size:17px}
  .held>.hinweis{left:auto;right:var(--rand);transform:none;bottom:14px;font-size:15px}
  .held.ohne .ersatz{-webkit-mask:linear-gradient(90deg,transparent 42%,#000 66%);mask:linear-gradient(90deg,transparent 42%,#000 66%)}
- .pr{display:grid;grid-template-columns:minmax(0,1fr) min(44%,340px);gap:0 26px;align-items:start}.liste{order:0;margin:0}.wand{order:1;position:sticky;top:74px;margin:0;padding:0}.wand.klebt{background:none;box-shadow:none}.rahmen{flex:none;height:calc(100svh - 160px);min-height:170px;max-width:none}.wand .knopf{margin-top:14px;max-width:none;min-height:48px;padding:0 12px;font-size:17px}.pz small{display:block}}
+ .pr{display:grid;grid-template-columns:minmax(0,1fr) min(44%,340px);gap:0 26px;align-items:start}.liste{order:0;margin:0}.wand{order:1;position:sticky;top:74px;margin:0;padding:0}.rahmen{flex:none;height:calc(100svh - 160px);min-height:170px;max-width:none}.wand .knopf{margin-top:14px;max-width:none;min-height:48px;padding:0 12px;font-size:17px}.pz small{display:block}}
 </style>
 <style>.wahl12{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;gap:4px;padding:5px;border-radius:9px;background:#20222e;box-shadow:0 4px 16px rgba(32,34,46,.3);transition:transform .2s}.wahl12[hidden]{display:none}
 .wahl12 a{width:44px;height:40px;border-radius:6px;display:grid;place-items:center;color:#edf0f2;font:600 16px/1 Arial,sans-serif;text-decoration:none}.wahl12 a:hover{background:rgba(237,240,242,.16)}.wahl12 a:focus-visible{outline:2px solid #edf0f2;outline-offset:-4px}.wahl12 a[aria-current]{background:#edf0f2;color:#20222e}@media print{.wahl12{display:none}}</style>
@@ -218,7 +221,7 @@ footer i{font-style:normal}footer b{font-weight:600;white-space:nowrap}
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200&nbsp;Gossau&nbsp;SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
 <script src="nebel.js?v=5"></script>
-<script src="seite.js?v=5"></script>
+<script src="seite.js?v=6"></script>
 <script>/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
    Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.

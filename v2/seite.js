@@ -80,12 +80,14 @@ function zeig(b){wahl=b;alle('.pz').forEach(function(q){q.setAttribute('aria-pre
   if(ruhig.matches||!g2.sicht||document.hidden){g2.voll=null;g2.U=g2.uz=1;um();g2.male()}
   else{g2.voll=um;g2.uz=1;if(g2.U===1){g2.voll=null;um()}g2.los()}
   hol(n).then(function(q){p=q;klar()},function(){})}
-alle('.pz').forEach(function(b){b.addEventListener('click',function(){if(b!==wahl||zeigt!==b)zeig(b)});b.addEventListener('pointerenter',function(){hol(b.dataset.b).catch(function(){})})});
+/* Telefon: ist der Spiegel beim Antippen einer Zeile zu mehr als einem Drittel aus dem Bild, rollt die Seite gerade so weit, dass er ganz zu sehen ist. Die Zeile bleibt im Bild */
+var hoch=matchMedia('(max-width:559px),(max-width:699px) and (min-height:501px)');
+function her(b){if(!hoch.matches)return;var r=box.getBoundingClientRect(),z=b.getBoundingClientRect(),o=kopf.getBoundingClientRect().bottom+14,u=innerHeight-14,d=0;
+  if(Math.max(0,o-r.top)+Math.max(0,r.bottom-u)<r.height/3)return;
+  d=r.top<o?Math.max(r.top-o,Math.min(0,z.bottom-u)):Math.min(r.bottom-u,Math.max(0,z.top-o));if(d)scrollBy(0,d)}
+alle('.pz').forEach(function(b){b.addEventListener('click',function(){if(b!==wahl||zeigt!==b)zeig(b);her(b)});b.addEventListener('pointerenter',function(){hol(b.dataset.b).catch(function(){})})});
 addEventListener('online',function(){if(g2&&zeigt!==wahl)zeig(wahl)});
 document.fonts.ready.then(wort);new ResizeObserver(function(){wort()}).observe($('.wand'));
-/* Telefon: der Spiegel bleibt beim Rollen durch die Preise oben stehen */
-(function(){var i=document.createElement('i');i.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px';$('.pr').insertBefore(i,$('.pr').firstChild);if(!('IntersectionObserver'in window))return;
-  new IntersectionObserver(function(e){var a=!e[0].isIntersecting&&e[0].boundingClientRect.top<120;$('.wand').classList.toggle('klebt',a)},{rootMargin:'-70px 0px 0px 0px'}).observe(i)})();
 wahl=zeigt=$('.pz');
 if(g2){wischbar(box,g2);
   bereit=function(){var w0=wahl;bereit.war=0;Promise.all([hol(w0.dataset.b),BA.bild('img/perlen.webp'),document.fonts.load('800 60px Urb')]).then(function(p){
@@ -129,7 +131,7 @@ function stand(){var t={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zuri
   else if(h&&n<h[0])s='Öffnet heute um '+uhr(h[0]);
   else{s='Jetzt geschlossen';for(var i=1;i<9;i++){var q=tag(u+i*864e5);if(!q)continue;var wann=i===1?'morgen':TAGE[new Date(u+i*864e5).getUTCDay()];s=q==='anfrage'?'Geschlossen, '+wann+' Zeiten auf Anfrage':'Öffnet '+wann+' um '+uhr(q[0]);break}}
   var e=$('#stand');$('span',e).textContent=s;e.classList.toggle('offen',!!auf);
-  $('#uhrtext span').textContent=s;$('#uhrtext small').textContent=TAGE[wt]+', '+('0'+t.day).slice(-2)+'.'+('0'+t.month).slice(-2)+'.'+t.year;ziffern(t.hour,t.minute);
+  $('#uhrtext span').textContent=s.replace(/ /g,'\u00a0').replace(',\u00a0',', ');$('#uhrtext small').textContent=TAGE[wt]+', '+('0'+t.day).slice(-2)+'.'+('0'+t.month).slice(-2)+'.'+t.year;ziffern(t.hour,t.minute);
   var an=h==='anfrage',fe=!h&&wt,k=t.day+'.'+t.month;
   /* Festtage stehen vom 1.12. bis 2.1. in der Tabelle */
   alle('.zeiten li').forEach(function(l){if(l.dataset.f){var T=l.dataset.f.split(' ').map(function(x){x=x.split('.');return Date.UTC(t.year+(t.month===12&&x[1]==='1'?1:t.month===1&&x[1]==='12'?-1:0),x[1]-1,x[0])}).filter(function(x){return new Date(x).getUTCDay()});l.hidden=!(t.month===12||(t.month===1&&t.day<3))||!T.length||T[T.length-1]<u;
