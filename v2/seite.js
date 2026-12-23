@@ -15,27 +15,37 @@ function schutz(x,e,r,p,d,f){f=f||'#0f0';var b=e.getBoundingClientRect(),W=6000;
 
 /* ---------- Erster Spiegel ---------- */
 var held=$('.held'),g1=BA.neu($('#glas'),{tropfAb:function(x,y){return schmal.matches?y>g1.H*.5:x>g1.W*.5},auslauf:110,hand:62,verloren:function(){held.classList.remove('an')},wieder:function(){held.classList.add('an')}});
-var schmal=matchMedia('(max-width:900px)');
+var schmal=matchMedia('(max-width:559px),(max-width:900px) and (min-height:501px),(min-width:901px) and (max-aspect-ratio:1/1)');
 function bahnen(){return schmal.matches?
   [[-.10,.70],[.25,.585],[.65,.56],[1.10,.60],[1.12,.72],[.70,.70],[.30,.74],[-.10,.84],[.10,.88],[.55,.82],[1.10,.84],[.9,.76],[.3,.79]]:
-  [[.675,.93],[.685,.62],[.75,.38],[.88,.24],[1.08,.22],[1.10,.42],[.93,.47],[.81,.66],[.775,.95],[.90,.92],[.95,.72],[1.10,.66],[1.10,.86],[.90,.90],[.80,.80],[.83,.60],[.98,.54],[1.10,.52]]}
-function radius(){return schmal.matches?g1.H*.088:g1.H*.15}
+  [[.56,.96],[.57,.62],[.66,.36],[.80,.22],[1.08,.18],[1.10,.36],[.90,.42],[.72,.58],[.66,.92],[.80,.92],[.86,.66],[1.10,.58],[1.10,.86],[.92,.90],[.80,.78],[.80,.58],[.98,.50],[1.10,.50]]}
+function radius(){return schmal.matches?g1.H*.088:g1.H*.17}
+/* Breit: freie Flaeche wie ein Spiegel mit runder Ecke und weichem Rand. Sie beginnt vor der Stirn, das Gesicht bleibt ganz */
+function form1(){if(schmal.matches)return;var W=g1.W,H=g1.H,r=(W/H)/(3040/1390),sx=Math.min(1,r),stirn=(.632-(1-sx))/sx*W,t=0,R=held.getBoundingClientRect().left;
+  alle('h1 span').forEach(function(e){t=Math.max(t,e.getBoundingClientRect().right-R)});
+  var weich=Math.max(80,Math.min(150,W*.085)),x0=Math.max(stirn-14,t+16)-weich*.5,y0=H*.17,y1=H-Math.min(84,H*.12),e=Math.min(H*.36,W*.22),u=Math.min(H*.16,120);
+  g1.formen(function(x,y){var ro=y<y0+e?e:y>y1-u?u:0,cx=x0+(ro||1),dx=Math.max(0,cx-x),dy=y<y0+e?y0+e-y:y>y1-u?y-(y1-u):0,d=ro?(x<cx?Math.sqrt(dx*dx+dy*dy):dy)-ro:x0-x,q=Math.max(0,Math.min(1,.5-d/weich));return q*q*(3-2*q)})}
+function grund(){if(schmal.matches)g1.bahn(bahnen(),0,1,radius());else{form1();g1.kappe(1)}g1.merke()}
 function passt(){var h=$('h1');h.style.fontSize='';var c=getComputedStyle(held),p=held.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=Math.max.apply(0,alle('h1 span').map(function(e){return e.offsetWidth}));if(b>p+1)h.style.fontSize=Math.floor(parseFloat(getComputedStyle(h).fontSize)*p/b*10)/10+'px'}
 function text1(){passt();var r=held.getBoundingClientRect();g1.linien=[];
   g1.schrift(function(x,d){if(!schmal.matches)schutz(x,kopf,r,-14,d);alle('h1 span').forEach(function(e){g1.linien.push(zeile(x,e,r))});schutz(x,$('.fakten'),r,10,d);alle('h1 span').forEach(function(e){schutz(x,e,r,4,d,'#00f')});if(schmal.matches)schutz(x,$('.held .tun'),r,8,d)})}
 function start1(){if(!g1)return;
   var n=schmal.matches?'hoch':'breit';
-  Promise.all([BA.bild('img/salon_'+n+'.webp'),BA.bild('img/salon_'+n+'_b.webp'),BA.bild('img/perlen.webp'),document.fonts.load('800 60px Urb')]).then(function(b){
-    g1.mass();g1.foto(b[0],b[1],schmal.matches?.5:1,schmal.matches?1:.2);g1.lade('P',b[2]);text1();
+  function paar(n){return Promise.all([BA.bild('img/salon_'+n+'.webp'),BA.bild('img/salon_'+n+'_b.webp')])}
+  function foto(q){g1.foto(q[0],q[1],n==='hoch'?.5:1,n==='hoch'?1:.5)}
+  Promise.all([paar(n),BA.bild('img/perlen.webp'),document.fonts.load('800 60px Urb')]).then(function(b){
+    g1.mass();foto(b[0]);g1.lade('P',b[1]);text1();
     var p=bahnen(),r=radius();
-    if(ruhig.matches){g1.bahn(p,0,1,r);g1.merke();g1.male();held.classList.add('an');return}
-    g1.male();held.classList.add('an');
-    var t=-.15,alt=0;g1.film=function(dt){t+=dt/1.9;if(t<=0)return true;var e=Math.min(1,t);e=e*e*(3-2*e);if(e>alt){g1.bahn(p,alt,e,r);alt=e}
+    if(ruhig.matches){grund();g1.male();held.classList.add('an');return}
+    form1();g1.male();held.classList.add('an');
+    var t=-.15,alt=0;g1.film=function(dt){t+=dt/1.9;if(t<=0)return true;var e=Math.min(1,t);e=e*e*(3-2*e);if(e>alt){g1.bahn(p,alt,e,r);g1.kappe(Math.max(0,(e-.55)/.45));alt=e}
       if(t>=1){g1.merke();(schmal.matches?[[.8,.6],[.9,.68]]:[[.76,.5],[.86,.62],[.93,.42]]).forEach(function(q){g1.tropf(q[0]*g1.W,q[1]*g1.H,3+Math.random()*2.500,60+Math.random()*90)});return false}return true};
     g1.los();
     var zeit=0;new ResizeObserver(function(){clearTimeout(zeit);zeit=setTimeout(function(){
-      if(($('#glas').dataset.n||n)!==(schmal.matches?'hoch':'breit')){location.reload();return}
-      if(g1.mass()){held.classList.remove('gewischt');g1.film=null;text1();g1.bahn(bahnen(),0,1,radius());g1.merke();g1.male()}},80)}).observe(held);
+      function neu(){held.classList.remove('gewischt');g1.film=null;text1();g1.leer();grund();g1.male()}
+      if(g1.mass())neu();
+      /* Telefon gedreht: das andere Foto holen, ohne die Seite neu zu laden */
+      var a=schmal.matches?'hoch':'breit';if(a!==n){n=a;paar(a).then(function(q){if(a!==n)return;foto(q);neu()}).catch(function(){})}},80)}).observe(held);
   }).catch(function(e){if(window.console)console.warn('Spiegel ohne Nebel',e)})}
 function wischbar(el,s,klasse){var r=null;function neu(){r=el.getBoundingClientRect()}
   addEventListener('scroll',function(){r=null},{passive:true});addEventListener('resize',function(){r=null});
@@ -49,26 +59,38 @@ else{held.classList.add('ohne');var er=$('.held .ersatz');er.parentNode.querySel
 /* ---------- Preisspiegel: beschlaegt, zeigt danach das naechste Bild ---------- */
 var box=$('#spiegel2'),g2=BA.neu($('canvas',box),{hand:44,zu:1,verloren:function(){box.classList.remove('an')},wieder:function(){box.classList.add('an')}}),B={},wahl=null;
 var LAGE={g6:[.5,.55],g4:[.5,.6],g1:[.5,.3],stuhl:[.5,.75],stuhl_spiegel:[.5,.7],s2:[.5,.85],platz:[.5,.5],decke:[.5,.4]};
-function hol(n){return B[n]||(B[n]=Promise.all([BA.bild('img/s_'+n+'.webp'),BA.bild('img/s_'+n+'_b.webp')]))}
+function hol(n){return B[n]||(B[n]=Promise.all([BA.bild('img/s_'+n+'.webp'),BA.bild('img/s_'+n+'_b.webp')]).catch(function(e){delete B[n];throw e}))}
 function preis(b){return(b.dataset.je?'je ':'')+'CHF '+b.dataset.p}
-function text2(){var r=box.getBoundingClientRect();g2.schrift(function(x){zeile(x,$('#betrag'),r)})}
+function text2(){var r=box.getBoundingClientRect();g2.schrift(function(x,d){zeile(x,$('#betrag'),r);schutz(x,$('#betrag'),r,2,d,'#0ff')})}
 function frei2(){g2.leer();g2.tropfen=[];g2.bahn([[-.05,.10],[1.05,.08],[1.05,.28],[-.05,.32],[-.05,.48],[1.05,.44],[1.05,.60],[.8,.655],[.55,.64],[.3,.67],[.12,.655],[-.05,.69]],0,1,g2.H*.15);g2.merke();g2.weg=0}
+/* Knopf: mit Namen, wenn er hineinpasst */
+function wort(){var a=$('#wa2'),k=document.createRange();a.textContent=wahl.dataset.n+' per WhatsApp anfragen';k.selectNodeContents(a);if(wahl.dataset.n.length>19||k.getBoundingClientRect().width>a.clientWidth-14)a.textContent='Per WhatsApp anfragen'}
+var zeigt=null,dran=0,bereit=null;
 function zeig(b){wahl=b;alle('.pz').forEach(function(q){q.setAttribute('aria-pressed',q===b)});
   var t=b.dataset.je?'Grüezi, ich interessiere mich für '+b.dataset.n+'.':'Grüezi, ich möchte gerne einen Termin: '+b.dataset.n+'.';
-  $('#wa2').href='https://wa.me/41786796747?text='+encodeURIComponent(t);$('#wa2').textContent=b.dataset.n.length>19?'Per WhatsApp anfragen':b.dataset.n+' per WhatsApp anfragen';
+  $('#wa2').href='https://wa.me/41786796747?text='+encodeURIComponent(t);wort();
   $('.betrag .sr').textContent=b.dataset.n+' ';
-  if(!g2||!box.classList.contains('an')){$('#betrag').textContent=preis(b);if(!g2)$('img',box).src='img/s_'+b.dataset.b+'.webp';return}
-  hol(b.dataset.b).then(function(p){if(wahl!==b)return;function um(){$('#betrag').textContent=preis(b);g2.foto(p[0],p[1],LAGE[b.dataset.b][0],LAGE[b.dataset.b][1]);text2();frei2();g2.uz=0}
-    if(ruhig.matches){um();g2.U=0;g2.male();return}
-    g2.voll=um;g2.uz=1;if(g2.U===1){g2.voll=null;um()}g2.los()})}
-alle('.pz').forEach(function(b){b.addEventListener('click',function(){if(b!==wahl)zeig(b)});b.addEventListener('pointerenter',function(){hol(b.dataset.b)})});
-wahl=$('.pz');
+  if(!g2||!box.classList.contains('an')){$('#betrag').textContent=preis(b);$('img',box).src='img/s_'+b.dataset.b+'.webp';zeigt=b;if(bereit&&bereit.war)bereit();return}
+  /* Das Glas beschlaegt, der neue Preis steht sofort darin. Klar wird es, sobald das Foto da ist; kommt es nicht, bleibt der richtige Preis auf dem beschlagenen Glas */
+  var lauf=++dran,p=null,da=0,n=b.dataset.b;zeigt=null;
+  function klar(){if(lauf!==dran||!p||!da)return;zeigt=b;g2.foto(p[0],p[1],LAGE[n][0],LAGE[n][1]);text2();frei2();g2.uz=0;if(ruhig.matches){g2.U=0;g2.male()}else g2.los()}
+  function um(){if(lauf!==dran)return;da=1;$('#betrag').textContent=preis(b);text2();klar()}
+  if(ruhig.matches||!g2.sicht||document.hidden){g2.voll=null;g2.U=g2.uz=1;um();g2.male()}
+  else{g2.voll=um;g2.uz=1;if(g2.U===1){g2.voll=null;um()}g2.los()}
+  hol(n).then(function(q){p=q;klar()},function(){})}
+alle('.pz').forEach(function(b){b.addEventListener('click',function(){if(b!==wahl||zeigt!==b)zeig(b)});b.addEventListener('pointerenter',function(){hol(b.dataset.b).catch(function(){})})});
+addEventListener('online',function(){if(g2&&zeigt!==wahl)zeig(wahl)});
+document.fonts.ready.then(wort);new ResizeObserver(function(){wort()}).observe($('.wand'));
+/* Telefon: der Spiegel bleibt beim Rollen durch die Preise oben stehen */
+(function(){var i=document.createElement('i');i.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px';$('.pr').insertBefore(i,$('.pr').firstChild);if(!('IntersectionObserver'in window))return;
+  new IntersectionObserver(function(e){var a=!e[0].isIntersecting&&e[0].boundingClientRect.top<120;$('.wand').classList.toggle('klebt',a)},{rootMargin:'-70px 0px 0px 0px'}).observe(i)})();
+wahl=zeigt=$('.pz');
 if(g2){wischbar(box,g2);
-  var bereit=function(){Promise.all([hol(wahl.dataset.b),BA.bild('img/perlen.webp'),document.fonts.load('800 60px Urb')]).then(function(p){
-    var n=wahl.dataset.b;g2.mass();g2.lade('P',p[1]);g2.foto(p[0][0],p[0][1],LAGE[n][0],LAGE[n][1]);$('#betrag').textContent=preis(wahl);text2();frei2();
-    if(ruhig.matches)g2.U=g2.uz=0;g2.male();box.classList.add('an');
+  bereit=function(){var w0=wahl;bereit.war=0;Promise.all([hol(w0.dataset.b),BA.bild('img/perlen.webp'),document.fonts.load('800 60px Urb')]).then(function(p){
+    var n=w0.dataset.b;g2.mass();g2.lade('P',p[1]);g2.foto(p[0][0],p[0][1],LAGE[n][0],LAGE[n][1]);$('#betrag').textContent=preis(wahl);text2();frei2();
+    if(ruhig.matches)g2.U=g2.uz=0;g2.male();box.classList.add('an');if(wahl!==w0)zeig(wahl);
     if(!ruhig.matches)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();g2.uz=0;g2.los()}},{threshold:.4}).observe(box);
-    var z=0;new ResizeObserver(function(){clearTimeout(z);z=setTimeout(function(){if(g2.mass()){text2();frei2();g2.male()}},80)}).observe(box)}).catch(function(e){if(window.console)console.warn(e)})};
+    var z=0;new ResizeObserver(function(){clearTimeout(z);z=setTimeout(function(){if(g2.mass()){text2();frei2();g2.male()}},80)}).observe(box)}).catch(function(e){bereit.war=1;if(window.console)console.warn(e)})};
   new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();bereit()}},{rootMargin:'700px'}).observe(box)}
 
 /* ---------- Bilder werden klar, sobald sie da sind ---------- */

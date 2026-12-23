@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#a1afbc">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="urbanist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/salon_breit.webp" as="image" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" href="img/salon_hoch.webp" as="image" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" href="img/salon_breit.webp" as="image" media="(min-width:901px) and (min-aspect-ratio:1001/1000),(min-width:560px) and (max-width:900px) and (max-height:500px)" fetchpriority="high">
+<link rel="preload" href="img/salon_hoch.webp" as="image" media="(max-width:559px),(max-width:900px) and (min-height:501px),(min-width:901px) and (max-aspect-ratio:1/1)" fetchpriority="high">
 <style>
 @font-face{font-family:Urb;src:url(urbanist.woff2) format("woff2");font-weight:400 800;font-display:block}
 :root{--tinte:#141b2b;--leise:#333d52;--nebel:#a1afbc;--rand:max(72px,50vw - 660px);--band:0px;--blau:#17325c}
@@ -30,10 +30,8 @@ h3{font-size:21px;font-weight:700;line-height:1.25}
 /* Die ganze Seite ist ein Spiegel: Nebel, Lichtband der Decke, Perlen, oben der Kristallkant */
 .spiegel{position:relative;background:var(--nebel) url(img/dampf.webp) center top/100% 100% no-repeat;isolation:isolate}
 .spiegel::before,.spiegel::after{content:"";position:absolute;top:640px;bottom:0;left:0;width:min(150px,var(--rand) - 12px);z-index:-1;background:url(img/tropfen_rand.webp) 0 0/900px;opacity:.6;pointer-events:none;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}.spiegel::after{left:auto;right:0;-webkit-mask:linear-gradient(270deg,#000 55%,transparent);mask:linear-gradient(270deg,#000 55%,transparent);background-position:-420px -300px}
-/* Oberkante: der schmale Kristallkant ihrer Spiegel, Licht faellt nach unten */
-.rand{position:absolute;z-index:30;top:0;left:0;right:0;height:5px;pointer-events:none;background:linear-gradient(rgba(255,252,244,.75),rgba(255,248,232,.1)),url(img/kristall.webp) 0 0/120px}.rand::after{content:"";position:absolute;top:100%;left:0;right:0;height:34px;background:linear-gradient(rgba(255,250,238,.55),rgba(255,250,238,0))}
-.kopf{position:sticky;z-index:35;top:0;height:84px;margin:0 var(--band);padding:10px calc(var(--rand) - var(--band)) 0;display:flex;align-items:center;transition:background-color .25s,box-shadow .25s}
-.kopf.fest{background:rgba(172,186,198,.96);box-shadow:0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(20,27,43,.10)}
+.kopf{position:sticky;z-index:35;top:0;height:84px;margin:0 var(--band);padding:10px calc(var(--rand) - var(--band)) 0;display:flex;align-items:center;transition:box-shadow .25s}
+.kopf.fest{background:#acbac6;box-shadow:0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(20,27,43,.10)}
 .logo{display:flex;align-items:center;min-height:48px}.logo img{height:46px;width:auto}
 .kopf nav{margin-left:auto;display:flex;gap:2px;font-weight:600;font-size:17px}
 .kopf nav a{padding:12px 15px}
@@ -137,13 +135,37 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
 @media(min-width:600px) and (max-width:900px){:root{--rand:40px}h1{font-size:62px}.held{height:max(800px,142vw)}.fakten{flex-direction:row}.fotos li{flex-basis:42%}.stimmen li{flex-basis:calc((100% - 14px)/2)}.rahmen{height:560px;max-width:520px}.wand .knopf{max-width:530px}.pz small{display:inline}.uhr{flex-direction:row;align-items:center}}
 @media(max-width:380px){.zeiten li{font-size:16.5px;gap:8px}.tun .knopf,.links .knopf{padding:0 14px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.glanz{display:none}}
+/* 23.12. v4: Preise mit dem Spiegel immer im Blick, Telefon quer, Zeilenenden */
+.pr{display:contents}
+.zeiten{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 28px;margin-top:34px}
+.pz small,.dazu p{text-wrap:balance}
+footer i{font-style:normal}footer b{font-weight:600;white-space:nowrap}
+@media(pointer:coarse){.reihe li{scroll-snap-stop:always}}
+@media(min-width:901px) and (max-aspect-ratio:3/2){h1{font-size:clamp(46px,4.8vw,60px)}.fakten{flex-direction:column}}
+@media(min-width:901px) and (max-width:1300px){.fakten{flex-direction:column}}
+/* grosses Tablet hochkant: Aufbau wie auf dem kleinen, das Gesicht bleibt ganz */
+@media(min-width:901px) and (max-aspect-ratio:1/1){.held{height:max(800px,135vw);justify-content:flex-start;padding-top:128px}h1{font-size:72px}.fakten{flex-direction:row}.held.ohne .ersatz{-webkit-mask:linear-gradient(transparent 44%,#000 60%,#000 88%,transparent);mask:linear-gradient(transparent 44%,#000 60%,#000 88%,transparent)}}
+@media(max-width:960px){.pr{position:relative;display:flex;flex-direction:column}.zeiten{display:block;margin:14px 0 0}}
+@media(max-width:900px){footer p>i{display:none}}
+@media(max-width:699px){
+ .pz i{display:none}.pz em{margin-left:auto}
+ .wand{position:sticky;top:69px;z-index:5;margin:-8px calc(0px - var(--rand)) 0;padding:8px var(--rand) 14px}.wand.klebt{background:#acbac6;box-shadow:0 10px 18px -6px rgba(20,27,43,.28)}
+ .rahmen{height:clamp(190px,32svh,330px);max-width:none}.wand .knopf{margin-top:12px;min-height:50px;max-width:none}.betrag{font-size:42px}.liste{margin-top:8px}}
+@media(max-width:400px){.wand .knopf{font-size:17px;padding:0 8px}footer .p2{display:none}footer b{display:block}.dazu b{font-size:19px}}
+@media(min-width:700px) and (max-width:960px){.pr{display:grid;grid-template-columns:minmax(0,1fr) min(43%,340px);gap:0 30px;align-items:stretch}.liste{order:0;margin:0}.liste h3{margin-left:12px}.wand{order:1}.rahmen{flex:1;height:auto;min-height:300px;max-width:none}.wand .knopf{max-width:none;padding:0 12px;font-size:17px}.pz small{display:block}.pz b,.pz em{font-size:19px}}
+@media(min-width:560px) and (max-width:960px) and (max-height:500px){:root{--rand:40px}
+ .kopf{height:62px;padding-top:4px}
+ .held{margin-top:-62px;height:max(320px,100svh);padding:62px var(--rand) 12px;justify-content:center}
+ h1{font-size:clamp(30px,10.2svh,44px);line-height:1.03}.fakten{flex-direction:column;gap:2px;margin-top:9px;font-size:16px}.tun{margin-top:11px}.tun .knopf{min-height:46px;padding:0 18px;font-size:17px}
+ .held>.hinweis{left:auto;right:var(--rand);transform:none;bottom:14px;font-size:15px}
+ .held.ohne .ersatz{-webkit-mask:linear-gradient(90deg,transparent 42%,#000 66%);mask:linear-gradient(90deg,transparent 42%,#000 66%)}
+ .pr{display:grid;grid-template-columns:minmax(0,1fr) min(44%,340px);gap:0 26px;align-items:start}.liste{order:0;margin:0}.wand{order:1;position:sticky;top:74px;margin:0;padding:0}.wand.klebt{background:none;box-shadow:none}.rahmen{flex:none;height:calc(100svh - 160px);min-height:170px;max-width:none}.wand .knopf{margin-top:14px;max-width:none;min-height:48px;padding:0 12px;font-size:17px}.pz small{display:block}}
 </style>
 <style>.wahl12{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;gap:4px;padding:5px;border-radius:9px;background:#20222e;box-shadow:0 4px 16px rgba(32,34,46,.3);transition:transform .2s}.wahl12[hidden]{display:none}
 .wahl12 a{width:44px;height:40px;border-radius:6px;display:grid;place-items:center;color:#edf0f2;font:600 16px/1 Arial,sans-serif;text-decoration:none}.wahl12 a:hover{background:rgba(237,240,242,.16)}.wahl12 a:focus-visible{outline:2px solid #edf0f2;outline-offset:-4px}.wahl12 a[aria-current]{background:#edf0f2;color:#20222e}@media print{.wahl12{display:none}}</style>
 </head>
 <body>
 <div class="spiegel">
-<div class="rand"></div>
 <header class="kopf"><a class="logo" href="#start" aria-label="BA Barber Studio, zum Anfang"><img src="img/logo.webp" width="532" height="120" alt="BA Barber Studio"></a>
 <nav id="menue"><a href="#preise"><span>Preise</span></a><a href="#bilder"><span>Bilder</span></a><a href="#bewertungen"><span>Bewertungen</span></a><a href="#kontakt"><span>Kontakt</span></a></nav>
 <a class="insta" href="https://www.instagram.com/ba_barber_studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span>Instagram</span></a>
@@ -151,7 +173,7 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
 <button class="menue" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menue"><i></i><i></i></button></header>
 <main>
 <div class="held" id="start">
-<picture><source media="(max-width:900px)" srcset="img/salon_hoch_b.webp"><img class="ersatz" src="img/salon_breit_b.webp" alt=""></picture>
+<picture><source media="(max-width:559px),(max-width:900px) and (min-height:501px),(min-width:901px) and (max-aspect-ratio:1/1)" srcset="img/salon_hoch_b.webp"><img class="ersatz" src="img/salon_breit_b.webp" alt=""></picture>
 <canvas id="glas" aria-hidden="true"></canvas>
 <div><h1><span>Moderne</span><span>Haarschnitte</span><span>für den</span><span>modernen Mann</span></h1>
 <div class="fakten"><p id="stand"><i class="punkt"></i><span>Mo–Fr 09.00–19.00, Sa 08.30–17.00</span></p><p>5,0 auf Google aus 51 Bewertungen</p></div>
@@ -160,8 +182,8 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
 </div>
 
 <section id="preise"><h2>Preise</h2>
-<div class="liste"><h3>Haare und Bart</h3><ul>
-<li><button class="pz" type="button" aria-pressed="true" data-n="Haarschnitt" data-p="25" data-b="g6"><span><b>Haarschnitt</b> <small>Fade, Taper, Crew Cut, Pompadour</small></span><i></i><em><u>CHF</u>25</em></button></li>
+<div class="pr"><div class="liste"><h3>Haare und Bart</h3><ul>
+<li><button class="pz" type="button" aria-pressed="true" data-n="Haarschnitt" data-p="25" data-b="g6"><span><b>Haarschnitt</b> <small>Fade, Taper, Crew&nbsp;Cut, Pompadour</small></span><i></i><em><u>CHF</u>25</em></button></li>
 <li><button class="pz" type="button" aria-pressed="false" data-n="Bart trimmen" data-p="20" data-b="g4"><b>Bart trimmen</b><i></i><em><u>CHF</u>20</em></button></li>
 <li><button class="pz" type="button" aria-pressed="false" data-n="Haare und Bart" data-p="40" data-b="g1"><span><b>Haare und Bart</b> <small>zusammen günstiger</small></span><i></i><em><u>CHF</u>40</em></button></li>
 <li><button class="pz" type="button" aria-pressed="false" data-n="Kinderhaarschnitt" data-p="20" data-b="stuhl"><span><b>Kinderhaarschnitt</b> <small>bis 12 Jahre</small></span><i></i><em><u>CHF</u>20</em></button></li></ul>
@@ -171,11 +193,11 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
 <li><button class="pz" type="button" aria-pressed="false" data-n="Nasen- und Ohrenhaare" data-p="10" data-b="decke"><span><b>Nasen- und Ohrenhaare</b> <small>mit Wachs</small></span><i></i><em><u>CHF</u>10</em></button></li>
 <li><button class="pz" type="button" aria-pressed="false" data-n="Wax und Bartöl" data-p="15" data-je="1" data-b="s2"><span><b>Wax und Bartöl</b> <small>für daheim</small></span><i></i><em><u>je CHF</u>15</em></button></li></ul></div>
 <div class="wand"><div class="rahmen"><div class="innen" id="spiegel2"><img src="img/s_g6.webp" alt="Fade mit gestyltem Deckhaar" loading="lazy"><canvas aria-hidden="true"></canvas><p class="betrag" aria-live="polite"><span class="sr">Haarschnitt </span><span id="betrag">CHF 25</span></p></div></div>
-<a class="knopf voll" id="wa2" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%3A%20Haarschnitt." target="_blank" rel="noopener">Haarschnitt per WhatsApp anfragen</a></div>
+<a class="knopf voll" id="wa2" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%3A%20Haarschnitt." target="_blank" rel="noopener">Haarschnitt per WhatsApp anfragen</a></div></div>
 <ul class="dazu">
 <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg><p><b>Flexibel</b>mit oder ohne Termin</p></li>
 <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16h21v9a8 8 0 0 1-8 8h-5a8 8 0 0 1-8-8zM28 18h2a4.500 4.500 0 0 1 0 9h-2M13 5c-2 2.500 2 4 0 6.500M21 5c-2 2.500 2 4 0 6.500"/></svg><p><b>Kaffee und kühle Getränke</b>für Kunden kostenlos</p></li>
-<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h28v7H6zM9 21v13h22V21M20 14v20M20 14c-9 0-9-9-4-9 3 0 4 5 4 9zm0 0c9 0 9-9 4-9-3 0-4 5-4 9z"/></svg><p><b>Geschenk beim ersten Besuch</b>Wax, Bartöl oder Powder Wax nach Wahl</p></li></ul>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h28v7H6zM9 21v13h22V21M20 14v20M20 14c-9 0-9-9-4-9 3 0 4 5 4 9zm0 0c9 0 9-9 4-9-3 0-4 5-4 9z"/></svg><p><b>Geschenk beim ersten Besuch</b>Wax, Bartöl oder Powder&nbsp;Wax nach&nbsp;Wahl</p></li></ul>
 </section>
 
 <section id="bilder"><div class="zeile"><h2>Bilder</h2><div class="pfeile" data-fuer="fotos"><button class="pfeil" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pfeil" type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -188,15 +210,15 @@ dialog{margin:auto;border:0;border-radius:22px;padding:32px;max-width:min(520px,
 <section id="kontakt"><div><h2>Kontakt</h2><a class="tel" href="tel:+41786796747">078 679 67 47</a><address>BA Barber Studio<br>Poststrasse 16, 9200 Gossau SG</address>
 <div class="tun"><a class="knopf voll" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a><a class="knopf glas" href="https://www.google.com/maps/dir/?api=1&amp;destination=BA%20Barber%20studio%20Poststrasse%2016%209200%20Gossau" target="_blank" rel="noopener">Route planen</a></div>
 <a class="insta" href="https://www.instagram.com/ba_barber_studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r=".6" fill="currentColor"/></svg><span>ba_barber_studio</span></a></div>
-<div class="zeit"><div class="decke" role="img" aria-label="Wabenlicht an der Decke im Studio"></div><div class="uhr"><svg id="ziffern" viewBox="0 0 236 78" role="img" aria-label="Uhrzeit"></svg><p id="uhrtext"><span>Öffnungszeiten</span><small></small></p></div>
-<ul class="zeiten"><li data-t="1 2 3 4 5"><b>Montag bis Freitag</b><span>09.00–19.00</span></li><li data-t="6"><b>Samstag</b><span>08.30–17.00</span></li><li data-t="0"><b>Sonntag</b><span>geschlossen</span></li><li class="fest" data-f="25.12 26.12"><b>25. und 26.12.</b><span>Zeiten auf Anfrage</span></li><li class="fest" data-f="1.1 2.1"><b>01. und 02.01.</b><span>Zeiten auf Anfrage</span></li><li class="feier"><b>Feiertag heute</b><span></span></li></ul></div></section>
+<div class="zeit"><div class="decke" role="img" aria-label="Wabenlicht an der Decke im Studio"></div><div class="uhr"><svg id="ziffern" viewBox="0 0 236 78" role="img" aria-label="Uhrzeit"></svg><p id="uhrtext"><span>Öffnungszeiten</span><small></small></p></div></div>
+<ul class="zeiten"><li data-t="1 2 3 4 5"><b>Montag bis Freitag</b><span>09.00–19.00</span></li><li data-t="6"><b>Samstag</b><span>08.30–17.00</span></li><li data-t="0"><b>Sonntag</b><span>geschlossen</span></li><li class="fest" data-f="25.12 26.12"><b>25. und 26.12.</b><span>Zeiten auf Anfrage</span></li><li class="fest" data-f="1.1 2.1"><b>01. und 02.01.</b><span>Zeiten auf Anfrage</span></li><li class="feier"><b>Feiertag heute</b><span></span></li></ul></section>
 </main>
-<footer><div><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></div><p>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <br><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</p></footer>
+<footer><div><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></div><p>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><i> · </i><br><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> <b><i class="p2">·&nbsp;</i>nur&nbsp;zur&nbsp;Ansicht</b></p></footer>
 </div>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200&nbsp;Gossau&nbsp;SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button class="knopf voll" type="button" data-zu>Schliessen</button></dialog>
-<script src="nebel.js"></script>
-<script src="seite.js"></script>
+<script src="nebel.js?v=4"></script>
+<script src="seite.js?v=4"></script>
 <script>/* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
    Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.

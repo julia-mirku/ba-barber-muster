@@ -68,17 +68,23 @@ var ring=wabe(.951,.16,new T.Shape());ring.holes.push(wabe(.934,.155));
 var rg=new T.ExtrudeGeometry(ring,{depth:.002,bevelEnabled:true,bevelThickness:.028,bevelSize:.022,bevelSegments:9,curveSegments:16});rg.translate(0,0,.078);dreh.add(new T.Mesh(rg,metall));
 
 /* Glas: vorne das Foto, bei starker Neigung spiegelt es den Raum */
-var lader=new T.TextureLoader(),tex=[];
-function lade(u){var t=lader.load(u,function(){t.fertig=1;R.initTexture(t);wach()});t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.anisotropy=8;return t}
-function hole(i){return tex[i]||(tex[i]=lade(ORT+"img/k"+(i+1)+".webp"))}
+/* Kommt ein Foto nicht an, wird es noch viermal geholt und bei jedem neuen Klick wieder. Bis dahin zeigt das Glas den Raum */
+var tex=[];
+/* Safari meldet onload, bevor das Bild entpackt ist, und zeichnet dann nichts. Darum erst decode() abwarten, hoechstens 2,5 s */
+function entpackt(i,weiter){var f=0,ok=function(){if(!f){f=1;weiter()}};i.decode?(i.decode().then(ok,ok),setTimeout(ok,2500)):ok()}
+function lade(u){var t=new T.Texture(),n=0,uhr=0;t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.anisotropy=8;t.da=0;
+  function v(){uhr=0;var i=new Image();i.decoding="async";i.onload=function(){entpackt(i,function(){t.image=i;t.needsUpdate=true;t.fertig=1;R.initTexture(t);wach()})};i.onerror=function(){if(n<5)uhr=setTimeout(v,[0,700,2200,6000,15000][n]);else t.aus=1};i.src=u+(n?"?r="+n:"");n++}
+  t.nochmal=function(){if(!t.fertig&&(t.aus||uhr)){clearTimeout(uhr);t.aus=0;n=Math.min(n,3);v()}};v();return t}
+function hole(i){if(tex[i])tex[i].nochmal();else tex[i]=lade(ORT+"img/k"+(i+1)+".webp");return tex[i]}
+addEventListener("online",function(){tex.concat(raum).forEach(function(t){if(t)t.nochmal()})});
 var raum=lade(ORT+"img/raum.webp");
-var glas=new T.ShaderMaterial({uniforms:{b:{value:null},m:{value:raum},v:{value:new T.Vector2()},t:{value:new T.Vector2()},g:{value:0},w:{value:0}},
+var glas=new T.ShaderMaterial({uniforms:{b:{value:null},m:{value:raum},v:{value:new T.Vector2()},t:{value:new T.Vector2()},g:{value:0},w:{value:0},da:{value:0},rd:{value:0}},
  vertexShader:"varying vec2 l;void main(){l=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
- fragmentShader:["uniform sampler2D b,m;uniform vec2 v,t;uniform float g,w;varying vec2 l;",
+ fragmentShader:["uniform sampler2D b,m;uniform vec2 v,t;uniform float g,w,da,rd;varying vec2 l;",
  "vec2 dr(vec2 a){return vec2(a.x*.7431+a.y*.6691,-a.x*.6691+a.y*.7431);}vec2 zr(vec2 a){return vec2(a.x*.7431-a.y*.6691,a.x*.6691+a.y*.7431);}",
  "vec3 hx(vec2 q){vec2 n0=vec2(.866,.5),n1=vec2(0.,1.),n2=vec2(-.866,.5);float d0=dot(q,n0),d1=dot(q,n1),d2=dot(q,n2),d=abs(d0);vec2 n=n0*sign(d0);if(abs(d1)>d){d=abs(d1);n=n1*sign(d1);}if(abs(d2)>d){d=abs(d2);n=n2*sign(d2);}return vec3(n,d/.797);}",
  "void main(){vec3 h=hx(l);float d=h.z,k=smoothstep(.905,.914,d);vec2 p=dr(l),e=dr(h.xy);vec2 q=p/1.86-e*k*.012;",
- "vec3 c=texture2D(b,q+.5+v,-.7).rgb;vec2 o=abs(q+v)-.5;float aw=abs(w),fe=.17*smoothstep(.08,.5,aw);float a=smoothstep(-.012-fe,.012+fe*.2,max(o.x,o.y));vec3 z=texture2D(m,q*.72+vec2(.5,.62)+v*.28,4.5*(1.-smoothstep(.65,1.15,aw))).rgb;c=mix(c,z*1.05,a);",
+ "vec3 lee=mix(vec3(.60,.64,.68)-.16*p.y,texture2D(m,q*.72+vec2(.5,.62)+v*.28,3.).rgb,rd);vec3 c=mix(lee,texture2D(b,q+.5+v,-.7).rgb,da);vec2 o=abs(q+v)-.5;float aw=abs(w),fe=.17*smoothstep(.08,.5,aw);float a=smoothstep(-.012-fe,.012+fe*.2,max(o.x,o.y));vec3 z=texture2D(m,q*.72+vec2(.5,.62)+v*.28,4.5*(1.-smoothstep(.65,1.15,aw))).rgb;z=mix(vec3(.60,.64,.68),z,rd);c=mix(c,z*1.05,a);",
  /* Schliff: jede Facette faengt das Licht anders, beim Drehen wandert es */
  "float r=w*1.7+t.x*.7-t.y*.4;vec2 L=vec2(-.55*cos(r)-.835*sin(r),.835*cos(r)-.55*sin(r));float f=dot(e,L);",
  "c=mix(c,c*(.93+.24*f)+.05,k);c+=k*pow(max(f,0.),7.)*.42;",
@@ -117,6 +123,7 @@ function zeichne(){
   var r=Math.round(a/TAU);
   if(r!==runde){bild=naechst!==null?naechst:((bild+(r>runde?1:-1))%N+N)%N;naechst=null;runde=r;glas.uniforms.b.value=hole(bild);if(bild!==gewaehlt)melde(bild)}
   var w=a-runde*TAU,c=Math.cos(a);
+  var bt=glas.uniforms.b.value;if(bt.fertig&&bt.da<1){bt.da=ruhig||!box.classList.contains("da")?1:Math.min(1,bt.da+.07);if(bt.da<1)wach()}glas.uniforms.da.value=bt.fertig?bt.da:0;glas.uniforms.rd.value=raum.fertig?1:0;
   dreh.rotation.x=a;neig.rotation.y=nx*.17;neig.rotation.x=-ny*.13;
   /* Spiegelbild wandert wie im echten Glas gegen die Drehung */
   var q=w*.2+w*w*w*1.05;
@@ -161,7 +168,7 @@ cv.addEventListener("webglcontextlost",function(e){e.preventDefault()});cv.addEv
 function mass(){rechne(gesetzt);wach()}
 new ResizeObserver(mass).observe(box);
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht){letzt=performance.now();wach()}}).observe(box);
-function img(u){return new Promise(function(f){var i=new Image();i.onload=function(){f(i)};i.onerror=function(){f(null)};i.src=u})}
+function img(u,n){return new Promise(function(f){var i=new Image();i.onload=function(){entpackt(i,function(){f(i)})};i.onerror=function(){if(n>1)f(null);else setTimeout(function(){img(u,(n||0)+1).then(f)},n?1500:500)};i.src=u+(n?"?r="+n:"")})}
 Promise.all([img(ORT+"img/ba_silber.png"),img(ORT+"img/studio_silber.png"),img(ORT+"img/leder.webp"),new Promise(function(f){(function w(n){tex[0].fertig||n>60?f():setTimeout(w,50,n+1)})(0)})]).then(function(x){
   male(x[0],x[1]);ledere(x[2]);mass();zeichne();box.classList.add("da");
   if(!ruhig&&!/halt/.test(location.hash))setTimeout(function(){if(!zug&&!fahrt&&runde===0&&a<-3)fahre(0,1900)},650);
