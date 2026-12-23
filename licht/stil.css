@@ -22,7 +22,7 @@ h3{font-size:27px;line-height:1.15}
 .kopf .bew{gap:9px;font-weight:620;color:var(--gold)}.bew svg{width:30px;height:27px;transition:filter .2s}
 
 /* Erster Bildschirm. Der dunkle Raum mit Waben und Spiegel wird vor dem ersten Bild gezeichnet (Skript im HTML), danach geht das Licht an */
-.held{--decke:42;scroll-margin-top:68px;position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:520px;max-height:860px;overflow:hidden;background:linear-gradient(#1d2137 calc(var(--decke)*1%),var(--wand-aus) 0)}
+.held{--decke:32;scroll-margin-top:68px;position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:520px;max-height:860px;overflow:hidden;background:linear-gradient(#1d2137 calc(var(--decke)*1%),var(--wand-aus) 0)}
 .held canvas{position:absolute;inset:0;width:100%;height:100%}
 .held-t{position:absolute;left:var(--rand);top:calc(42% + (58% - 282px)/2);width:max-content;max-width:760px;z-index:2}
 h1{font-size:70px;line-height:1.04;text-shadow:0 1px 14px rgba(24,29,44,.38),0 1px 1px rgba(24,29,44,.30)}
@@ -169,8 +169,8 @@ section{position:relative}
 /*REGALE*/
 /* Regale wie bei ihnen an der Wand: gehoeren zur Seite, man blaettert an ihnen vorbei. Unter dem Brett geht einmal weich ein Licht an */
 .regal{position:absolute;z-index:1;pointer-events:none}.regal img{display:block;max-width:none;height:auto}
-.r1 img{width:102.5%;margin:0 0 -10.83% -2.22%}
-.r2 img{width:103.14%;margin:0 0 -10% -2.95%}
+.r1 .dbox{width:102.5%;margin:0 0 -10.83% -2.22%}
+.r2 .dbox{width:103.14%;margin:0 0 -10% -2.95%}
 .r3 img{width:104.82%;margin:0 0 -13.93% -3.93%}
 .regal i{position:absolute;left:1%;right:1%;top:100%;height:96px;margin-top:-1px;opacity:0;background:linear-gradient(rgba(247,250,255,.96),rgba(236,242,255,.72) 4%,rgba(230,237,255,.46) 13%,rgba(226,234,255,.25) 28%,rgba(222,230,255,.11) 50%,rgba(222,230,255,.035) 75%,rgba(222,230,255,0));-webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 62%,transparent);mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 62%,transparent)}
 .regal.an i{opacity:1;transition:opacity .9s ease-in-out .15s}
@@ -311,14 +311,14 @@ html .stimme.jr-beruehrt{box-shadow:inset 0 0 0 2px rgba(255,255,255,.92),inset 
 .r0{right:var(--rand);width:min(580px,calc(100vw - 718px));bottom:23%}
 @media (min-height:641px){.r0{width:min(510px,calc(100vw - 778px))}}
 .r0 img{width:103.14%;margin:0 0 -10% -2.95%;filter:brightness(.3);transition:filter .7s ease .15s}.r0.an img{filter:none}
-.r2 img{width:102.5%;margin:0 0 -10.83% -2.22%}.r2{transform:scaleX(-1)}
+.r2 .dbox{width:102.5%;margin:0 0 -10.83% -2.22%}.r2{transform:scaleX(-1)}
 .koepfe{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
 .koepfe .glas img{object-position:50% 22%}
 @media (min-width:1181px){.bilder{grid-template-rows:1fr 1fr auto}.r2{width:88%}.koepfe{grid-area:3/1/4/3;margin-top:44px}.koepfe .bild{aspect-ratio:1.12}}
 @media (max-width:1180px){.r0{width:32vw}}
-@media (min-width:700px) and (max-width:1000px) and (orientation:portrait){.held{--decke:40}.r0{left:0;right:0;margin:0 auto;width:min(560px,68vw);bottom:calc(224px + 11.7vw + 2%)}}
+@media (min-width:700px) and (max-width:1000px) and (orientation:portrait){.held{--decke:30}.r0{left:0;right:0;margin:0 auto;width:min(560px,68vw);bottom:calc(224px + 11.7vw + 2%)}}
 @media (min-width:1181px){.g1 .fach .n{font-size:16.5px;letter-spacing:-.012em}.g1 .fach small{letter-spacing:0}}
-@media (max-width:699px){.held{--decke:46}.r0.regal{display:block;position:absolute;left:0;right:0;margin:0 auto;width:min(350px,84vw);bottom:calc(196px + 2.12*min(9.1vw,46px) + 3%)}.koepfe{margin-top:0}.koepfe .bild{flex-basis:62%}}
-@media (max-height:800px) and (max-width:699px) and (orientation:portrait){.held{--decke:40}}
-@media (max-height:720px) and (max-width:699px) and (orientation:portrait){.held{--decke:36}}
+@media (max-width:699px){.held{--decke:35}.r0.regal{display:block;position:absolute;left:0;right:0;margin:0 auto;width:min(350px,84vw);bottom:calc(196px + 2.12*min(9.1vw,46px) + 3%)}.koepfe{margin-top:0}.koepfe .bild{flex-basis:62%}}
+@media (max-height:800px) and (max-width:699px) and (orientation:portrait){.held{--decke:30}}
+@media (max-height:720px) and (max-width:699px) and (orientation:portrait){.held{--decke:27}}
 @media (max-height:500px) and (orientation:landscape) and (max-width:1000px){.r0.regal{display:block;position:absolute;left:auto;right:var(--rand);bottom:26%;width:250px;margin:0}}
