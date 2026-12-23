@@ -1,7 +1,9 @@
 /* Ohne JavaScript: dasselbe Licht als festes Bild, alles lesbar, Impressum und Datenschutz stehen offen unter der Seite */
-.held{background:url(img/plakat_breit.webp) 50% 0/100% calc(var(--decke)/42*100%) no-repeat,var(--wand)}
-.spiegel{border:8px solid #f3e6cd;border-radius:8px;box-shadow:0 0 0 3px #14161d,0 0 18px rgba(255,226,170,.7)}
-.spiegel img{opacity:1}
+@font-face{font-family:Oranienbaum;src:url(font/oranienbaum.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mona;src:url(font/mona-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+/* Der Rand der Decke liegt im Bild bei 41,4 % der Hoehe und soll genau dort stehen, wo ihn auch das echte Licht hat (--decke) */
+.held{--bb:max(100vw,1500px);background:linear-gradient(#1d2137 calc(var(--decke)*1%),var(--wand) 0)}.held::before{content:"";position:absolute;left:0;right:0;top:calc(var(--decke)*1% - var(--bb)*.2252);height:calc(var(--bb)*.5441);background:url(img/decke_breit.webp) 50% 0/var(--bb) auto no-repeat}
+.spiegel{border:8px solid #f3e6cd;border-radius:8px;box-shadow:0 0 0 3px #14161d,0 0 18px rgba(255,226,170,.7)}.scheibe{inset:0}.pfeil{display:none}
 .wand .bild::after{opacity:1}
 .lampe canvas{background:url(img/lampe.webp) 50% 50%/calc(var(--r)*2.533) auto no-repeat}
 .waben canvas{background:url(img/sterne.webp) 50% 50%/calc(var(--r)*5.69) auto no-repeat}
@@ -9,4 +11,9 @@
 .fuss button{display:none}
 dialog{display:block;position:static;margin:0 auto;border-radius:0;width:100%;max-width:none;padding:24px var(--rand)}
 dialog .knopf{display:none}
-@media (max-width:699px){.held{background-image:url(img/plakat_schmal.webp);background-size:100% calc(var(--decke)/23*100%)}}
+@media (max-width:699px){.held::before{top:calc(var(--decke)*1% - 203.6px);height:893px;background:url(img/decke_schmal.webp) 50% 0/860px auto no-repeat}}
+.wahl.an:not(:has(:checked)){background:none}.wahl.an:not(:has(:checked))::after{opacity:0}.wahl.an:not(:has(:checked)) path{stroke:#c9d0e2;fill:none}
+.wahl:has(:checked){background:var(--block)}.wahl:has(:checked)::after,.schnitte label:has(:checked)::after{opacity:1}.wahl:has(:checked) path{stroke:#fff;fill:rgba(236,241,255,.34)}.schnitte label:has(:checked){background:#fff;color:#1c2130}
+.leiste{display:none!important}
+.regal i{opacity:1}
+.fach.an:not(:has(:checked)) .tasche::after{opacity:0}.fach.an:not(:has(:checked)) .ding{transform:none}.fach:has(:checked) .tasche::after{opacity:1}.fach:has(:checked) .ding{transform:translateY(-12px)}
