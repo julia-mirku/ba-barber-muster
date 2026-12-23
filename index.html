@@ -33,11 +33,17 @@
 @media (max-width:699px){.stuhl{left:50%;right:auto;margin-left:-190px;width:380px;bottom:calc(138px + 2.12*min(9.1vw,46px) + 1.2%)}.led{height:7px}.led-o:after,.led-u:after{top:7px;height:84px}.led-wand:after{height:90px}}
 </style><style id="googlelink">.gg{margin-top:6px}.gg a{display:inline-block;padding:9px 0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}@media(hover:hover){.gg a:hover{color:#b9a6ff}}.gg a.jr-beruehrt{color:#b9a6ff}</style>
 <style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
-<style id="spiegellicht">/* 24.12 Julia: unter Maus und Finger wird nur der goldene Rahmen heller, das Violett bleibt gleich, nichts bewegt sich */
+<style id="spiegellicht">.stuhl picture,.stuhl picture img{will-change:transform;backface-visibility:hidden}/* 24.12 Julia: unter Maus und Finger wird nur der goldene Rahmen heller, das Violett bleibt gleich, nichts bewegt sich */
 .stuhl .treff{position:absolute;left:7.9%;top:16.0%;right:7.9%;bottom:16.0%;pointer-events:auto}
-.stuhl .glut{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity 1.9s cubic-bezier(.4,0,.4,1)}
+.stuhl .glut{will-change:opacity;backface-visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity 1.9s cubic-bezier(.4,0,.4,1)}
 @media(hover:hover){.stuhl:hover .glut{opacity:1;transition-duration:1.4s}}
 .stuhl.jr-beruehrt .glut,.stuhl:active .glut{opacity:1}
+</style>
+<style id="logogold">/* 24.12 Julia: unter Maus und Finger wird nur das Gold im Kreis langsam heller und erlischt langsam, wie beim Spiegel */
+.schildgold{position:relative;display:block;flex:none}.schildgold .schild{display:block}
+.schildgold i{position:absolute;inset:12px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,206,120,0) 74%,rgba(255,204,116,.28) 85%,rgba(255,216,140,.75) 94%,rgba(255,236,184,1) 100%);transition:opacity 1.9s cubic-bezier(.4,0,.4,1)}
+@media(hover:hover){.schildgold:hover i{opacity:1;transition-duration:1.4s}}
+.schildgold.jr-beruehrt i,.schildgold:active i{opacity:1;transition-duration:1.4s}
 </style>
 <style id="logolicht">/* 23.12 Julia: der Kreis leuchtet wie im Laden: innen Gold, aussen Violett, nur leiser, Buchstaben weiss, Kopfzeile wie vorher; Bewertungen unter Maus und Finger mit einem Hauch Violett */
 .kontakt .schild,.kontakt .offen.zu .schild{border-color:#23253a;border-width:5px;box-shadow:0 0 4px 1px rgba(150,130,255,.6),0 0 24px 7px rgba(98,74,240,.5),inset 0 0 0 1px rgba(232,186,100,.75),inset 0 0 15px 3px rgba(232,176,82,.42)}
@@ -61,7 +67,7 @@ html .stimme.jr-beruehrt{box-shadow:inset 0 0 0 2px rgba(214,206,255,.9),inset 0
     <div class="tun"><a class="knopf" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a><a class="knopf zwei" href="tel:+41786796747">078 679 67 47</a></div>
   </div>
   <div class="regal r0 leer" id="heldregal" aria-hidden="true"></div>
-  <div class="stuhl" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="licht/img/spiegel_held2_k.webp"><img src="licht/img/spiegel_held2.webp" alt="" width="1500" height="743" fetchpriority="high" decoding="async"></picture><img class="glut" src="licht/img/spiegel_gold.webp" alt="" loading="lazy" decoding="async"><i class="treff"></i></div>
+  <div class="stuhl" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="licht/img/spiegel_held2_k.webp"><img src="licht/img/spiegel_held2.webp" alt="" width="1500" height="743" fetchpriority="high" decoding="sync"></picture><img class="glut" src="licht/img/spiegel_gold.webp" alt="" decoding="sync"><i class="treff"></i></div>
   <div class="led led-o" aria-hidden="true"></div>
 </section>
 <script id="vorab">
@@ -278,7 +284,7 @@ neu();
   <div class="regal r3" aria-hidden="true"><img src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="async"><i></i></div>
   <figure class="bild haus"><div class="glas"><img src="licht/img/haus.webp" alt="Schaufenster und Eingang von BA Barber Studio in Gossau" width="1100" height="1100" loading="lazy" decoding="async"></div></figure>
   <div class="k-text">
-    <div class="offen" id="offen"><img class="schild" src="licht/img/schild_gold.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div><h2 id="h-kontakt">Kontakt</h2><p id="stand">Mit oder ohne Termin</p></div></div>
+    <div class="offen" id="offen"><span class="schildgold"><img class="schild" src="licht/img/schild_gold.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><i></i></span><div><h2 id="h-kontakt">Kontakt</h2><p id="stand">Mit oder ohne Termin</p></div></div>
     <dl class="zeiten"><div data-t="1 2 3 4 5"><dt>Montag bis Freitag</dt><dd>09.00–19.00</dd></div><div data-t="6"><dt>Samstag</dt><dd>08.30–17.00</dd></div><div data-t="0"><dt>Sonntag</dt><dd>geschlossen</dd></div></dl>
     <p class="wer">BA Barber Studio ist Ihr Barbershop und&nbsp;Coiffeur in&nbsp;Gossau.</p>
     <div class="ort"><address>Poststrasse 16<br>9200 Gossau SG</address><p><a class="tel" href="tel:+41786796747">078 679 67 47</a><a href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20habe%20eine%20Frage." target="_blank" rel="noopener">Frage per WhatsApp</a><a href="https://www.instagram.com/ba_barber_studio/" target="_blank" rel="noopener">Instagram</a></p></div>
@@ -295,7 +301,7 @@ neu();
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1" tabindex="-1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="knopf" type="button" data-zu>Schliessen</button></dialog>
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2" tabindex="-1">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200&nbsp;Gossau&nbsp;SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies.<br>Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie&nbsp;die&nbsp;IP&#8209;Adresse.</p><p>Anfragen über WhatsApp laufen über den&nbsp;Dienst&nbsp;von&nbsp;WhatsApp.<br>Dort gelten dessen Datenschutzhinweise.</p><button class="knopf" type="button" data-zu>Schliessen</button></dialog>
 <script src="licht/js/licht.js?v=78"></script>
-<script src="licht/js/held.js?v=79"></script>
+<script src="licht/js/held.js?v=80"></script>
 <script src="licht/js/seite.js?v=78" defer></script>
 <script src="licht/js/futter.js?v=78" defer></script>
 <script src="licht/js/sterne.js?v=78" defer></script>
