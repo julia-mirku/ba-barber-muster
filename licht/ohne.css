@@ -1,0 +1,12 @@
+/* Ohne JavaScript: dasselbe Licht als festes Bild, alles lesbar, Impressum und Datenschutz stehen offen unter der Seite */
+.held{background:url(img/plakat_breit.webp) 50% 0/100% calc(var(--decke)/42*100%) no-repeat,var(--wand)}
+.spiegel{border:8px solid #f3e6cd;border-radius:8px;box-shadow:0 0 0 3px #14161d,0 0 18px rgba(255,226,170,.7)}
+.spiegel img{opacity:1}
+.wand .bild::after{opacity:1}
+.lampe canvas{background:url(img/lampe.webp) 50% 50%/calc(var(--r)*2.533) auto no-repeat}
+.waben canvas{background:url(img/sterne.webp) 50% 50%/calc(var(--r)*5.69) auto no-repeat}
+.leder::before{content:"";position:absolute;inset:11px;border:2.5px dashed #dba94a;border-radius:17px}
+.fuss button{display:none}
+dialog{display:block;position:static;margin:0 auto;border-radius:0;width:100%;max-width:none;padding:24px var(--rand)}
+dialog .knopf{display:none}
+@media (max-width:699px){.held{background-image:url(img/plakat_schmal.webp);background-size:100% calc(var(--decke)/23*100%)}}

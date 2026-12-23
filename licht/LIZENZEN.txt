@@ -1,0 +1,4 @@
+Oranienbaum und Mona Sans: SIL Open Font License 1.1, https://fonts.google.com
+Fotos: Google-Profil und Instagram von BA Barber Studio
+Logo: BA Barber Studio
+Wabendecke, Wand, Spiegel, Sterne, Leder und Boden: eigener Code, keine fremde Bibliothek
