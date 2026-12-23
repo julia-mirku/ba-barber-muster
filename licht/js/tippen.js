@@ -1,7 +1,7 @@
-/* tippen_v3 (wie v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+/* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -22,14 +22,15 @@
   }
   function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
-  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
-    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
+    for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);

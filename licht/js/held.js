@@ -12,7 +12,7 @@ var W,H,dichte,voll,guete=1,gueteVoll=1,bereit=false,letzt=0,raf=0,maus=null,zie
 function weich(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 function lage(){
   txt.style.transform=sp.style.transform="";
-  var g=V.raum(),handy=g.handy;W=g.W;H=g.H;R.geo=g;var d=devicePixelRatio||1;dichte=Math.min(d,handy?1.5:1.25)*guete;voll=Math.max(dichte,Math.min(Math.max(d,1.5),handy?2.5:2)*gueteVoll);
+  var g=V.raum(),handy=g.handy;W=g.W;H=g.H;R.geo=g;var d=devicePixelRatio||1;dichte=(handy?Math.min(d,1.5):Math.min(Math.max(d,1.5),2))*guete;voll=Math.max(dichte,Math.min(Math.max(d,1.5),handy?2.5:2)*gueteVoll);
   var alt={};R.Z.forEach(function(q){alt[q.i+","+q.j]=q});
   R.Z=g.Z.map(function(n){var q=alt[n.i+","+n.j];if(q){q.x=n.x;q.z=n.z;return q}n.an=1;n.warm=0;return n});
   R.karte();neige()}
@@ -24,7 +24,7 @@ function bild(now){raf=0;
   if(performance.now()-rollt<130){letzt=0;clearTimeout(warte);warte=setTimeout(an,140);return}
   if(BALicht.belegt(now,R)){an();return}
   var dt=letzt?Math.min(.05,(now-letzt)/1000):.016,lebt=false,k=1-Math.exp(-dt*7);letzt=now;
-  R.Z.forEach(function(q){var z=1;if(maus){var a=q.x-maus.x,b=q.z-maus.z;z=.78+1.0*Math.exp(-(a*a+b*b)/(.66*.66))}
+  R.Z.forEach(function(q){var z=1;if(maus){var a=q.x-maus.x,b=q.z-maus.z;z=.89+.5*Math.exp(-(a*a+b*b)/(.66*.66))}
     var d=z-q.an;if(Math.abs(d)>.004){q.an+=d*k;lebt=true}else q.an=z});
   if(da<1){da=Math.min(1,da+dt/.6);R.deck=weich(da);lebt=true;if(da>=1){R.davor=null;V.uebernommen()}}
   for(var i=0;i<2;i++){var d=ziel[i]-R.cam[i];if(Math.abs(d)>.0005){R.cam[i]+=d*(1-Math.exp(-dt*5));lebt=true}else R.cam[i]=ziel[i];var e=fz[i]-R.fk[i];if(Math.abs(e)>.002){R.fk[i]+=e*(1-Math.exp(-dt*9));lebt=true}else R.fk[i]=fz[i]}
@@ -39,7 +39,7 @@ addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
 function punkt(e){var r=held.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,g=R.geo,dy=(g.yh-y)/g.f,z=dy>0?g.a/dy:1e4;z=Math.min(z,g.Zb-.8);return{x:(x-g.cx)/g.f*Math.min(g.Zb,Math.max(z,1.45)),z:z,u:x/r.width-.5,v:y/r.height-.5}}
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   held.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||!R.geo||performance.now()-rollt<160)return;maus=punkt(e);
-    if(!ruhig)ziel=[maus.u*.11,-maus.v*.05];fz=[maus.u*2,maus.v*-2];an()},{passive:true});
+    if(!ruhig)ziel=[maus.u*.055,-maus.v*.025];fz=[maus.u,-maus.v]/* 24.12 Julia: halb so stark */;an()},{passive:true});
   held.addEventListener("pointerleave",function(){maus=null;ziel=[0,0];an()})}
 /* Finger: ein Tipp macht die Lampen dort kurz heller. Erst beim Loslassen, damit das Blaettern frei bleibt */
 held.addEventListener("click",function(e){if(e.pointerType==="mouse"||!R.geo||e.target.closest("a,.spiegel"))return;maus=punkt(e);an();clearTimeout(ruhe);ruhe=setTimeout(function(){maus=null;an()},900)});
