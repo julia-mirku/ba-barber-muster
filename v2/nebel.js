@@ -11,16 +11,18 @@ var FS=[
 'vec3 blur(vec2 q){return texture2D(B,clamp(O+q*S,.01,.99)).rgb;}',
 'void main(){',
 ' vec2 px=v*G;',
-' vec3 b=texture2D(P,px/K).rgb;vec2 n=b.rg*2.-1.;float h=b.b;',
 ' vec4 t=texture2D(T,v);float letter=t.r;',
+/* wo kleine Schrift steht, haengen keine Perlen */
+' vec3 b=mix(texture2D(P,px/K).rgb,vec3(.502,.502,0.),min(1.,t.g*1.1));vec2 n=b.rg*2.-1.;float h=b.b;',
 ' float m=texture2D(M,v).r*(1.-U)*(1.-t.g);',
 ' float fade=E>0.?smoothstep(0.,E,G.y-px.y):1.;',
 ' m*=smoothstep(.25,1.,fade);',
 ' vec2 ra=min(v,1.-v)*G;m*=mix(1.,smoothstep(0.,min(150.,G.x*.12),min(v.x*4.,1.-v.x)*G.x+7.*sin(px.y*.017)-4.),E>0.?1.:0.);',
 /* Rand der Wischspur loest sich in Perlen auf */
 ' float c=smoothstep(.16,.80,m+(.4-h)*.20*step(.02,m));',
-' float cs=smoothstep(.36,.56,m);',
-' float see=mix(c,1.-cs,letter);',
+/* hinter der grossen Schrift wird das Glas nur halb frei: die Buchstaben bleiben immer ganz dunkel */
+' c*=1.-.66*t.b;',
+' float see=mix(c,1.,letter);',
 ' float rim=c*(1.-c)*4.;',
 /* Nebel: weiches Bild dahinter, Licht darin */
 ' vec3 w=blur(v);float lw=dot(w,vec3(.3,.55,.15));',
@@ -36,20 +38,21 @@ var FS=[
 /* einzelne Perlen bleiben auf dem freien Glas stehen */
 ' float keep=smoothstep(.80,.95,h)*N;',
 ' s=mix(s,foto(v-n*vec2(.05,.07))*1.05+max(li,0.)*.25,keep*.75);',
-' s*=1.-.16*rim;s*=1.-.42*t.b;',
+' s*=1.-.16*rim;',
 ' vec3 schrift=mix(s*.42,vec3(.05,.075,.14),.5);',
 ' float ku=texture2D(T,v-vec2(1.2,1.6)/G).r-texture2D(T,v+vec2(1.2,1.6)/G).r;schrift+=max(-ku,0.)*.02;',
 ' vec3 klar=mix(s,schrift,letter);',
-' vec3 col=mix(mix(fog,vec3(.93,.95,.985)+li*.10,letter*cs),klar,see);',
+' vec3 col=mix(fog,klar,see);',
 ' col+=(max(ku,0.)*.20-max(-ku,0.)*.10)*(1.-c)*(1.-letter);',
 ' vec4 d=texture2D(D,v);',
 ' if(d.a>.02){vec2 k=(d.rg/d.a)*2.-1.;float a=smoothstep(.35,.7,d.a);',
 '  vec3 r=blur(v-k*vec2(.16,.24))*.92;float hl=smoothstep(.45,.95,-k.x*.6-k.y*.75);',
-'  r+=hl*.5+smoothstep(.2,.9,k.y)*.22;r*=1.-.5*smoothstep(.55,1.,length(k))*smoothstep(.3,-.6,k.y);col=mix(col,r,a);}',
+'  r+=hl*.5+smoothstep(.2,.9,k.y)*.22;r*=1.-.5*smoothstep(.55,1.,length(k))*smoothstep(.3,-.6,k.y);col=mix(col,r,a*(1.-t.g));}',
 ' col=clamp(col,0.,1.);gl_FragColor=vec4(col*fade,fade);}'].join('\n');
 var ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 function flaeche(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function bild(u){return new Promise(function(ok,no){var i=new Image;i.decoding='async';i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};i.onerror=no;i.src=u})}
+/* ein Bild, das nicht ankommt, wird noch dreimal geholt */
+function bild(u,z){return new Promise(function(ok,no){var i=new Image;i.decoding='async';i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};i.onerror=function(){var n=(z||0)+1;if(n>3)return no(Error('Bild fehlt '+u));setTimeout(function(){bild(u,n).then(ok,no)},[0,600,2200,6000][n])};i.src=u+(z?'?r='+z:'')})}
 /* weiche Kurve durch die Punkte (Catmull-Rom) */
 function kurve(p){if(p.weich)return p.weich;var o=[],n=p.length;for(var i=0;i<n-1;i++){var a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(n-1,i+2)];for(var j=0;j<10;j++){var t=j/10,u=t*t,w=u*t;o.push([0,1].map(function(q){return .5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*u+(3*b[q]-a[q]-3*c[q]+d[q])*w)}))}}o.push(p[n-1]);p.weich=o;return o}
 /* weicher Pinsel, nachgeschlagen ueber den quadrierten Abstand */
@@ -84,7 +87,7 @@ Spiegel.prototype={
     this.k=w>700?.4:.6;this.mw=Math.ceil(w*this.k);this.mh=Math.ceil(h*this.k);this.m=new Float32Array(this.mw*this.mh);this.mb=new Uint8Array(this.mw*this.mh);this.my0=0;this.my1=this.mh;
     this.q=.6;this.dw=Math.ceil(w*this.q);this.dh=Math.ceil(h*this.q);this.db=new Uint8Array(this.dw*this.dh*4);this.dy0=this.dh;this.dy1=0;this.T.width=this.cv.width;this.T.height=this.cv.height;
     var R={willReadFrequently:true};this.tx=this.T.getContext('2d',R);
-    this.basis=null;this.tropfen=[];
+    this.basis=null;this.form=null;this.tropfen=[];
     this.felder();this.deck();return true},
   felder:function(){var g=this.gl,w=this.W,h=this.H;this.my0=0;this.my1=this.mh;g.uniform2f(this.u.G,w,h);g.uniform1f(this.u.N,1);g.uniform1f(this.u.E,this.o.auslauf||0);g.uniform1f(this.u.K,w>700?1024:760);
     this.feld('M',this.mw,this.mh,g.LUMINANCE,this.mb);this.feld('D',this.dw,this.dh,g.RGBA,this.db);this.lade('T',this.T)},
@@ -110,6 +113,9 @@ Spiegel.prototype={
   bahn:function(p,t0,t1,r){p=kurve(p);var n=p.length-1,s=0,L=[],i;for(i=0;i<n;i++){var q=Math.hypot((p[i+1][0]-p[i][0])*this.W,(p[i+1][1]-p[i][1])*this.H);L.push(q);s+=q}
     var z=this;function o(t){var u=t*s,i=0;while(i<n-1&&u>L[i]){u-=L[i];i++}var e=L[i]?u/L[i]:0;return[(p[i][0]+(p[i+1][0]-p[i][0])*e)*z.W,(p[i][1]+(p[i+1][1]-p[i][1])*e)*z.H]}
     var a=o(t0),st=Math.max(1,Math.ceil((t1-t0)*s/14));for(i=1;i<=st;i++){var b=o(t0+(t1-t0)*i/st);this.strich(a[0],a[1],b[0],b[1],r,.8);a=b}return a},
+  /* Form der freien Flaeche mit weichem Rand: f(x,y) in CSS-Pixeln, 0..1. kappe(k) haelt die Hand darin und fuellt sie bis k auf */
+  formen:function(f){var F=this.form=new Float32Array(this.m.length),w=this.mw,k=this.k;for(var j=0,i=0;j<this.mh;j++)for(var x=0;x<w;x++,i++)F[i]=255*f((x+.5)/k,(j+.5)/k)},
+  kappe:function(k){var M=this.m,F=this.form;if(!F)return;for(var i=0,n=M.length;i<n;i++){var f=F[i];if(M[i]>f)M[i]=f;if(M[i]<f*k)M[i]=f*k}this.my0=0;this.my1=this.mh},
   merke:function(){this.basis=new Float32Array(this.m)},
   schritt:function(dt,jetzt){var an=0,i,z=this;
     if(this.film){an=1;if(this.film(dt)===false)this.film=null}
