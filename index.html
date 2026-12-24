@@ -33,36 +33,59 @@
 @media (max-width:699px){.stuhl{left:50%;right:auto;margin-left:-190px;width:380px;bottom:calc(138px + 2.12*min(9.1vw,46px) + 1.2%)}.led{height:7px}.led-o:after,.led-u:after{top:7px;height:84px}.led-wand:after{height:90px}}
 </style><style id="googlelink">.gg{margin-top:6px}.gg a{display:inline-block;padding:9px 0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}@media(hover:hover){.gg a:hover{color:#b9a6ff}}.gg a.jr-beruehrt{color:#b9a6ff}</style>
 <style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
-<style id="spiegellicht">.stuhl picture,.stuhl picture img{will-change:transform;backface-visibility:hidden}/* 24.12 Julia: unter Maus und Finger wird nur der goldene Rahmen heller, das Violett bleibt gleich, nichts bewegt sich */
-.stuhl .treff{position:absolute;left:7.9%;top:16.0%;right:7.9%;bottom:16.0%;pointer-events:auto}
+<style id="spiegellicht">.stuhl picture,.stuhl picture img{will-change:transform;backface-visibility:hidden}.stuhl .treff{position:absolute;left:7.9%;top:16.0%;right:7.9%;bottom:16.0%;pointer-events:auto}
 .stuhl .glut{will-change:opacity;backface-visibility:hidden;position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity 1.9s cubic-bezier(.4,0,.4,1)}
 @media(hover:hover){.treff:hover~.glut,.dg.oben:hover~.glut{opacity:1;transition-duration:1.4s}}
 .treff.jr-beruehrt~.glut,.treff:active~.glut{opacity:1}
 </style>
-<style id="logogold">/* 24.12 Julia: unter Maus und Finger wird nur das Gold im Kreis langsam heller und erlischt langsam, wie beim Spiegel */
-.schildgold{position:relative;display:block;flex:none}.schildgold .schild{display:block}
+<style id="logogold">.schildgold{position:relative;display:block;flex:none}.schildgold .schild{display:block}
 .schildgold i{position:absolute;inset:12px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,206,120,0) 74%,rgba(255,204,116,.28) 85%,rgba(255,216,140,.75) 94%,rgba(255,236,184,1) 100%);transition:opacity 1.9s cubic-bezier(.4,0,.4,1)}
 @media(hover:hover){.schildgold:hover i{opacity:1;transition-duration:1.4s}}
 .schildgold.jr-beruehrt i,.schildgold:active i{opacity:1;transition-duration:1.4s}
 </style>
-<style id="logolicht">/* 23.12 Julia: der Kreis leuchtet wie im Laden: innen Gold, aussen Violett, nur leiser, Buchstaben weiss, Kopfzeile wie vorher; Bewertungen unter Maus und Finger mit einem Hauch Violett */
-.kontakt .schild,.kontakt .offen.zu .schild{border-color:#23253a;border-width:5px;box-shadow:0 0 4px 1px rgba(150,130,255,.6),0 0 24px 7px rgba(98,74,240,.5),inset 0 0 0 1px rgba(232,186,100,.75),inset 0 0 15px 3px rgba(232,176,82,.42)}
+<style id="logolicht">.kontakt .schild,.kontakt .offen.zu .schild{border-color:#23253a;border-width:5px;box-shadow:0 0 4px 1px rgba(150,130,255,.6),0 0 24px 7px rgba(98,74,240,.5),inset 0 0 0 1px rgba(232,186,100,.75),inset 0 0 15px 3px rgba(232,176,82,.42)}
 .kontakt .offen:not(.zu) .schild{box-shadow:0 0 5px 1px rgba(160,142,255,.75),0 0 28px 8px rgba(98,74,240,.58),inset 0 0 0 1px rgba(242,200,116,.9),inset 0 0 17px 4px rgba(242,186,92,.52)}
 .stimme:hover{box-shadow:inset 0 0 0 1.5px rgba(214,206,255,.8),inset 0 0 22px rgba(150,130,255,.24),0 0 16px 2px rgba(104,80,240,.42)}
 html .stimme.jr-beruehrt{box-shadow:inset 0 0 0 2px rgba(214,206,255,.9),inset 0 0 24px rgba(150,130,255,.28),0 0 14px 2px rgba(104,80,240,.42)}
 </style>
-<style id="regaldinge">/* 24.12 Julia: jeder Gegenstand auf den Regalen antwortet fuer sich, klein und wie in echt; oben ganz wenig, unter der Wabe noch weniger, bei den Bildern etwas mehr */
-.dbox{display:block;position:relative}.regal .dbox>img{width:100%;margin:0}
+<style id="regaldinge">.dbox{display:block;position:relative}.regal .dbox>img{width:100%;margin:0}
 .dg{position:absolute;display:block;pointer-events:auto}
 html .dg img,html .stuhl .dg img,html .regal .dg img{display:block;width:100%;height:100%;margin:0;transition:none;will-change:transform;backface-visibility:hidden}
 .stuhl .glut{pointer-events:none}
 .betrag .wahltext{display:none;font:600 max(15px,calc(var(--r)*.155))/1.25 var(--sans,inherit);text-align:center;max-width:calc(var(--r)*1.25);color:#fff;text-wrap:balance}
 .betrag.leer{justify-content:center;padding-bottom:0}.betrag.leer small,.betrag.leer b{display:none}.betrag.leer .wahltext{display:block}
 </style>
-<style id="tablet-24-12">/* 24.12: auf dem Tablet lag der Spiegel ueber Titel und Telefonnummer. Hochkant haengt er jetzt mittig ueber dem Text, quer ist er schmaler */
-@media (min-width:700px) and (max-width:1000px) and (orientation:portrait){.stuhl{left:50%;right:auto;margin-left:-333px;bottom:calc(172px + 11.5vw)}}
+<style id="tablet-24-12">@media (min-width:700px) and (max-width:1000px) and (orientation:portrait){.stuhl{left:50%;right:auto;margin-left:-333px;bottom:calc(172px + 11.5vw)}}
 @media (min-width:700px) and (max-width:1000px) and (orientation:landscape){.stuhl{width:44vw}}
 @media (min-width:1001px) and (max-width:1279px){.stuhl{width:47vw}}
+</style><style id="geraete-24-12">
+@media (min-width:1001px) and (max-width:1279px){.stuhl{--b:46vw}}
+@media (min-width:701px) and (max-width:1000px) and (orientation:landscape){.stuhl{--b:44vw}}
+@media (min-width:1001px) and (max-width:1279px),(min-width:701px) and (max-width:1000px) and (orientation:landscape){.stuhl{width:var(--b);right:calc(var(--rand) - .0796*var(--b));top:71%;bottom:auto;transform:translateY(-50%)}}
+/* Handy quer: der Spiegel haengt rechts neben dem Text, mitten auf der freien Wand */
+@media (max-height:500px) and (orientation:landscape) and (max-width:1000px){.held{--decke:24}.held-t{top:calc(24% + max(13px,(76% - 190px)/2));width:calc(100vw - 240px - 2*var(--rand))}.stuhl{--b:44vw;width:var(--b);left:auto;right:calc(var(--rand) - .0796*var(--b));margin:0;top:62%;bottom:auto;transform:translateY(-50%)}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:700px){.stuhl{--b:40vw}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:640px){.held{min-height:362px}.held-t{top:calc(24% + 13px)}}
+/* ganz schmal: das Brett reicht nie bis an den Bildschirmrand. Kurz: etwas weniger Decke, der Spiegel behaelt Luft nach oben und unten */
+@media (max-width:359px) and (orientation:portrait){.stuhl{--b:calc((100vw - 40px)/.845);width:var(--b);margin-left:calc(var(--b)/-2)}}
+@media (max-height:620px) and (max-width:699px) and (orientation:portrait){.held{--decke:22}.stuhl{--b:min(330px,calc((100vw - 40px)/.845));width:var(--b);margin-left:calc(var(--b)/-2)}}
+/* Tablet: das Regal beim Studio steht neben dem Titel ueber dem ersten Foto, nie dahinter. Ab 1181 ist das Regal unter der Wabe nicht breiter als seine Spalte, und die Tasse haelt Abstand zur Oeffnungszeit */
+@media (min-width:700px) and (max-width:1180px){.r2{width:clamp(230px,31vw,300px);transform:translateY(calc(-100% + 52px)) scaleX(-1)}}
+@media (min-width:1181px) and (max-width:1287px){.r1{width:296px}}
+@media (min-width:1280px) and (max-width:1379px){.r3{width:194px}}
+/* Handy quer: «zusammen günstiger» steht nicht mehr dicht an der Naht */
+@media (min-width:820px) and (max-width:859px){.g1 .fach small{font-size:14.5px;letter-spacing:-.005em}}
+
+html.jr-finger .treff:active:not(.jr-beruehrt):not(.glueht)~.glut,html.jr-finger .schildgold:active:not(.jr-beruehrt):not(.glueht) i{opacity:0}
+/* Finger auf Spiegel oder Logo: das Gold ist nach 0,4 s ganz da und erlischt so langsam wie unter der Maus */
+html.jr-finger .treff.jr-beruehrt~.glut,html.jr-finger .schildgold.jr-beruehrt i{transition-duration:.4s}
+.treff.glueht~.glut,.schildgold.glueht i{opacity:1!important;transition-duration:.4s!important}
+/* Tablet: die Titelzeile neben dem Regal faengt den Finger nicht mehr ab, die Sachen darauf antworten wie am Computer */
+@media (max-width:1180px){.bilder .s-kopf{pointer-events:none}.bilder .s-kopf>*{pointer-events:auto}}
+/* Leisten auf dem Handy: ein Wisch, ein Bild */
+@media (max-width:699px){.wand .bild,.stimmen .stimme{scroll-snap-stop:always}}
+/* was sich unter dem Finger bewegt, liegt schon vorher auf einer eigenen Ebene, sonst zittert es auf manchen Handys */
+@media (any-pointer:coarse){.glas img,.ding{will-change:transform}}
 </style>
 </head>
 <body>
@@ -80,9 +103,16 @@ html .dg img,html .stuhl .dg img,html .regal .dg img{display:block;width:100%;he
     <div class="tun"><a class="knopf" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a><a class="knopf zwei" href="tel:+41786796747">078 679 67 47</a></div>
   </div>
   <div class="regal r0 leer" id="heldregal" aria-hidden="true"></div>
-  <div class="stuhl" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="licht/img/leer_spiegel_held2_k.webp"><img src="licht/img/leer_spiegel_held2.webp" alt="" width="1500" height="743" fetchpriority="high" decoding="sync"></picture><i class="treff"></i><span class="dg" data-art="h" data-g="1.3" style="left:23.2%;top:72.948%;width:14.067%;height:8.345%"><img src="licht/img/st_h_masch.webp" alt="" width="211" height="62" decoding="sync" style="transform-origin:92% 96%"></span><span class="dg oben" data-art="k" data-g="2.6" style="left:42.133%;top:63.257%;width:3.933%;height:18.035%"><img src="licht/img/st_h_pinsel.webp" alt="" width="59" height="134" decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="1.3" style="left:45.8%;top:71.467%;width:9.067%;height:9.825%"><img src="licht/img/st_h_schale.webp" alt="" width="136" height="73" decoding="sync" style="transform-origin:44% 98%"></span><span class="dg" data-art="h" data-g="1.6" style="left:56.933%;top:70.121%;width:12.267%;height:11.44%"><img src="licht/img/st_h_messer.webp" alt="" width="184" height="85" decoding="sync" style="transform-origin:20% 96%"></span><span class="dg oben" data-art="k" data-g="0.9" style="left:70.933%;top:56.662%;width:4.867%;height:24.63%"><img src="licht/img/st_h_flasche1.webp" alt="" width="73" height="183" decoding="sync" style="transform-origin:50% 99%"></span><span class="dg oben" data-art="k" data-g="1.3" style="left:76.267%;top:62.719%;width:4.467%;height:18.573%"><img src="licht/img/st_h_flasche2.webp" alt="" width="67" height="138" decoding="sync" style="transform-origin:50% 99%"></span><img class="glut" src="licht/img/spiegel_gold.webp" alt="" decoding="sync"></div>
+  <div class="stuhl" aria-hidden="true"><picture><source media="(max-width:699px)" srcset="licht/img/leer_spiegel_held2_k.webp"><img src="licht/img/leer_spiegel_held2.webp" alt="" width="1500" height="743" fetchpriority="high" decoding="sync"></picture><i class="treff"></i><span class="dg" data-art="h" data-g="1.3" style="left:23.2%;top:72.948%;width:14.067%;height:8.345%"><img fetchpriority="high" src="licht/img/st_h_masch.webp" alt="" width="211" height="62" decoding="sync" style="transform-origin:92% 96%"></span><span class="dg oben" data-art="k" data-g="2.6" style="left:42.133%;top:63.257%;width:3.933%;height:18.035%"><img fetchpriority="high" src="licht/img/st_h_pinsel.webp" alt="" width="59" height="134" decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="1.3" style="left:45.8%;top:71.467%;width:9.067%;height:9.825%"><img fetchpriority="high" src="licht/img/st_h_schale.webp" alt="" width="136" height="73" decoding="sync" style="transform-origin:44% 98%"></span><span class="dg" data-art="h" data-g="1.6" style="left:56.933%;top:70.121%;width:12.267%;height:11.44%"><img fetchpriority="high" src="licht/img/st_h_messer.webp" alt="" width="184" height="85" decoding="sync" style="transform-origin:20% 96%"></span><span class="dg oben" data-art="k" data-g="0.9" style="left:70.933%;top:56.662%;width:4.867%;height:24.63%"><img fetchpriority="high" src="licht/img/st_h_flasche1.webp" alt="" width="73" height="183" decoding="sync" style="transform-origin:50% 99%"></span><span class="dg oben" data-art="k" data-g="1.3" style="left:76.267%;top:62.719%;width:4.467%;height:18.573%"><img fetchpriority="high" src="licht/img/st_h_flasche2.webp" alt="" width="67" height="138" decoding="sync" style="transform-origin:50% 99%"></span><img class="glut" fetchpriority="low" src="licht/img/spiegel_gold.webp" alt="" decoding="sync"></div>
   <div class="led led-o" aria-hidden="true"></div>
 </section>
+<script id="ganz">
+/* Spiegel und Regal kommen als Ganzes: erst wenn das Brett und alle Dinge darauf geladen sind, weich eingeblendet. So steht bei langsamem Netz nichts in der Luft */
+window.__ganz=function(el){var b=[].filter.call(el.querySelectorAll("picture img,.dbox>img,.dg img"),function(i){return!(i.complete&&i.naturalWidth)}),n=b.length;if(!n)return;
+  el.style.opacity=0;function da(){if(--n)return;el.style.transition="opacity .45s";el.style.opacity="";setTimeout(function(){el.style.transition=""},600)}
+  b.forEach(function(i){var war=0;function f(){if(!war){war=1;da()}}i.addEventListener("load",f);i.addEventListener("error",function(){setTimeout(f,4000)})})};
+__ganz(document.querySelector(".stuhl"));
+</script>
 <script id="vorab">
 /* Laeuft vor dem ersten Bild: Oeffnungszeit, Raummasse, der dunkle Raum und wie das Licht darin angeht. Braucht keine Datei und kein WebGL.
    licht.js rechnet denselben Raum danach fein und uebernimmt weich, wenn alle Lampen schon an sind */
@@ -211,9 +241,11 @@ function leg(c,r,a){if(a<=0)return;c.globalAlpha=a;c.drawImage(r.b,r.x,r.y,r.w,r
    Wer dabei blaettert, tippt oder das Fenster aendert, bekommt den Rest im Zeitraffer: stehen bleibt immer nur der ganze helle Raum ---- */
 var z=0,letzt=0,tempo=1,ende=false,weg=false,raf=0,folge=[],ENDE=1.35;
 function glimm(d){return d<0?0:d<.045?.75:d<.095?.06:d<.14?.9:d<.20?.22:Math.min(1,.22+(d-.20)/.28)*(1+.20*Math.exp(-(d-.26)*(d-.26)*26))}
-var nachtEl,glasEl;
+var nachtEl,glasEl,ledEl,dingEl;
 /* hell: der Schatten auf der Seite darunter und auf dem Foto, sp: der warme Schein im Glas */
-function hellen(hell,sp){nachtEl=nachtEl||$("nacht");glasEl=glasEl||$("glasnacht");if(nachtEl)nachtEl.style.opacity=((89-ton(WL[1]*(.36+.64*hell)))/87).toFixed(3);if(glasEl){glasEl.style.opacity=(.84*(1-hell)).toFixed(3);glasEl.parentNode.style.setProperty("--sp",sp.toFixed(2))}}
+function hellen(hell,sp,ra){nachtEl=nachtEl||$("nacht");ledEl=ledEl||document.querySelector(".led-o");dingEl=dingEl||document.querySelector(".stuhl");
+  if(ledEl)ledEl.style.opacity=ra<1?ra.toFixed(3):"";if(dingEl)dingEl.style.filter=hell<1?"brightness("+(.34+.66*hell).toFixed(3)+")":"";
+  glasEl=glasEl||$("glasnacht");if(nachtEl)nachtEl.style.opacity=((89-ton(WL[1]*(.36+.64*hell)))/87).toFixed(3);if(glasEl){glasEl.style.opacity=(.84*(1-hell)).toFixed(3);glasEl.parentNode.style.setProperty("--sp",sp.toFixed(2))}}
 /* der Raum mit den Helligkeiten in AN, dazu Kante (ra), Raumlicht (hell) und Spiegel (sp) */
 function raumMalen(ra,hell,sp){var c=c0,o=Math.min(58,G.yh*.17),k;c.setTransform(cv.width/G.W,0,0,cv.height/G.H,0,0);c.globalCompositeOperation="source-over";c.globalAlpha=1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
   decke(c,ra);rohre(c,ra);
@@ -222,8 +254,8 @@ function raumMalen(ra,hell,sp){var c=c0,o=Math.min(58,G.yh*.17),k;c.setTransform
   wand(c,ra,hell);c.setTransform(1,0,0,1,0,0)}
 function male(t){var ra,hell,sp;
   if(ruhig){ra=hell=sp=weich(0,.7,t);AN.fill(VOLL*ra,1)}
-  else{G.Z.forEach(function(q,i){AN[i+1]=Math.min(1,VOLL*glimm(t-q.t0))});ra=t<.34?0:t<.38?.8:t<.43?.1:Math.min(1,(t-.43)/.25);hell=Math.min(1,Math.max(0,(t-.12)/.85));sp=t<.66?0:t<.70?.7:t<.76?.1:Math.min(1,(t-.76)/.35)}
-  raumMalen(ra,hell,sp);hellen(hell,sp)}
+  else{G.Z.forEach(function(q,i){AN[i+1]=Math.min(1,VOLL*glimm(t-q.t0))});ra=weich(.14,.80,t);hell=Math.min(1,Math.max(0,(t-.12)/.85));sp=t<.66?0:t<.70?.7:t<.76?.1:Math.min(1,(t-.76)/.35)}
+  raumMalen(ra,hell,sp);hellen(hell,sp,ra)}
 function vollesLicht(){AN.fill(VOLL,1);raumMalen(1,1,1);HELL=blatt(cv.width,cv.height);HELL.getContext("2d").drawImage(cv,0,0)}
 /* der ganze helle Raum, auch als Unterlage, wenn licht.js weich uebernimmt */
 function fertigbild(c,b,h){c.globalAlpha=1;c.globalCompositeOperation="copy";c.drawImage(HELL,0,0,b,h);c.globalCompositeOperation="source-over"}
@@ -234,7 +266,7 @@ function bereit(){if(!RAHMEN)RAHMEN=rahmen(true)}
 function los(){if(ende)return;bereit();letzt=0;if(!raf&&!ende)raf=requestAnimationFrame(takt)}
 /* hoechstens 34 Tausendstel je Bild: auch ein langsamer Rechner laesst kein Aufblitzen aus */
 function takt(now){raf=0;if(ende)return;bereit();z+=letzt?Math.min(.034,(now-letzt)/1000)*tempo:.012;letzt=now;if(z>=(ruhig?.7:ENDE)){fertig();return}male(z);raf=requestAnimationFrame(takt)}
-function fertig(){if(ende)return;ende=true;bereit();vollesLicht();hellen(1,1);html.classList.remove("dunkel");DECKE=ROHR=WAND=null;setTimeout(reihe,30)}
+function fertig(){if(ende)return;ende=true;bereit();vollesLicht();hellen(1,1,1);html.classList.remove("dunkel");DECKE=ROHR=WAND=null;setTimeout(reihe,30)}
 /* was erst nach dem Licht beginnen soll: eines nach dem anderen, nie waehrend geblaettert wird */
 var rollt=-1e4;
 function reihe(){if(!folge.length)return;if(performance.now()-rollt<160){setTimeout(reihe,170);return}folge.shift()();setTimeout(reihe,40)}
@@ -313,25 +345,38 @@ neu();
 </footer>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1" tabindex="-1">Impressum</h2><p>BA Barber Studio<br>Poststrasse 16<br>9200 Gossau SG</p><p>Telefon: 078 679 67 47</p><button class="knopf" type="button" data-zu>Schliessen</button></dialog>
 <dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2" tabindex="-1">Datenschutz</h2><p>Verantwortlich: BA Barber Studio, Poststrasse 16, 9200&nbsp;Gossau&nbsp;SG, 078&nbsp;679&nbsp;67&nbsp;47.</p><p>Diese Website setzt keine Cookies.<br>Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie&nbsp;die&nbsp;IP&#8209;Adresse.</p><p>Anfragen über WhatsApp laufen über den&nbsp;Dienst&nbsp;von&nbsp;WhatsApp.<br>Dort gelten dessen Datenschutzhinweise.</p><button class="knopf" type="button" data-zu>Schliessen</button></dialog>
-<script src="licht/js/licht.js?v=78"></script>
-<script src="licht/js/held.js?v=80"></script>
-<script src="licht/js/seite.js?v=80" defer></script>
-<script src="licht/js/futter.js?v=78" defer></script>
-<script src="licht/js/sterne.js?v=78" defer></script>
+<script src="licht/js/licht.js?v=91"></script>
+<script src="licht/js/held.js?v=91"></script>
+<script src="licht/js/seite.js?v=91" defer></script>
+<script src="licht/js/futter.js?v=91" defer></script>
+<script src="licht/js/sterne.js?v=91" defer></script>
 <script src="licht/js/nachladen.js" defer></script>
-<script src="licht/js/tippen.js?v=79" defer></script>
+<script src="licht/js/tippen.js?v=91" defer></script>
 <script>document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});</script>
 <script id="regalantwort">(function(){
-if(matchMedia("(prefers-reduced-motion:reduce)").matches||!Element.prototype.animate)return;
-[].forEach.call(document.querySelectorAll(".dg"),function(d){var i=d.querySelector("img"),art=d.dataset.art,g=+d.dataset.g,lauf=null;
-  function los(seite){if(lauf)return;var k=[],n=36,t,s,a;
+var ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches,liegt=false,x0=0,y0=0,weit=0,o={passive:true,capture:true};
+/* Beim Blaettern bewegt sich kein Ding, auch nicht, wenn der Finger ganz langsam losfaehrt: solange er aufliegt, zaehlt nur ein ruhiger Finger. Beim Tippen sofort */
+addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!e.isPrimary)return;liegt=true;x0=e.clientX;y0=e.clientY;weit=0},o);
+["pointermove","pointerrawupdate"].forEach(function(a){addEventListener(a,function(e){if(liegt&&e.isPrimary)weit=Math.max(weit,Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0))},o)});
+["pointerup","touchend","touchcancel"].forEach(function(a){addEventListener(a,function(){liegt=false},o)});
+if(!ruhig&&Element.prototype.animate)[].forEach.call(document.querySelectorAll(".dg"),function(d){var i=d.querySelector("img"),art=d.dataset.art,g=+d.dataset.g,lauf=null,drin=false;
+  function los(seite,finger){if(lauf)return;var k=[],n=36,t,s,a;
     for(var j=0;j<=n;j++){t=j/n;
-      if(art==="k"){s=Math.sin(t*Math.PI*3)*Math.pow(1-t,1.6)*1.45;a="rotate("+(g*s*seite).toFixed(3)+"deg)"}
+      if(art==="k"){s=finger?Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),2)*1.25:Math.sin(t*Math.PI*3)*Math.pow(1-t,1.6)*1.45;a="rotate("+(g*s*seite).toFixed(3)+"deg)"}
       else{s=Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),2);a=art==="h"?"rotate("+((parseFloat(i.style.transformOrigin)>50?1:-1)*g*s).toFixed(3)+"deg)":"scale("+(1+g*.5*s).toFixed(4)+","+(1-g*s).toFixed(4)+")"}
       k.push({transform:a})}
-    lauf=i.animate(k,{duration:art==="k"?1300:950,easing:"linear"});lauf.onfinish=lauf.oncancel=function(){lauf=null}}
-  d.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;var r=d.getBoundingClientRect();los(e.clientX<r.left+r.width/2?1:-1)});
-  new MutationObserver(function(){if(d.classList.contains("jr-beruehrt"))los(1)}).observe(d,{attributes:true,attributeFilter:["class"]});
-})})();</script>
+    lauf=i.animate(k,{duration:art==="k"&&!finger?1300:950,easing:"linear"});lauf.onfinish=lauf.oncancel=function(){lauf=null}}
+  /* Maus: sofort. Stift: nur, wenn er kurz ueber dem Ding stehen bleibt und nicht gerade blaettert */
+  d.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;var r=d.getBoundingClientRect(),s=e.clientX<r.left+r.width/2?1:-1,y=scrollY;
+    if(e.pointerType==="mouse"){los(s);return}
+    drin=true;setTimeout(function(){if(drin&&!liegt&&Math.abs(scrollY-y)<3)los(s)},160)});
+  d.addEventListener("pointerleave",function(){drin=false});
+  new MutationObserver(function(){function ja(){if(d.classList.contains("jr-beruehrt")&&(!liegt||weit<4))los(1,true)}if(liegt)setTimeout(ja,140);else ja()}).observe(d,{attributes:true,attributeFilter:["class"]});
+});
+/* ein kurzer Tipp auf Spiegel oder Logo: das Gold ist nach 0,4 s da, bleibt kurz und erlischt langsam, wie unter der Maus */
+[].forEach.call(document.querySelectorAll(".treff,.stuhl .dg.oben,.schildgold"),function(e){var z=0,ziel=e.closest(".stuhl")?e.closest(".stuhl").querySelector(".treff"):e;
+  e.addEventListener("click",function(x){if(x.pointerType==="mouse")return;ziel.classList.add("glueht");clearTimeout(z);z=setTimeout(function(){ziel.classList.remove("glueht")},1000)})});
+})();
+</script>
 </body>
 </html>
