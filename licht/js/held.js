@@ -28,13 +28,13 @@ function bild(now){raf=0;
     var d=z-q.an;if(Math.abs(d)>.004){q.an+=d*k;lebt=true}else q.an=z});
   if(da<1){da=Math.min(1,da+dt/.6);R.deck=weich(da);lebt=true;if(da>=1){R.davor=null;V.uebernommen()}}
   for(var i=0;i<2;i++){var d=ziel[i]-R.cam[i];if(Math.abs(d)>.0005){R.cam[i]+=d*(1-Math.exp(-dt*5));lebt=true}else R.cam[i]=ziel[i];var e=fz[i]-R.fk[i];if(Math.abs(e)>.002){R.fk[i]+=e*(1-Math.exp(-dt*9));lebt=true}else R.fk[i]=fz[i]}
-  var spaeter=!lebt&&performance.now()<imSpiegel;R.male(W,H,lebt||spaeter?dichte:voll);neige();if(spaeter){clearTimeout(spWarte);spWarte=setTimeout(an,imSpiegel-performance.now()+30)}
+  var spaeter=!lebt&&performance.now()<imSpiegel;R.male(W,H,lebt||spaeter?dichte:voll,neige);if(spaeter){clearTimeout(spWarte);spWarte=setTimeout(an,imSpiegel-performance.now()+30)}
   if(lebt)an();else letzt=0}
 function an(){if(!raf&&sicht&&bereit)raf=requestAnimationFrame(bild)}
 new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting;if(sicht){letzt=0;an()}else{maus=null;ziel=[0,0];fz=[0,0];clearTimeout(abseits);abseits=setTimeout(neutral,3000)}}).observe(held);
 /* Drei Sekunden aus dem Blick und alles ruhig: einmal neutral zeichnen (nicht frueher, sonst stoert es das Anspringen der Sterne). Kommt der Gast frueher zurueck, laufen Licht und Titel weich dorthin */
 function neutral(){if(sicht||!bereit||da<1||!R.cam[0]&&!R.cam[1]&&R.Z.every(function(q){return q.an===1}))return;if(performance.now()-rollt<500){abseits=setTimeout(neutral,500);return}
-  R.cam=[0,0];R.fk=[0,0];R.Z.forEach(function(q){q.an=1});if(R.male(W,H,voll))neige()}
+  R.cam=[0,0];R.fk=[0,0];R.Z.forEach(function(q){q.an=1});R.male(W,H,voll,neige)}
 addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
 function punkt(e){var r=held.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,g=R.geo,dy=(g.yh-y)/g.f,z=dy>0?g.a/dy:1e4;z=Math.min(z,g.Zb-.8);return{x:(x-g.cx)/g.f*Math.min(g.Zb,Math.max(z,1.45)),z:z,u:x/r.width-.5,v:y/r.height-.5}}
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
@@ -46,9 +46,11 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 held.addEventListener("click",function(e){if(e.pointerType==="mouse"||!R.geo||e.target.closest("a,.spiegel,.stuhl"))return;maus=punkt(e);an();clearTimeout(ruhe);ruhe=setTimeout(function(){maus=null;an()},900)});
 function los(){lage();an()}
 R.neu=los;
+/* der Raum wird schon ausgerechnet, waehrend das Licht noch uebersetzt wird */
+setTimeout(function(){if(!bereit)lage()},0);
 BALicht.wenn(0,function(){lage();
   /* einmal messen, wie schnell das Geraet zeichnet, und die Feinheit danach richten */
-  R.messen(W,H,dichte);var t=R.messen(W,H,dichte);
+  var t=R.messen(W,H,dichte);
   if(t>9){guete=Math.max(.55,Math.sqrt(9/t));gueteVoll=Math.min(1,Math.max(.5,Math.sqrt(150/(t*Math.pow(voll/dichte,2)))));lage()}
   BALicht.guete=guete;window.__licht={ms:Math.round(t*10)/10,dichte:dichte,voll:voll};
   bereit=true;an()},ohne);

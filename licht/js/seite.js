@@ -50,11 +50,11 @@ if(L)BAVorab.danach(function(){(function(){var cv=$("#preislampe"),b=cv.parentNo
   function lage(){W=cv.offsetWidth;H=cv.offsetHeight;R.geo={aus:30,cx:W/2,yh:H/2,f:b.offsetWidth/2/.46,a:2.1,R:.46};R.maske=[W/2,H/2]}
   function ziel(){return summe?Math.min(1.12,.74+summe*.0042):0}
   function bild(now){raf=0;if(L.belegt(now,R)||R.dauer>5&&performance.now()-rollt<130&&(halb=!halb)){an();return}var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;/* geht weich auf die neue Helligkeit, ohne Flackern */var z=ziel(),lebt=false,e=z-q.an;if(Math.abs(e)>.004){q.an+=e*(1-Math.exp(-dt*6));lebt=true}else q.an=z;
-    if(R.male(W,H,Math.min(DPR,2)*(lebt?L.guete||1:1)))steht();if(lebt)an()}
+    R.male(W,H,Math.min(DPR,2)*(lebt?L.guete||1:1),steht);if(lebt)an()}
   function steht(){b.classList.add("lebt");if(fest){fest=false;b.classList.remove("fest")}}
   function an(){if(!raf&&sicht&&da)raf=requestAnimationFrame(bild)}
   window.__preislampe=function(b){if(b&&da&&!ruhig.matches)q.an=Math.min(1.42,q.an+b);an()};R.neu=function(){lage();an()};
-  L.wenn(1,function(){clearTimeout(zuSpaet);lage();da=true;an();reihum(function(){if(!sicht&&R.male(W,H,Math.min(DPR,2)))steht()})},festbild);new IntersectionObserver(function(e){var v=sicht;sicht=drin(e[e.length-1]);if(!sicht&&da&&q.an!==ziel())reihum(function(){if(!sicht){q.an=ziel();R.male(W,H,Math.min(DPR,2))}});if(sicht&&!v){an();if(!da&&!zuSpaet)zuSpaet=setTimeout(festbild,2500)}}).observe(cv);
+  L.wenn(1,function(){clearTimeout(zuSpaet);lage();da=true;an();reihum(function(){if(!sicht)R.male(W,H,Math.min(DPR,2),steht)},cv)},festbild);new IntersectionObserver(function(e){var v=sicht;sicht=drin(e[e.length-1]);if(!sicht&&da&&q.an!==ziel())reihum(function(){if(!sicht){q.an=ziel();R.male(W,H,Math.min(DPR,2))}},cv);if(sicht&&!v){an();if(!da&&!zuSpaet)zuSpaet=setTimeout(festbild,2500)}}).observe(cv);
   /* Maus oder Finger auf der grossen Wabe: sie leuchtet kurz auf */
   function auf(){__preislampe(.34)}if(zeigbar)b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")auf()});finger(b,auf,function(){});
   neuMass(b,function(){lage();an()})})();
@@ -70,10 +70,10 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
     R.geo={cx:x,yh:y,f:1,a:1,R:r};var b=r*.052;R.e=[b*b*4,b*b*46,.12,p.k];R.e2=[p.w,p.q||.24,r*p.rx,r*p.ry];R.still=zonen();R.maske=[1,p.f||90]}
   function bild(now){raf=0;if(gemalt&&!sieht){zk=zi=0;schuld=true;return}if(performance.now()-rollt<130){clearTimeout(warte);warte=setTimeout(an,140);return}if(L.belegt(now,R)){an();return}
     schuld=false;var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;var d=zi-zk,lebt=false;if(Math.abs(d)>.006){zk+=d*(1-Math.exp(-dt*6));lebt=true}else zk=zi;
-    R.zeiger=[zz[0],zz[1],zk];if(R.male(W,H,W<700?1:.8)&&!gemalt){gemalt=true;zeig()}if(lebt)an()}
+    R.zeiger=[zz[0],zz[1],zk];R.male(W,H,W<700?1:.8,function(){if(!gemalt){gemalt=true;zeig()}});if(lebt)an()}
   function an(){if(!raf&&da)raf=requestAnimationFrame(bild)}
   R.neu=function(){lage();an()};
-  L.wenn(4,function(){reihum(function(){lage();da=true;an()})});var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();blick=true;zeig()}},{rootMargin:"-12% 0px"});o.observe(cv);new IntersectionObserver(function(e){sieht=drin(e[e.length-1]);if(sieht&&schuld)an()}).observe(cv);neuMass(cv,R.neu);
+  L.wenn(4,function(){reihum(function(){lage();da=true;an()},cv)});var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();blick=true;zeig()}},{rootMargin:"-12% 0px"});o.observe(cv);new IntersectionObserver(function(e){sieht=drin(e[e.length-1]);if(sieht&&schuld)an()}).observe(cv);neuMass(cv,R.neu);
   if(zeigbar){sek.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||performance.now()-rollt<160)return;var r=cv.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});sek.addEventListener("pointerleave",function(){zi=0;an()})}
   finger(sek,function(x,y){var r=cv.getBoundingClientRect();zz=[x-r.left,y-r.top];zi=1;an()},function(){zi=0;an()})});
 
@@ -82,14 +82,14 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
   function lage(){W=el.offsetWidth;H=el.offsetHeight;var k=W<700;R.geo={cx:W/2,yh:H/2,f:1,a:1,R:1,sp:{r:k?24:26,e:k?12:14,w:W/2-1,h:H/2-1}};R.e=[k?11:12,k?1.75:1.95,0,0];R.e2=[1,1,1,1]}
   function bild(now){raf=0;if(performance.now()-rollt<130){clearTimeout(warte);warte=setTimeout(an,140);return}if(L.belegt(now,R)){an();return}var dt=Math.min(.05,(now-letzt)/1000||.016);letzt=now;var d=zi-zk,lebt=false;if(Math.abs(d)>.005){zk+=d*(1-Math.exp(-dt*7));lebt=true}else zk=zi;R.zeiger=[zz[0],zz[1],zk*.7];R.male(W,H,lebt||zi?Math.min(DPR,1.5):Math.min(DPR,2));if(lebt)an()}
   function an(){if(!raf&&da)raf=requestAnimationFrame(bild)}
-  R.neu=function(){lage();an()};L.wenn(5,function(){reihum(function(){lage();da=true;an()})},function(){el.classList.add("fest")});neuMass(el,function(){lage();an()});
+  R.neu=function(){lage();an()};L.wenn(5,function(){reihum(function(){lage();da=true;an()},cv)},function(){el.classList.add("fest")});neuMass(el,function(){lage();an()});
   if(zeigbar&&!ruhig.matches){el.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=el.getBoundingClientRect();zz=[e.clientX-r.left,e.clientY-r.top];zi=1;an()},{passive:true});el.addEventListener("pointerleave",function(){zi=0;an()})}
   if(!ruhig.matches)finger(el,function(x,y){var r=el.getBoundingClientRect();zz=[x-r.left,y-r.top];zi=1;an()},function(){zi=0;an()})})();
 
 /* ---------- Boden: dunkle Dielen bis an die Wand ---------- */
 (function(){var cv=$("#boden"),R=L.szene(cv,2);if(!R)return;
   function male(){var W=cv.offsetWidth,H=cv.offsetHeight,f=W<700?430:640,b=1.35,Zb=W<700?3.7:3.9,yh=-(b*f/Zb);R.geo={cx:W/2,yh:yh,f:f,a:1.15,b:b,Zb:Zb,R:.47};R.hell=1;R.e=[b*f/(H-yh),0,0,0];R.male(W,H,Math.min(DPR,2))}
-  R.neu=male;L.wenn(2,function(){reihum(male)});neuMass(cv,male)})();
+  R.neu=male;L.wenn(2,function(){reihum(male,cv)});neuMass(cv,male)})();
 });
 
 /* ---------- Fotos: eines nach dem anderen laden und entpacken, waehrend der Gast den ersten Bildschirm ansieht, nie waehrend geblaettert wird. Sonst entpackt Safari alle auf einmal und das Blaettern stockt ---------- */

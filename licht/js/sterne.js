@@ -27,13 +27,14 @@ function bild(now){raf=0;if(band&&performance.now()-band<130){if(intro&&start&&l
   for(var i=0;i<2;i++){var d=ziel[i]-R.cam[i];if(Math.abs(d)>.001){R.cam[i]+=d*(1-Math.exp(-dt*6));lebt=true}}
   var zi=zeigt?1:0,dz=zi-zk;if(Math.abs(dz)>.004){zk+=dz*(1-Math.exp(-dt*6));lebt=true}else zk=zi;
   R.zeiger=[zz[0],zz[1],zk];
-  if(R.male(W,H,intro||lebt?dichte:voll)){feld.classList.add("lebt");if(fest){fest=false;feld.classList.remove("fest")}}
+  R.male(W,H,intro||lebt?dichte:voll,steht);
   if(intro||lebt)an_();else letzt=0}
 /* dauert das Uebersetzen lange oder geht es nicht, steht solange das fertige Bild da, und das Licht ist dann gleich an */
 var fest=false,zuSpaet=0;
+function steht(){feld.classList.add("lebt");if(fest){fest=false;feld.classList.remove("fest")}}
 function festbild(){if(bereit)return;fest=true;intro=false;GOLD.forEach(function(p){Q[p].an=.9;Q[p].stern=1});feld.classList.add("fest")}
 /* wer mitten im Anspringen weiterblaettert, findet beim Zurueckkommen alle fuenf fertig vor */
-function ganz(){intro=false;GOLD.forEach(function(p){Q[p].an=.9;Q[p].stern=1});se.an=.34;se.warm=v6=0;R.se=[0,1,0,0];BALicht.reihum(function(){if(!sicht)R.male(W,H,voll)})}
+function ganz(){intro=false;GOLD.forEach(function(p){Q[p].an=.9;Q[p].stern=1});se.an=.34;se.warm=v6=0;R.se=[0,1,0,0];BALicht.reihum(function(){if(!sicht)R.male(W,H,voll)},cv)}
 function an_(){if(!raf&&sicht&&bereit)raf=requestAnimationFrame(bild)}
 /* wer die Bewertungen zur Seite schiebt, waehrend die Waben noch angehen: das Licht haelt kurz inne und geht danach an derselben Stelle weiter, damit die Leiste ruhig laeuft */
 var band=0,bx=0,by=0;
@@ -48,6 +49,6 @@ function maus(f){return function(e){if(e.pointerType!=="touch")f()}}
 a6.addEventListener("pointerenter",maus(auf));a6.addEventListener("pointerleave",maus(zu));a6.addEventListener("focus",function(){if(a6.matches(":focus-visible"))auf()});a6.addEventListener("blur",zu);BALicht.finger(a6,auf,zu);
 a6.addEventListener("click",function(){a6.classList.add("gewaehlt");an_()});
 R.neu=function(){lage();an_()};
-BALicht.wenn(1,function(){clearTimeout(zuSpaet);lage();bereit=true;an_();BALicht.reihum(function(){if(!sicht&&!start&&R.male(W,H,dichte))feld.classList.add("lebt")})},festbild);
+BALicht.wenn(1,function(){clearTimeout(zuSpaet);lage();bereit=true;an_();BALicht.reihum(function(){if(!sicht&&!start)R.male(W,H,dichte,function(){feld.classList.add("lebt")})},cv)},festbild);
 var z=0;new ResizeObserver(function(){if(!bereit)return;clearTimeout(z);z=setTimeout(function(){lage();an_()},60)}).observe(feld);
 });

@@ -5,7 +5,7 @@
 var VS="#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 var FS=`precision highp float;precision highp int;
 out vec4 o;
-uniform vec2 uR;uniform float uD;
+uniform vec2 uR;uniform float uD,uO; /* uO: so viele Zeilen liegen unter dem Streifen, der gerade gezeichnet wird */
 uniform vec4 uK;   /* cx, yh, f, art (0 Raum, 1 Wabenlampe von vorn, 2 Boden) */
 uniform vec4 uG;   /* Decke ueber Kamera, Boden unter Kamera, Rueckwand z, Wabenseite */
 uniform vec4 uM;   /* Spiegel: Mitte x,y, halbe Breite, Hoehe (m) */
@@ -223,7 +223,7 @@ vec4 leder(vec2 px,float w1){
   return vec4(ton(c),1.)*al;}
 #endif
 void main(){
-  vec2 px=vec2(gl_FragCoord.x,uR.y*uD-gl_FragCoord.y)/uD;float korn=(texture(uN,gl_FragCoord.xy/256.).b-.5)*.012;vec3 c=vec3(0);float al=1.;
+  vec2 fc=gl_FragCoord.xy+vec2(0.,uO),px=vec2(fc.x,uR.y*uD-fc.y)/uD;float korn=(texture(uN,fc/256.).b-.5)*.012;vec3 c=vec3(0);float al=1.;
 #if ART==0
   vec3 d=vec3((px.x-uK.x)/uK.z,(uK.y-px.y)/uK.z,1.);vec3 C=vec3(uC.xy,0.);
   float a=uG.x-C.y,tw=uG.z,tc=d.y>0.?a/d.y:1e5;
@@ -262,7 +262,7 @@ function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(
 function T(f){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);f();return t}
 function par(a,b){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,a);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,b===undefined?gl.LINEAR:b)}
 function klemm(){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
-var NAMEN=["uR","uD","uK","uG","uM","uMz","uC","uB","uT","uSe","uW","uZ","uE","uE2","uQ","uWd","uWs","uS","uL","uN"];
+var NAMEN=["uR","uD","uO","uK","uG","uM","uMz","uC","uB","uT","uSe","uW","uZ","uE","uE2","uQ","uWd","uWs","uS","uL","uN"];
 /* Jede Art Flaeche hat ihr eigenes kleines Programm. Uebersetzt wird nebenher, die Seite wartet nie darauf */
 function prog(art){var p=PR[art];if(p)return p;p=PR[art]={ok:false,tot:false,U:{}};var v=sh(gl.VERTEX_SHADER,VS);p.f=sh(gl.FRAGMENT_SHADER,"#version 300 es\n#define ART "+art+"\n"+FS);
   p.pr=gl.createProgram();gl.attachShader(p.pr,v);gl.attachShader(p.pr,p.f);gl.bindAttribLocation(p.pr,0,"p");gl.linkProgram(p.pr);return p}
@@ -271,21 +271,23 @@ function fertig(p){if(p.ok)return true;if(p.tot)return false;if(gl.isContextLost
   gl.useProgram(p.pr);NAMEN.forEach(function(n){p.U[n]=gl.getUniformLocation(p.pr,n)});gl.uniform1i(p.U.uS,0);gl.uniform1i(p.U.uL,1);gl.uniform1i(p.U.uN,2);p.ok=true;return true}
 /* Das allererste Bild eines Programms kostet das Geraet ein Zehntel Sekunde. Darum malt jedes einmal einen Probepunkt, eines nach dem anderen
    und nur, wenn gerade nicht geblaettert wird. Danach wird es ein Fuenftelsekunde in Ruhe gelassen, sonst wartet die ganze Seite mit */
-var REIHE=[0,1,4,5,2],frei=false,wartend={},rollt=0,folge=[],laeuft=false;
-addEventListener("scroll",function(){rollt=performance.now()},{passive:true,capture:true});
-function steht(){return performance.now()-rollt>170}
-/* Ruhige Flaechen werden nacheinander vorgezeichnet, nie waehrend geblaettert wird */
-function reihum(f){folge.push(f);if(laeuft)return;laeuft=true;(function w(){if(!steht()){setTimeout(w,140);return}var g=folge.shift();if(!g){laeuft=false;return}g();setTimeout(w,60)})()}
+var REIHE=[0,1,4,5,2],frei=false,wartend={},rollt=0,quer=0,folge=[],laeuft=false;
+addEventListener("scroll",function(e){rollt=performance.now();if(e.target!==document)quer=rollt},{passive:true,capture:true});
+var tastet=0;["touchstart","touchmove"].forEach(function(n){addEventListener(n,function(){tastet=performance.now()},{passive:true,capture:true})});
+function steht(){return performance.now()-Math.max(rollt,tastet)>170}
+/* Ruhige Flaechen werden nacheinander vorgezeichnet, die naechste zum Blick zuerst, nie waehrend geblaettert wird */
+function reihum(f,el){folge.push([f,el]);if(laeuft)return;laeuft=true;(function w(){if(!steht()||besetzt()){setTimeout(w,besetzt()?20:140);return}if(!folge.length){laeuft=false;return}
+  var i=0,m=1e9;folge.forEach(function(x,n){var q=x[1]&&x[1].getBoundingClientRect(),d=q?Math.max(0,q.top-innerHeight,-q.bottom):0;if(d<m){m=d;i=n}});folge.splice(i,1)[0][0]();setTimeout(w,besetzt()?20:60)})()}
 function freigabe(){if(frei||!gl||gl.isContextLost())return;frei=true;var P=PR;REIHE.forEach(prog);
   (function naechstes(n){if(n>=REIHE.length)return;var a=REIHE[n],p=P[a],mal=0;
-    function weiter(k){if(P!==PR)return;p.warm=k===1;var l=wartend[a]||[];wartend[a]=null;l.forEach(function(x){if(x[k-1])x[k-1]()});naechstes(n+1)}
-    (function w(){if(P!==PR)return;if(gl.isContextLost()||!steht()){setTimeout(w,90);return}if(!fertig(p)){if(p.tot)weiter(2);else setTimeout(w,24);return}
-      gl.useProgram(p.pr);gl.enable(gl.SCISSOR_TEST);gl.viewport(0,0,1,1);gl.scissor(0,0,1,1);gl.drawArrays(gl.TRIANGLES,0,3);var s=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
-      setTimeout(function z(){if(P!==PR)return;if(s&&!gl.isContextLost()&&gl.getSyncParameter(s,gl.SYNC_STATUS)!==gl.SIGNALED&&mal++<50){setTimeout(z,40);return}weiter(1)},200)})()})(0)}
+    function weiter(k){if(P!==PR)return;p.warm=k===1;var l=wartend[a]||[];wartend[a]=null;l.forEach(function(x){if(x[k-1])x[k-1]()});if(wartet)setTimeout(function(){naechstes(n+1)},50);else naechstes(n+1)}
+    (function w(){if(P!==PR)return;if(gl.isContextLost()||!steht()||offen||nach.length){setTimeout(w,offen||nach.length?40:90);return}if(!fertig(p)){if(p.tot)weiter(2);else setTimeout(w,24);return}
+      waermt=wartet;gl.useProgram(p.pr);szenen[0].binde();gl.enable(gl.SCISSOR_TEST);gl.viewport(0,0,1,1);gl.scissor(0,0,1,1);gl.drawArrays(gl.TRIANGLES,0,3);var s=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+      setTimeout(function z(){if(P!==PR)return;if(s&&!gl.isContextLost()&&gl.getSyncParameter(s,gl.SYNC_STATUS)!==gl.SIGNALED&&mal++<50){setTimeout(z,40);return}if(!a&&!steht()){setTimeout(z,90);return}waermt=false;weiter(1);naechster()},wartet?60:200)})()})(0)}
 /* ruft ok, sobald die Art gezeichnet werden kann; sonst fehl */
 function wenn(art,ok,fehl){if(!start()){if(fehl)fehl();return}var p=PR[art];if(p&&p.warm)ok();else if(p&&p.tot){if(fehl)fehl()}else(wartend[art]=wartend[art]||[]).push([ok,fehl])}
 function bau(){
-  PR={};frei=false;wartend={};parallel=gl.getExtension("KHR_parallel_shader_compile");
+  PR={};frei=waermt=false;wartend={};offen=null;nach=[];var wer=gl.getExtension("WEBGL_debug_renderer_info");wartet=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(wer?wer.UNMASKED_RENDERER_WEBGL:gl.RENDERER)||"");parallel=gl.getExtension("KHR_parallel_shader_compile");
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   gl.activeTexture(gl.TEXTURE2);texN=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,rausch());gl.generateMipmap(gl.TEXTURE_2D);par(gl.LINEAR_MIPMAP_LINEAR)});
@@ -303,15 +305,38 @@ function blatt(a,b){var t=performance.now(),kurz=t-blattZeit<500,W0=GC.width,H0=
   if(GC.width!==W0)GC.width=W0;if(GC.height!==H0)GC.height=H0;if(a*b>W0*H0*.5)blattZeit=t}
 /* Je Bild nur eine Flaeche, sobald das Zeichnen Zeit kostet. Wer warten musste, ist im naechsten Bild zuerst dran */
 var bildZ=0,kosten=0,dran=null,naechste=null;
-function belegt(now,s){if(now!==bildZ){bildZ=now;kosten=0;dran=naechste;naechste=null}if(dran&&dran!==s)return true;if(kosten>5){if(!naechste)naechste=s;return true}return false}
+function zaehle(now){if(now!==bildZ){bildZ=now;kosten=0;dran=naechste;naechste=null}}
+function belegt(now,s){zaehle(now);if(besetzt()&&!s.blendet()){if(!naechste)naechste=s;return true}if(dran&&dran!==s)return true;if(kosten>5){if(!naechste)naechste=s;return true}return false}
+/* ---- Grosse Bilder entstehen in Streifen ----
+   Kostet ein Bild auf diesem Geraet mehr Zeit, als zwischen zwei Bildwechseln frei ist, wird je Bildwechsel nur ein Streifen gerechnet, hinter den Kulissen gesammelt und erst das
+   fertige Bild gezeigt. So wartet die Seite beim Blaettern nie auf das Licht. Schnelle Geraete rechnen wie immer alles auf einmal.
+   tempo: Tausendstel je Million Punkte der Decke, einmal echt gemessen. ANTEIL: wie teuer die anderen Arten im Vergleich dazu sind.
+   wartet: Rechner ohne eigene Grafikkarte, dort steht die Seite, solange gezeichnet wird. Dann wird jeder Streifen nachgemessen und das Ergebnis fuer das naechste Bild gemerkt (gelernt) */
+var tempo=0,wartet=false,ANTEIL=[1,3.2,.7,0,.6,1.7],gelernt={},offen=null,nach=[],waermt=false,takt=0,SM=null,sm=null,smZeit=0;
+function besetzt(){return !!offen||waermt}
+/* so viele Tausendstel darf ein Streifen dauern: steht die Seite, etwas mehr */
+function frist(){return steht()?wartet?9:10:wartet?6:8}
+function streifen(o,y,n,c){var p=PR[o.s.art];blatt(o.a,o.H||n);gl.useProgram(p.pr);o.s.binde();gl.viewport(0,0,o.a,n);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,o.a,n);gl.uniform1f(p.U.uO,o.b-y-n);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(c)c.drawImage(GC,0,GC.height-n,o.a,n,0,y,o.a,n)}
+function sammel(a,b){if(!SM){SM=document.createElement("canvas");sm=SM.getContext("2d")}clearTimeout(smZeit);if(SM.width!==a||SM.height!==b){SM.width=a;SM.height=b}else sm.clearRect(0,0,a,b);return sm}
+function raeum(){clearTimeout(smZeit);smZeit=setTimeout(function(){if(!offen&&SM)SM.width=SM.height=0},3000)}
+function schritt(o){var n=Math.min(o.n,o.b-o.y),t=performance.now();if((o.b-o.y-n)&1)n--;/* gerade Zeilen, damit die Punkte genau so liegen wie im Bild am Stueck */
+  streifen(o,o.y,n,sm);o.y+=n;if(wartet)o.z=(o.z+(performance.now()-t)/n)/2;o.n=Math.max(8,Math.min(o.H,Math.floor(frist()/o.z)));
+  if(o.y<o.b)return;if(wartet)gelernt[o.s.art]=o.z*1e6/o.a;offen=null;o.zeige(SM,0,o.a,o.b,o.k);raeum();if(o.fn)o.fn();naechster()}
+function fortsetzen(now){takt=0;if(!offen)return;if(gl.isContextLost()||offen.P!==PR){offen=null;naechster();return}
+  if(performance.now()-quer>130){zaehle(now);var t=performance.now();schritt(offen);kosten+=performance.now()-t}
+  if(offen&&!takt)takt=requestAnimationFrame(fortsetzen)}
+function naechster(){while(nach.length&&!besetzt()){var x=nach.shift();x[0].male(x[1],x[2],x[3],x[4])}}
+/* war die Seite im Hintergrund, kann der Browser Bilder verworfen haben: beim naechsten Blick wird alles neu gezeichnet */
+document.addEventListener("visibilitychange",function(){if(!document.hidden)szenen.forEach(function(s){s.key=""})});
 /* eine Flaeche der Seite */
 function Szene(cv,art){if(!start())return null;
-  var c2=cv.getContext("2d"),self={cv:cv,art:art,e:[0,0,0,0],e2:[0,0,0,0],Z:[],cam:[0,0],fk:[0,0],spLicht:0,umg:1,hell:0,deck:1,davor:null,satin:1,se:[99,99,0,0],zeiger:[0,-.3,0],still:null,versatz:0,maske:[1,1],oben:0},M=null,ZW=[],tS,tL;
+  var c2=cv.getContext("2d"),self={cv:cv,art:art,e:[0,0,0,0],e2:[0,0,0,0],Z:[],cam:[0,0],fk:[0,0],spLicht:0,umg:1,hell:0,deck:1,davor:null,satin:1,se:[99,99,0,0],zeiger:[0,-.3,0],still:null,versatz:0,maske:[1,1],oben:0,key:""},M=null,karteZu="",ZW=[],tS,tL,lager=null;
   self._tex=function(){
     tS=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,32,32,0,gl.RGBA,gl.UNSIGNED_BYTE,null);par(gl.NEAREST,gl.NEAREST);klemm()});
     tL=T(function(){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,LB,LH,0,gl.RGBA,gl.FLOAT,null);par(gl.LINEAR);klemm()})};
   /* Lichtkarte der Rueckwand: Beitrag jeder Wabe einmal ausrechnen */
-  self.karte=function(){var g=self.geo;ZW=self.Z;var n=ZW.length;M=new Float32Array(LB*LH*n);var H=g.a+g.b;ZW.forEach(function(z,q){for(var k=0;k<6;k++){var w0=k*Math.PI/3,w1=w0+Math.PI/3;for(var s=0;s<2;s++){var t=(s+.5)/2,X=z.x+g.R*(Math.cos(w0)*(1-t)+Math.cos(w1)*t),Zz=z.z+g.R*(Math.sin(w0)*(1-t)+Math.sin(w1)*t),dz=g.Zb-Zz;if(dz<.02)continue;
+  self.karte=function(){var g=self.geo;ZW=self.Z;var n=ZW.length,ks=[g.a,g.b,g.R,g.Zb,g.norm].concat(ZW.map(function(z){return z.x+"/"+z.z})).join();if(ks===karteZu)return;karteZu=ks;M=new Float32Array(LB*LH*n);var H=g.a+g.b;ZW.forEach(function(z,q){for(var k=0;k<6;k++){var w0=k*Math.PI/3,w1=w0+Math.PI/3;for(var s=0;s<2;s++){var t=(s+.5)/2,X=z.x+g.R*(Math.cos(w0)*(1-t)+Math.cos(w1)*t),Zz=z.z+g.R*(Math.sin(w0)*(1-t)+Math.sin(w1)*t),dz=g.Zb-Zz;if(dz<.02)continue;
     for(var j=0;j<LH;j++){var y=(j+.5)/LH*H+.03;for(var i=0;i<LB;i++){var dx=((i+.5)/LB-.5)*9-X,r2=dx*dx+y*y+dz*dz;M[(j*LB+i)*n+q]+=dz*(y+.35*Math.sqrt(r2))/(r2*r2)}}}}});
     var m=0,zahl=0,ym=g.norm||1.1;var jm=Math.min(LH-1,Math.max(0,Math.round(ym/H*LH-.5)));for(var i=LB*.40|0;i<LB*.60;i++){for(var k=0;k<n;k++)m+=M[(jm*LB+i)*n+k];zahl++}self.norm=zahl&&m?zahl/m:1};
   var St=new Uint8Array(32*32*4),Li=new Float32Array(LB*LH*4);
@@ -321,22 +346,44 @@ function Szene(cv,art){if(!start())return null;
     if(M&&art===0){var n=ZW.length,s=(self.geo.wl||.40)*self.norm;for(var p=0;p<LB*LH;p++){var a=0,b=0,q=p*n;for(var i=0;i<n;i++){var v=M[q+i]*ZW[i].an;a+=v*(1-ZW[i].warm);b+=v*ZW[i].warm}
       Li[p*4]=s*(a*.90+b*1.);Li[p*4+1]=s*(a*.93+b*.72);Li[p*4+2]=s*(a+b*.34);Li[p*4+3]=1}
       gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LB,LH,gl.RGBA,gl.FLOAT,Li)}}
-  self.dauer=0;self.male=function(w,h,d){var g=self.geo,p=PR[art],t0=performance.now();if(!g||!w||!h||gl.isContextLost()||!p||!fertig(p))return false;var U=p.U;gl.useProgram(p.pr);var a=Math.round(w*d),b=Math.round(h*d);
-    blatt(a,b);
-    gl.viewport(0,0,a,b);lampen();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,texN);
+  self.dauer=0;
+  /* alles, was das Bild bestimmt. Gleich geblieben heisst: es steht schon da und wird nicht noch einmal gerechnet */
+  function zustand(a,b,d){var g=self.geo,q=[a,b,d,self.hell,self.umg,self.satin,self.oben,self.versatz].concat(self.e,self.e2,self.cam,self.fk,self.se,self.zeiger,self.maske,self.still||[]);
+    [g,g.sp||{}].forEach(function(o){for(var n in o)if(typeof o[n]==="number")q.push(o[n])});self.Z.forEach(function(z){q.push(z.i,z.j,z.an,z.warm,z.stern||0)});return q.join()}
+  self.binde=function(){[tS,tL,texN].forEach(function(x,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x)})};
+  self.blendet=function(){return !!lager};
+  function stelle(a,b,d){var g=self.geo,p=PR[art],U=p.U;gl.useProgram(p.pr);lampen();
     gl.uniform2f(U.uR,a/d,b/d);gl.uniform1f(U.uD,d);gl.uniform4f(U.uK,g.cx,g.yh,g.f,0);gl.uniform4fv(U.uE,self.e);gl.uniform4fv(U.uE2,self.e2);if(self.still)gl.uniform4fv(U.uQ,self.still);gl.uniform4f(U.uG,g.a,g.b||0,g.Zb||1,g.R);
     var m=g.sp;if(art===5){gl.uniform4f(U.uM,m.r,m.e,m.w,m.h)}else if(m){gl.uniform4f(U.uM,m.x,m.y,m.w,m.h);gl.uniform4f(U.uMz,-1,0,0,0);}else gl.uniform4f(U.uMz,-1,0,0,0);
     gl.uniform4f(U.uC,self.cam[0],self.cam[1],self.fk[0],self.fk[1]);gl.uniform4f(U.uB,g.rx||0,g.rz0||0,g.rz1||0,g.rahmen||0);
-    gl.uniform4f(U.uT,0,self.umg,g.aus||0,self.hell);gl.uniform4f(U.uSe,self.se[0],self.se[1],self.se[2],self.se[3]);gl.uniform4f(U.uW,self.satin,self.oben,self.maske[0],self.maske[1]);gl.uniform4f(U.uZ,self.zeiger[0],self.zeiger[1],self.zeiger[2],self.versatz);gl.uniform3fv(U.uWd,WD);gl.uniform3fv(U.uWs,art===0?wandton(self.hell):WS);
-    gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,a,b);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform4f(U.uT,0,self.umg,g.aus||0,self.hell);gl.uniform4f(U.uSe,self.se[0],self.se[1],self.se[2],self.se[3]);gl.uniform4f(U.uW,self.satin,self.oben,self.maske[0],self.maske[1]);gl.uniform4f(U.uZ,self.zeiger[0],self.zeiger[1],self.zeiger[2],self.versatz);gl.uniform3fv(U.uWd,WD);gl.uniform3fv(U.uWs,art===0?wandton(self.hell):WS)}
+  /* das fertige Bild auf die Seite. deck unter 1: es kommt weich ueber das, was schon da steht (davor malt es); dafuer wird es einmal aufgehoben und nicht jedes Mal neu gerechnet */
+  function zeige(q,y,a,b,k){var weich=self.deck<1&&self.davor;
+    if((weich||lager)&&q!==lager){if(q===SM&&SM){lager=SM;SM=sm=null}else{lager=lager||document.createElement("canvas");if(lager.width!==a||lager.height!==b){lager.width=a;lager.height=b}var l=lager.getContext("2d");l.globalCompositeOperation="copy";l.drawImage(q,0,y,a,b,0,0,a,b);l.globalCompositeOperation="source-over"}q=lager;y=0}
     if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}
-    /* deck unter 1: das gerechnete Bild kommt weich ueber das, was schon da steht (davor malt es) */
-    if(self.deck<1&&self.davor){self.davor(c2,a,b);c2.globalCompositeOperation="source-over";c2.globalAlpha=self.deck}else c2.globalCompositeOperation="copy";
-    c2.drawImage(GC,0,GC.height-b,a,b,0,0,a,b);c2.globalAlpha=1;t0=performance.now()-t0;kosten+=t0;self.dauer=self.dauer*.7+t0*.3;return true};
-  /* wie lange braucht der Rechner fuer ein Bild? einmal echt messen */
-  self.messen=function(w,h,d){var t=performance.now();if(!self.male(w,h,d))return 0;var x=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,x);return performance.now()-t};
+    if(weich){self.davor(c2,a,b);c2.globalCompositeOperation="source-over";c2.globalAlpha=self.deck}else c2.globalCompositeOperation="copy";
+    c2.drawImage(q,0,y,a,b,0,0,a,b);c2.globalAlpha=1;if(!weich&&lager){lager.width=lager.height=0;lager=null}self.key=k}
+  /* zeichnen. fn laeuft, sobald das Bild wirklich zu sehen ist: gleich, oder nach dem letzten Streifen. true heisst: es steht schon da */
+  self.male=function(w,h,d,fn){var g=self.geo,p=PR[art],t0=performance.now();if(!g||!w||!h||gl.isContextLost()||!p||!fertig(p))return false;
+    var a=Math.round(w*d),b=Math.round(h*d),k=zustand(a,b,d),da=cv.width===a&&cv.height===b;
+    if(da&&k===self.key){if(lager){zeige(lager,0,a,b,k);kosten+=performance.now()-t0}if(fn)fn();return true}
+    if(besetzt()){if(lager&&da)zeige(lager,0,a,b,self.key);nach=nach.filter(function(x){return x[0]!==self});nach.push([self,w,h,d,fn]);return false}
+    var ms=(gelernt[art]||tempo*ANTEIL[art])*a*b/1e6,o={s:self,P:PR,a:a,b:b,y:0,k:k,fn:fn,zeige:zeige};stelle(a,b,d);
+    if(ms>(wartet||!steht()?12:18)){o.z=ms/b;o.n=Math.max(8,Math.floor(frist()/o.z));o.H=Math.min(b,Math.ceil(o.n*1.5/32)*32);if(wartet)o.n=Math.max(8,Math.min(o.n,o.H>>1,art===1?32:64));var frisch=!SM||SM.width!==a||SM.height!==b;sammel(a,b);offen=o;if(!frisch&&art)schritt(o);if(offen&&!takt)takt=requestAnimationFrame(fortsetzen);kosten+=performance.now()-t0;self.dauer=0;return !offen}
+    streifen(o,0,b);zeige(GC,GC.height-b,a,b,k);
+    t0=performance.now()-t0;kosten+=t0;if(wartet)gelernt[art]=t0*1e6/(a*b);self.dauer=self.dauer*.7+t0*.3;if(fn)fn();return true};
+  /* wie lange braucht der Rechner fuer ein Bild? Mit Grafikkarte wie bisher am ganzen Bild gemessen, das erste zaehlt nicht. War er dabei abgelenkt, zaehlt der bessere von zwei Versuchen,
+     sonst waere das Licht den ganzen Besuch lang groeber als noetig. Ohne Grafikkarte genuegen zwei schmale Streifen */
+  self.messen=function(w,h,d){var a=Math.round(w*d),b=Math.round(h*d),p=PR[art],n=Math.max(8,b>>5),o={s:self,a:a,b:b,H:n},x=new Uint8Array(4),l,q,z;if(!self.geo||!w||!h||gl.isContextLost()||!p||!fertig(p))return 0;
+    var c=sammel(a,b);stelle(a,b,d);
+    function lauf(y,n){var t=performance.now(),m;streifen(o,y,n,c);m=performance.now()-t;gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,x);return[performance.now()-t,m]}
+    lauf(0,2);l=lauf(0,2)[0];
+    l=Math.min(l,lauf(0,2)[0]);/* unter 30 Tausendstel je Million Punkte rechnet kein Prozessor, dann war die Messung gestoert */
+    if(wartet)q=[Math.max(a*b*3e-5,(lauf(b>>3,n)[0]+lauf(Math.round(b*.6),n)[0]-2*l)*b/n/2)+l];
+    else{o.H=0;lauf(0,b);q=lauf(0,b);if(q[0]>9){z=lauf(0,b);if(z[0]<q[0])q=z}wartet=q[0]>20&&q[1]>.6*q[0]}raeum();
+    tempo=Math.max(q[0]*.3,q[0]-l)*1e6/(a*b)/ANTEIL[art];return q[0]};
   /* nimmt der Browser auch der sichtbaren Flaeche den Speicher, wird sie danach neu gezeichnet */
-  cv.addEventListener("contextrestored",function(){if(self.neu)wenn(art,self.neu)});
+  cv.addEventListener("contextrestored",function(){self.key="";if(self.neu)wenn(art,self.neu)});
   self._tex();szenen.push(self);return self}
 /* Wandfarbe der Seite in Licht umrechnen (Umkehrung der Tonkurve) */
 var WS=[.2,.22,.28],WD=[.03,.04,.06];
@@ -351,6 +398,8 @@ function finger(el,hell,aus){var x=0,y=0,z=0,da=false,an=false,t=0,f={passive:tr
   function los(){clearTimeout(z);if(!da||an)return;an=true;t=performance.now();hell(x,y)}
   el.addEventListener("touchstart",function(e){weg();if(e.touches.length>1||performance.now()-rollt<90)return;var l=e.target.closest&&e.target.closest(".stimmen,.wand");if(l&&l.scrollWidth>l.clientWidth+8)return;da=true;x=e.touches[0].clientX;y=e.touches[0].clientY;z=setTimeout(los,160)},f);
   el.addEventListener("touchmove",function(e){if(da&&Math.abs(e.touches[0].clientX-x)+Math.abs(e.touches[0].clientY-y)>8)weg()},f);
+  /* sehr langsames Blaettern: die ersten 15 Punkte meldet Chrome nur als pointermove */
+  el.addEventListener("pointermove",function(e){if(da&&!an&&e.pointerType!=="mouse"&&Math.max(Math.abs(e.clientX-x),Math.abs(e.clientY-y))>3)clearTimeout(z)},f);
   el.addEventListener("touchend",function(){if(!da)return;los();da=false;clearTimeout(z);z=setTimeout(weg,Math.max(150,900-(performance.now()-t)))},f);el.addEventListener("touchcancel",weg,f)}
 window.BALicht={finger:finger,szene:Szene,geht:start,wandfarbe:wandfarbe,wandton:wandton,wenn:wenn,reihum:reihum,belegt:belegt};
 })();
