@@ -272,7 +272,7 @@ function fertig(p){if(p.ok)return true;if(p.tot)return false;if(gl.isContextLost
 /* Das allererste Bild eines Programms kostet das Geraet ein Zehntel Sekunde. Darum malt jedes einmal einen Probepunkt, eines nach dem anderen
    und nur, wenn gerade nicht geblaettert wird. Danach wird es ein Fuenftelsekunde in Ruhe gelassen, sonst wartet die ganze Seite mit */
 var REIHE=[0,1,4,5,2],frei=false,wartend={},rollt=0,folge=[],laeuft=false;
-addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
+addEventListener("scroll",function(){rollt=performance.now()},{passive:true,capture:true});
 function steht(){return performance.now()-rollt>170}
 /* Ruhige Flaechen werden nacheinander vorgezeichnet, nie waehrend geblaettert wird */
 function reihum(f){folge.push(f);if(laeuft)return;laeuft=true;(function w(){if(!steht()){setTimeout(w,140);return}var g=folge.shift();if(!g){laeuft=false;return}g();setTimeout(w,60)})()}
@@ -344,5 +344,13 @@ var WS=[.2,.22,.28],WD=[.03,.04,.06];
 function wandton(h){return h>=1?WS:WD.map(function(v){var c=v*(.36+.64*h)*1.10;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return Math.pow(Math.min(1,c),1/2.2)})}
 function wandfarbe(hex){var n=parseInt(hex.slice(1),16);WS=[n>>16&255,n>>8&255,n&255].map(function(v){return v/255});
   WD=WS.map(function(z){var a=0,b=4;for(var i=0;i<40;i++){var m=(a+b)/2,c=m*1.10;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);if(Math.pow(Math.min(1,c),1/2.2)<z)a=m;else b=m}return a})}
-window.BALicht={szene:Szene,geht:start,wandfarbe:wandfarbe,wandton:wandton,wenn:wenn,reihum:reihum,belegt:belegt};
+/* Finger: wirkt wie die Maus darueber, aber erst, wenn er 0,16 s ruht oder ohne Bewegung losgelassen wird. Beim Blaettern aendert sich nichts.
+   Beginnt er auf einer Leiste, die seitlich laeuft, bleibt auch die Wand ruhig: gemalt wird nie, waehrend jemand wischt */
+function finger(el,hell,aus){var x=0,y=0,z=0,da=false,an=false,t=0,f={passive:true};
+  function weg(){clearTimeout(z);da=false;if(an){an=false;aus()}}
+  function los(){clearTimeout(z);if(!da||an)return;an=true;t=performance.now();hell(x,y)}
+  el.addEventListener("touchstart",function(e){weg();if(e.touches.length>1||performance.now()-rollt<90)return;var l=e.target.closest&&e.target.closest(".stimmen,.wand");if(l&&l.scrollWidth>l.clientWidth+8)return;da=true;x=e.touches[0].clientX;y=e.touches[0].clientY;z=setTimeout(los,160)},f);
+  el.addEventListener("touchmove",function(e){if(da&&Math.abs(e.touches[0].clientX-x)+Math.abs(e.touches[0].clientY-y)>8)weg()},f);
+  el.addEventListener("touchend",function(){if(!da)return;los();da=false;clearTimeout(z);z=setTimeout(weg,Math.max(150,900-(performance.now()-t)))},f);el.addEventListener("touchcancel",weg,f)}
+window.BALicht={finger:finger,szene:Szene,geht:start,wandfarbe:wandfarbe,wandton:wandton,wenn:wenn,reihum:reihum,belegt:belegt};
 })();

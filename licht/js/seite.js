@@ -3,23 +3,18 @@
 "use strict";
 var L=window.BALicht,$=function(s,w){return(w||document).querySelector(s)},$$=function(s,w){return[].slice.call((w||document).querySelectorAll(s))};
 var ruhig=matchMedia("(prefers-reduced-motion:reduce)"),zeigbar=matchMedia("(hover:hover) and (pointer:fine)").matches,rollt=0;
-addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
+addEventListener("scroll",function(){rollt=performance.now()},{passive:true,capture:true});
 /* der Browser kann mehrere Meldungen zusammen liefern: fuer den Stand zaehlt die letzte, fuer "schon gesehen" irgendeine */
 function drin(x){return x.isIntersecting}
 function nah(el,f,rand){var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();f()}},{rootMargin:rand||"700px 0px"});o.observe(el)}
 function neuMass(el,f){var z=0,b=el.offsetWidth,h=el.offsetHeight;new ResizeObserver(function(){if(el.offsetWidth===b&&el.offsetHeight===h)return;b=el.offsetWidth;h=el.offsetHeight;clearTimeout(z);z=setTimeout(f,80)}).observe(el)}
-/* Finger: kurz beruehrt wirkt wie die Maus darueber. Erst nach 70 ms und nur, wenn der Finger ruht: Blaettern loest nichts aus */
-function finger(el,hell,aus){var x=0,y=0,z=0,an=false,f={passive:true};function weg(){clearTimeout(z);if(an){an=false;aus()}}
-  el.addEventListener("touchstart",function(e){weg();if(e.touches.length>1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;z=setTimeout(function(){an=true;hell(x,y);z=setTimeout(weg,900)},70)},f);
-  el.addEventListener("touchmove",function(e){if(Math.abs(e.touches[0].clientX-x)+Math.abs(e.touches[0].clientY-y)>8)weg()},f);el.addEventListener("touchcancel",weg,f)}
 var DPR=Math.min(devicePixelRatio||1,3);
-var reihum=L&&L.reihum;
+var reihum=L&&L.reihum,finger=L&&L.finger||function(){};
 
 /* ---------- Auswahl: jede Leistung ist eine Lampe, die Summe leuchtet mit ---------- */
 var leiste=null,form=$("#wahl"),kaestchen=$$(".wahl input",form),schnitte=$$(".schnitte input",form),summe=0;
 function kasten(w){return kaestchen.filter(function(k){return k.value===w})[0]}
-var H1=kasten("Haarschnitt"),B1=kasten("Bart trimmen"),HB=kasten("Haare und Bart"),K1=kasten("Kinderhaarschnitt"),vorwahl=false;/* 24.12 Julia: am Anfang ist nichts gewaehlt */
-/* zu welcher Leistung der gewaehlte Schnitt gehoert */
+var H1=kasten("Haarschnitt"),B1=kasten("Bart trimmen"),HB=kasten("Haare und Bart"),K1=kasten("Kinderhaarschnitt"),vorwahl=false;/* zu welcher Leistung der gewaehlte Schnitt gehoert */
 function traeger(){return[HB,H1,K1].filter(function(k){return k.checked})[0]||null}
 function rechne(){
   var an=kaestchen.filter(function(k){return k.checked}),t=an.filter(function(k){return k.name==="termin"}),h=an.filter(function(k){return k.name==="heim"}),s=schnitte.filter(function(k){return k.checked})[0];
@@ -102,6 +97,10 @@ $$(".abglanz").forEach(function(cv){var R=L.szene(cv,4),p=LAGEN[cv.dataset.lage]
   function vorab(){if(an)return;an=true;(function w(){if(performance.now()-rollt<130){setTimeout(w,140);return}var i=l.shift();if(!i)return;function weiter(){setTimeout(w,40)}i.loading="eager";if(i.decode)i.decode().then(weiter,weiter);else weiter()})()}
   if(!sparen){if(document.readyState==="complete")setTimeout(vorab,1200);else addEventListener("load",function(){setTimeout(vorab,1200)})}
   nah($(".wand"),vorab,"1400px 0px")})();
+/* Finger auf einem Foto oder einer Bewertung in den Leisten: Antwort erst beim Loslassen ohne Bewegung, damit die Leiste beim Ziehen ruhig bleibt */
+if(navigator.maxTouchPoints>0)$$(".wand .bild,.stimmen .stimme").forEach(function(b){var z=0;b.addEventListener("click",function(e){if(e.pointerType==="mouse")return;b.classList.add("jr-beruehrt");clearTimeout(z);z=setTimeout(function(){b.classList.remove("jr-beruehrt")},750)})});
+/* Regale erst zeigen, wenn alles darauf geladen ist */
+if(window.__ganz)$$(".regal .dbox").forEach(function(b){__ganz(b)});
 /* die Lichtrohre gehen nacheinander an, sobald man sie sieht */
 /* Unter jedem Regal geht einmal weich das Licht an */
 $$(".regal").forEach(function(b){var o=new IntersectionObserver(function(e){if(e.some(drin)){o.disconnect();b.classList.add("an")}},{threshold:.6});o.observe(b)});

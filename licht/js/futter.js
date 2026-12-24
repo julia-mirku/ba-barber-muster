@@ -30,7 +30,7 @@ function punkt(t){var x1=t.x,y1=t.y-t.hub,x2=t.sx,y2=my,cx=x1+(x2-x1)*.22,cy=Mat
   var g=sanft(t.u)*(t.hub+L);if(g<=t.hub)return{hub:g};g-=t.hub;for(i=1;i<18&&P[i][2]<g;i++);s=(g-P[i-1][2])/(P[i][2]-P[i-1][2]||1);
   return{x:P[i-1][0]+(P[i][0]-P[i-1][0])*s,y:P[i-1][1]+(P[i][1]-P[i-1][1])*s,s:g/L}}
 function setz(t){var p,s;if(!t.ding||!weit.matches){s=t.sk*(t.ding?1:.86+.14*sanft(t.u));t.k.style.transform="translate("+t.sx+"px,"+my+"px) scale("+s+")";t.k.style.opacity=t.u;if(t.ding){t.ding.style.transform="";t.ding.style.opacity=""}return}
-  p=punkt(t);if(p.hub!==undefined){t.k.style.opacity=0;t.ding.style.opacity=1;t.ding.style.transform=t.u?"translateY("+-Math.max(p.hub,t.fach.matches(":hover")?8:0)+"px)":"";return}
+  p=punkt(t);if(p.hub!==undefined){t.k.style.opacity=0;t.ding.style.opacity=1;t.ding.style.transform=t.u?"translateY("+-Math.max(p.hub,t.fach.matches("html:not(.jr-finger) *:hover")?8:0)+"px)":"";return}
   s=sanft(p.s);t.ding.style.opacity=0;t.ding.style.transform="";t.k.style.opacity=1;t.k.style.transform="translate("+p.x+"px,"+p.y+"px) scale("+(1+(t.sk-1)*s)+")"}
 function dauer(t){return t.ding&&weit.matches?.36+Math.hypot(t.sx-t.x,my-t.y)*.00024:.24}
 function bild(now){raf=0;var dt=Math.min(.034,(now-letzt)/1000||.016),lebt=false;letzt=now;

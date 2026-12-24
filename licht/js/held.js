@@ -39,11 +39,11 @@ addEventListener("scroll",function(){rollt=performance.now()},{passive:true});
 function punkt(e){var r=held.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,g=R.geo,dy=(g.yh-y)/g.f,z=dy>0?g.a/dy:1e4;z=Math.min(z,g.Zb-.8);return{x:(x-g.cx)/g.f*Math.min(g.Zb,Math.max(z,1.45)),z:z,u:x/r.width-.5,v:y/r.height-.5}}
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   held.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||!R.geo||performance.now()-rollt<160)return;if(e.target.closest&&e.target.closest(".stuhl"))return;maus=punkt(e);
-    if(!ruhig)ziel=[maus.u*.055,-maus.v*.025];fz=[maus.u,-maus.v]/* 24.12 Julia: halb so stark */;an()},{passive:true});
+    if(!ruhig)ziel=[maus.u*.055,-maus.v*.025];fz=[maus.u,-maus.v];an()},{passive:true});
   var stuhl=held.querySelector(".stuhl");if(stuhl)["pointerenter","pointerleave"].forEach(function(n){stuhl.addEventListener(n,function(e){imSpiegel=performance.now()+(n==="pointerenter"?1500:2000)})});
   held.addEventListener("pointerleave",function(){maus=null;ziel=[0,0];an()})}
 /* Finger: ein Tipp macht die Lampen dort kurz heller. Erst beim Loslassen, damit das Blaettern frei bleibt */
-held.addEventListener("click",function(e){if(e.pointerType==="mouse"||!R.geo||e.target.closest("a,.spiegel"))return;maus=punkt(e);an();clearTimeout(ruhe);ruhe=setTimeout(function(){maus=null;an()},900)});
+held.addEventListener("click",function(e){if(e.pointerType==="mouse"||!R.geo||e.target.closest("a,.spiegel,.stuhl"))return;maus=punkt(e);an();clearTimeout(ruhe);ruhe=setTimeout(function(){maus=null;an()},900)});
 function los(){lage();an()}
 R.neu=los;
 BALicht.wenn(0,function(){lage();
